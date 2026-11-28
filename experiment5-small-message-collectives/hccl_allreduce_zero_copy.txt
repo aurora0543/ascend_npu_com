@@ -1,0 +1,4 @@
+Alloc memory size is larger than free memory, allocSize: 4194304, freeMem: 0, totalMem: 20971520
+hccl interface return err ./common/src/hccl_test_common.cc:796, retcode: 3
+Alloc memory size is larger than free memory, allocSize: 4194304, freeMem: 0, totalMem: 20971520
+hccl interface return err ./common/src/hccl_test_common.cc:796, retcode: 3

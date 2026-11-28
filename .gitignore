@@ -1,0 +1,35 @@
+# Model checkpoints are local/shared assets; never push weights to the code repo.
+/models/*
+!/models/README.md
+
+# Generated experiment outputs, profiles, service runs, and hardware diagnostics.
+/results/
+**/results/
+**/*_msprof/
+**/profiling/
+**/benchmark_result/
+**/kernel_meta/
+experiment10-parallel-strategy/results_*.log
+experiment10-parallel-strategy/results/
+experiment12-hccl-buffer-protocol/results_*.log
+experiment10-parallel-strategy/configs/qwen3_moe_static_ep1.json
+
+# Local Python/build/runtime files.
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.core
+core
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+
+# Logs and profiler traces can be regenerated and may contain host-local paths.
+*.log
+*.db
+trace_view.json
+communication.json

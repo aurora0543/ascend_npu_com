@@ -1,0 +1,13 @@
+the minbytes is 1024, maxbytes is 1048576, iters is 50, warmup_iters is 10
+data_size(Bytes): | aveg_time(us): | alg_bandwidth(GB/s): | check_result:
+1024              | 107.83         | 0.00950              | success
+2048              | 105.00         | 0.01950              | success
+4096              | 102.23         | 0.04007              | success
+8192              | 101.44         | 0.08076              | success
+16384             | 103.18         | 0.15879              | success
+32768             | 104.14         | 0.31464              | success
+65536             | 103.28         | 0.63456              | success
+131072            | 103.43         | 1.26731              | success
+262144            | 104.31         | 2.51320              | success
+524288            | 101.56         | 5.16235              | success
+1048576           | 110.31         | 9.50591              | success
