@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ATB_ROOT = Path('/usr/local/Ascend/atb-models')
+ATB_ROOT = Path(os.getenv('ATB_ROOT', '/usr/local/Ascend/atb-models'))
 sys.path.insert(0, str(ATB_ROOT))
 if os.getenv('USE_PP_OVERLAY') == '1':
     sys.path.insert(0, str(HERE / 'pp_overlay'))
