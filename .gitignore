@@ -9,6 +9,7 @@
 **/profiling/
 **/benchmark_result/
 **/kernel_meta/
+fusion_result.json
 experiment10-parallel-strategy/results_*.log
 experiment10-parallel-strategy/results/
 experiment12-hccl-buffer-protocol/results_*.log
