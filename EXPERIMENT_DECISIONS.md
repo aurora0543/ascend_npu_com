@@ -7,8 +7,8 @@
 | 实验 | 状态 | 当前结论 | 后续条件 |
 |---|---|---|---|
 | 1 前缀缓存 | 🟢 可用 | 模型 TTFT 中位数下降 29.8%，缓存命中 9/10 | 已完成 |
-| 2 集合通信融合 | 🟡 可推进 | 原生合批实测归约调用减半、payload 不变；自定义融合/INT8 未接入 Qwen | 继续评估图级融合或压缩入口 |
-| 3 通信优先级 | 🟡 可推进 | 独立顺序程序有结果；源码有 stream/event 调度点，模型 hook 尚未验证 | 沿 decoder 节点顺序推进模型级试验 |
+| 2 集合通信融合 | 🟡 可推进 | 原生合批实测归约调用减半、payload 不变；关闭 profiler 的两请求完成时延 6 次/组中位数下降 49.7%；自定义融合/INT8 未接入 Qwen | 扩大交错样本并分离通信启动收益与计算合批收益 |
+| 3 通信优先级 | 🔴 停止 | Qwen DAP paired-prefill 将归约调用翻倍，payload 不变且通信/请求时延更差 | 新调度能隐藏 HCCL 等待或减少启动次数后再重开 |
 | 4 算法选择 | 🔴 当前不继续 | 配置对照均选中 RING，当前双卡路径无法形成有效算法 A/B | 除非 profiler 显示实际算法可切换 |
 | 5 小消息 collective | 🟢 可用基线 | HCCL Test 双卡正确；zero-copy 未能申请 DDR | 可直接复用基线 |
 | 6 异步双缓冲 | 🔴 当前不继续 | Qwen async write 不降低 TP collective；代理 pipeline 慢约 4.5% | 当前模型路径不继续 |
@@ -19,4 +19,4 @@
 | 11 层切分 | ⚪ 暂缓保留 | 无可运行 Qwen PP 基线，未测层切分 | PP 图可运行或更换模型后重评 |
 | 12 HCCL buffer/protocol | 🔴 当前路径不继续 | 64/128 未到目标 communicator；self-assigned domain 跳过配置式创建 | 当前 MindIE 路径不投入后续性能测试 |
 
-最新运行数字、关键日志及限制见[实验补测汇总](EXPERIMENT_FOLLOWUP_20261129.md)和[实验总览](EXPERIMENTS.md)。
+红色项目的停止原因见[红色实验说明](RED_EXPERIMENTS.md)；当前可推进的模型级通信计数收益见[实验 2](experiment2-collective-fusion/README.md)和[实验总览](EXPERIMENTS.md)。

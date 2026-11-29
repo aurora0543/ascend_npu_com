@@ -22,7 +22,7 @@
 
 另新增 [`benchmark_int8_reduce.py`](benchmark_int8_reduce.py) 验证通信压缩：双卡 HCCL 对 262,144 个元素做 FP16/INT8 AllReduce，定标 INT8 将每 rank payload 从 512 KiB 降至 256 KiB（-50%）；相对 FP16 参考的 max error 0.00103、relative RMSE 0.999%，通过 0.002 / 2% 预设阈值。该消息大小下 INT8 collective 用时更长（0.678 vs 0.594 ms），但确实减少传输字节，符合本项目优先验证通信量的目标。它尚未接入 Qwen，固定 scale 必须按模型层和负载校准，详情见 [`results/20261128-int8.md`](results/20261128-int8.md)。统一入口用 `--only 2-int8` 运行此压缩实验。
 
-Qwen TP=2 实际图 A/B 已测 ATB 内置 FlashComm：1,600-token prefill 下输出 token 一致，但 HCCS 报告 payload 从 649.818 MB 增至 655.545 MB（+0.88%），collective 混合改变但总量没有下降。本机这条内置融合路径不满足通信量目标，完整数据见 [`results/qwen_tp2_ab_20261128.md`](results/qwen_tp2_ab_20261128.md)。INT8 是另一个可以减少字节的微基准方向，当前 ATB C++ Qwen 图没有可插入 INT8 AllReduce 的现成 Python hook。
+Qwen TP=2 实际图 A/B 已测 ATB 内置 FlashComm：1,600-token prefill 下输出 token 一致，但 HCCS 报告 payload 从 649.818 MB 增至 655.545 MB（+0.88%），不满足通信量目标。INT8 代理可减字节，但当前 ATB C++ Qwen 图没有现成 Python 插入点。
 
 ## 首轮实验
 
@@ -32,7 +32,7 @@ Qwen TP=2 实际图 A/B 已测 ATB 内置 FlashComm：1,600-token prefill 下输
 
 CANN、MindIE 和 ATB-Models 已安装。ATB-Models 的 `MatmulAllReducePass` 提供 Linear→AllReduce 融合，但只匹配无 bias Linear 且 LCCL。通过 Qwen request-scoped A/B 实际测试了 ATB FlashComm 融合路径，HCCS payload 上升 0.88%，不符合目标；现成模型路径已停止。INT8 HCCL 微基准可减少字节，但当前 Qwen C++ graph 没有 Python 插入点，尚未集成。
 
-2026-11-28 Qwen A/B 结果见 [`results/qwen_tp2_ab_20261128.md`](results/qwen_tp2_ab_20261128.md)，代理 profile 管线见 [`results/20261128-baseline/`](results/20261128-baseline/)。
+2026-11-28 的 FlashComm/Qwen 参数筛查历史结果记录在本 README 上文和[实验记录](../EXPERIMENT_NOTES.md)中。
 
 ## 判定标准
 
@@ -41,3 +41,5 @@ CANN、MindIE 和 ATB-Models 已安装。ATB-Models 的 `MatmulAllReducePass` �
 ## 原生合批真实通信计数（2026-11-29）
 
 Qwen2.5-7B TP=2 profiler 对两条各 10-token 输入、各生成 16-token 的请求做 separate/batch 对照。分开执行两个请求共 1,792 次 `hcom_allReduce` 和 64 次 `hcom_allGather`；原生合批一次执行为 896 次和 32 次，调用数各减半。两种方式 rank 0 trace payload 都为 25,115,648 B，输出一致。该结果测的是模型原生合批摊薄，不是自定义融合算子。摘录见 [`evidence/20261129/experiment2-collectives.txt`](../evidence/20261129/experiment2-collectives.txt)。
+
+关闭 profiler 后按 separate/batch/batch/separate 交错三轮，每组 6 个样本。两个请求合计完成时间中位数为 1.546→0.777 秒（-49.7%），两条输出和各自 16-token 长度一致。原生 batch 调度使 collective 启动数下降一半、payload 不变；无 profiler 短测也显示两请求完成吞吐约提高一倍。时延摘录见 [`evidence/20261129/experiment2-no-profiler.txt`](../evidence/20261129/experiment2-no-profiler.txt)。

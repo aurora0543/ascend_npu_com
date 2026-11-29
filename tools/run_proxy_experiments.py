@@ -15,16 +15,12 @@ EXPERIMENTS = {
     "2": ["experiment2-collective-fusion/benchmark_fusion.py", "--warmup", "3", "--iterations", "10"],
     "2-int8": ["experiment2-collective-fusion/benchmark_int8_reduce.py", "--elements", "262144",
                "--scale", "0.001", "--warmup", "3", "--iterations", "10"],
-    "7": ["experiment7-chunked-collectives/benchmark_chunking.py", "--elements", "1048576",
-          "--warmup", "3", "--iterations", "10", "--chunk-elements", "131072,262144,524288"],
-    "8": ["experiment8-compute-communication-overlap/benchmark_overlap.py", "--chunks", "4",
-          "--elements-per-chunk", "131072", "--matrix-dim", "512", "--warmup", "2", "--iterations", "5"],
 }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", default="2,2-int8,7,8", help="comma-separated proxy IDs (2, 2-int8, 7, 8)")
+    parser.add_argument("--only", default="2,2-int8", help="comma-separated proxy IDs (2, 2-int8)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--devices", default="0,1")
     parser.add_argument("--master-port", type=int, default=29680)

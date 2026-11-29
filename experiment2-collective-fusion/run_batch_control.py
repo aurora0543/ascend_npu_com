@@ -22,7 +22,11 @@ def main():
         raise ValueError(f"Choose equal-length prompts for this tokenizer: {lengths}")
     runner.warm_up()
     expected = None
-    for turn, arm in enumerate(("separate", "batch", "batch", "separate")):
+    rounds = int(os.getenv("BATCH_CONTROL_ROUNDS", "1"))
+    if rounds < 1:
+        raise ValueError("BATCH_CONTROL_ROUNDS must be positive")
+    order = ("separate", "batch", "batch", "separate") * rounds
+    for turn, arm in enumerate(order):
         texts, counts, total = [], [], 0.0
         for group in ([[p] for p in prompts] if arm == "separate" else [prompts]):
             out, sizes, seconds = runner.infer(inputs=group, batch_size=len(group),
