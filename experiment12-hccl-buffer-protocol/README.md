@@ -29,3 +29,7 @@
 单轮结果没有显示稳定的缓冲区收益：4–64 MiB 差异不超过约 0.4%，1–2 MiB 则有数个百分点波动。需要按交替顺序至少重复 5 轮，比较中位数与离散程度。HCCL Test 的微基准不能替代 MindIE Qwen TP 的 profiler 验证。
 
 ATB-Models 的配置文件还提供独立的 `llm.parallel_options.hccl_buffer`，通过 runner 的 `llm_config_path` 可传入。Qwen TP=2 五次 A/B（64/128/256）已运行，结果与配置快照见[`results/qwen_hccl_buffer_ab_20261128.md`](results/qwen_hccl_buffer_ab_20261128.md)。不同值没有导致模型失败，但 64/128/256 的中位数差异小且样本顺序有漂移，当前不认定通信收益；建议后续仅对 64 与 128 做交错 profile 重复并比较 HCCL wait/total time。
+
+## 目标 domain 透传核查（2026-11-29）
+
+分别独立启动 64 和 128 配置后，两个 rank 均显示 attention 使用 domain=2，`ExternalCommManager::GetHcclSubCommDomain()` 日志均为 `route=self-assigned global_comm=absent`。该函数只在 global communicator 存在时进入 `HcclCreateSubCommConfig` 并设置 `hcclBufferSize`；当前目标路径不经过此 API。因此 64/128 到达 `CommInfo`，但尚未应用于 attention communicator，本轮没有做参数生效后的交错性能测试。两组 rank 日志摘录见 [`evidence/20261129/experiment12-domain.txt`](../evidence/20261129/experiment12-domain.txt)。

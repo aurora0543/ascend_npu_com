@@ -37,3 +37,7 @@ CANN、MindIE 和 ATB-Models 已安装。ATB-Models 的 `MatmulAllReducePass` �
 ## 判定标准
 
 要求正确性通过，且 profiler 显示通信操作数量或暴露通信时间下降。模型端到端变快本身不能证明融合有效。
+
+## 原生合批真实通信计数（2026-11-29）
+
+Qwen2.5-7B TP=2 profiler 对两条各 10-token 输入、各生成 16-token 的请求做 separate/batch 对照。分开执行两个请求共 1,792 次 `hcom_allReduce` 和 64 次 `hcom_allGather`；原生合批一次执行为 896 次和 32 次，调用数各减半。两种方式 rank 0 trace payload 都为 25,115,648 B，输出一致。该结果测的是模型原生合批摊薄，不是自定义融合算子。摘录见 [`evidence/20261129/experiment2-collectives.txt`](../evidence/20261129/experiment2-collectives.txt)。

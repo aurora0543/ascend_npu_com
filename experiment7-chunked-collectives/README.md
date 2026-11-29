@@ -31,6 +31,12 @@
 
 Qwen TP=2 profile 中 HCCS collective 有 7.168 KiB 和 50.176 KiB 两种主要消息。当前 ATB C++ `qwen_QwenDecoderModel` 路径没有可配置的单个 AllReduce chunk-size 接口；在没有可重编译的 Qwen graph operator 与可重叠计算段时，不把纯切块接入模型。
 
+## Qwen 图级复测（2026-11-29）
+
+固定提交分支的补丁加入 `QWEN_TP_CHUNK2`，在满足 TP=2 FP16 prefill 条件时建成 `Split → AllReduce ×2 → Concat`。新增 [`run_profiled_request.py`](run_profiled_request.py) 在 warm-up 后只 profile 目标请求，并打印实际生成 token ID。两 rank 都出现建图日志，原始/分块输出 16 个 token ID 完全一致。
+
+rank 0 trace 中，`hcom_allReduce` 都为 840 次、每次 3,584 个 FP16 元素（7,168 B）；大消息 `reduceScatterv`/`allGatherv` 分别为 56/57 次，每次 2,867,200 个 FP16 元素（5,734,400 B），A/B 调用数及尺寸不变。HCCL 事件累计时间 922.216→1,130.220 ms，trace event payload 两边均为 662,229,504 B。Profiler 关闭后，单 token 请求交错各 3 次，TTFT 中位数 459.036→574.035 ms（+25.05%）。因此图构造确实有两个归约节点，但设备 trace 未显示归约调用数翻倍或总通信量变化；本负载下推理更慢。细节见[补测汇总](../EXPERIMENT_FOLLOWUP_20261129.md)与 [`evidence/20261129`](../evidence/20261129/)；原始 trace 留在服务器 ignored results 目录。
+
 ## 判定标准
 
 区分总通信量与暴露等待时间。分块若只增加调用次数、没有增加计算通信重叠，就不能算有效。

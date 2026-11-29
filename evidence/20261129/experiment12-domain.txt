@@ -1,0 +1,16 @@
+=== buffer=64; standalone model invocation ===
+RESULT_CONFIG rank=0 hccl_buffer=64 llm_config_path=/workspace/communication_optimization/experiment12-hccl-buffer-protocol/configs/hccl_buffer_64.json
+[2026-11-29 15:28:37.387803] [8401] [8401] [llmmodels] [INFO] [external_comm_manager.cpp:314] TP_COMM_DOMAIN_ROUTE group=0 rank=0 backend=hccl buffer=64 route=self-assigned global_comm=absent domain=2
+[2026-11-29 15:28:37.456741] [8401] [8401] [llmmodels] [INFO] [fusion_attention.cpp:436] QWEN_TP_ATTENTION requested=0 eligible=0 backend=hccl rank=0 domain=2
+RESULT_CONFIG rank=1 hccl_buffer=64 llm_config_path=/workspace/communication_optimization/experiment12-hccl-buffer-protocol/configs/hccl_buffer_64.json
+[2026-11-29 15:28:37.841359] [8402] [8402] [llmmodels] [INFO] [external_comm_manager.cpp:314] TP_COMM_DOMAIN_ROUTE group=0 rank=1 backend=hccl buffer=64 route=self-assigned global_comm=absent domain=2
+[2026-11-29 15:28:37.912673] [8402] [8402] [llmmodels] [INFO] [fusion_attention.cpp:436] QWEN_TP_ATTENTION requested=0 eligible=0 backend=hccl rank=1 domain=2
+RESULT_TEXT run=1  Tensor parallelism is a technique used in deep learning to distribute the computation of a
+=== buffer=128; standalone model invocation ===
+RESULT_CONFIG rank=0 hccl_buffer=128 llm_config_path=/workspace/communication_optimization/experiment12-hccl-buffer-protocol/configs/hccl_buffer_128.json
+[2026-11-29 15:29:29.600319] [10292] [10292] [llmmodels] [INFO] [external_comm_manager.cpp:314] TP_COMM_DOMAIN_ROUTE group=0 rank=0 backend=hccl buffer=128 route=self-assigned global_comm=absent domain=2
+[2026-11-29 15:29:29.679481] [10292] [10292] [llmmodels] [INFO] [fusion_attention.cpp:436] QWEN_TP_ATTENTION requested=0 eligible=0 backend=hccl rank=0 domain=2
+RESULT_CONFIG rank=1 hccl_buffer=128 llm_config_path=/workspace/communication_optimization/experiment12-hccl-buffer-protocol/configs/hccl_buffer_128.json
+[2026-11-29 15:29:30.643667] [10293] [10293] [llmmodels] [INFO] [external_comm_manager.cpp:314] TP_COMM_DOMAIN_ROUTE group=0 rank=1 backend=hccl buffer=128 route=self-assigned global_comm=absent domain=2
+[2026-11-29 15:29:30.719369] [10293] [10293] [llmmodels] [INFO] [fusion_attention.cpp:436] QWEN_TP_ATTENTION requested=0 eligible=0 backend=hccl rank=1 domain=2
+RESULT_TEXT run=1  Tensor parallelism is a technique used in deep learning to distribute the computation of a

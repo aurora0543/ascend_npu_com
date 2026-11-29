@@ -20,3 +20,5 @@ ATB-Models 支持 `BIND_CPU=0/1`。已做短探索 A/B，沿用实验1 MindIE Qw
 本机当前两张卡都在 NUMA 2，缺少把一张卡放到另一个 NUMA 节点的硬件拓扑；关闭 ATB 绑核只改变 CPU 调度范围。要继续做有意义的通信局部性对照，需从宿主机确认容器设备映射到 PCI function 的稳定对应关系，并至少交错重复默认绑核/关闭绑核各 5 次，同时采集成对 HCCL profiler。若通信指标无稳定下降，则以“当前双卡拓扑未提供可验证的 rank locality 通信收益”结项。
 
 MindIE 服务退出时 daemon 会在 SIGTERM 清理过程中 abort，脚本随后按现有逻辑清理 backend；实验请求和 reporter 均完成，`npu-smi` 确认结束后无运行进程。日志中的 abort 属于服务关闭阶段，不应当作推理正确性失败。
+
+2026-11-29 再核查当前执行环境：`npu-smi info` 将逻辑设备 0 和 1 都报告为 BDF `0000:02:00.0`，`npu-smi info -t topo` 只给出聚合 `NPU32` 行；sysfs 可见 NUMA 0/2 上有不同 Huawei PCI function，却没有设备 ID 到 function 的唯一映射。由于无法判定哪个 rank 的 NPU 近/远于 CPU 节点，本轮没有做等核数近端/远端对照。原始拓扑摘录见 [`evidence/20261129/experiment9-topology.txt`](../evidence/20261129/experiment9-topology.txt)。

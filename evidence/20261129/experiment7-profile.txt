@@ -1,0 +1,8 @@
+=== experiment 7 mode=0 rank markers and generated result ===
+GENERATED_TOKEN_IDS=[[323, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535]]
+PROFILE_RESULT seconds=21.236964 token_counts=[(0, 16)] text=' and communication communication communication communication communication communication communication communication communication communication communication communication communication communication communication'
+=== experiment 7 mode=1 rank markers and generated result ===
+[2026-11-29 15:32:55.443995] [17049] [17049] [llmmodels] [INFO] [linear_parallel.cpp:184] QWEN_TP_CHUNK2 built split/reduce/reduce/concat rank=0
+[2026-11-29 15:32:56.418171] [17050] [17050] [llmmodels] [INFO] [linear_parallel.cpp:184] QWEN_TP_CHUNK2 built split/reduce/reduce/concat rank=1
+GENERATED_TOKEN_IDS=[[323, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535, 10535]]
+PROFILE_RESULT seconds=19.917438 token_counts=[(0, 16)] text=' and communication communication communication communication communication communication communication communication communication communication communication communication communication communication communication'

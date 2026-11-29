@@ -1,0 +1,11 @@
+Experiment 7 rank-0 torch_npu ProfilerLevel0 trace; interval is one infer() after warm_up().
+mode=0
+  hcom_allGather: calls=32 count_elements={2867200: 1, 76032: 16, 1792: 15} summed_event_duration_ms=5.817
+  hcom_allGatherv: calls=57 count_elements={2867200: 57} summed_event_duration_ms=433.561
+  hcom_reduceScatterv: calls=56 count_elements={2867200: 56} summed_event_duration_ms=462.649
+  hcom_allReduce: calls=840 count_elements={3584: 840} summed_event_duration_ms=20.188
+mode=1
+  hcom_allGather: calls=32 count_elements={2867200: 1, 76032: 16, 1792: 15} summed_event_duration_ms=71.296
+  hcom_allGatherv: calls=57 count_elements={2867200: 57} summed_event_duration_ms=501.459
+  hcom_reduceScatterv: calls=56 count_elements={2867200: 56} summed_event_duration_ms=529.645
+  hcom_allReduce: calls=840 count_elements={3584: 840} summed_event_duration_ms=27.821

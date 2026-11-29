@@ -1,0 +1,14 @@
+W1129 15:52:22.572000 51310 torch/distributed/run.py:803]
+W1129 15:52:22.572000 51310 torch/distributed/run.py:803] *****************************************
+W1129 15:52:22.572000 51310 torch/distributed/run.py:803] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+W1129 15:52:22.572000 51310 torch/distributed/run.py:803] *****************************************
+/usr/local/lib64/python3.11/site-packages/torch/distributed/distributed_c10d.py:4876: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  warnings.warn(  # warn only once
+.{"rank": 1, "turn": 0, "policy": "fifo", "order": ["bulk", "critical"], "critical_host_read_ms": 1.0638600215315819, "end_ms": 1.4313198626041412}
+{"rank": 0, "turn": 0, "policy": "fifo", "order": ["bulk", "critical"], "critical_host_read_ms": 0.9217904880642891, "end_ms": 1.288420520722866}
+{"rank": 1, "turn": 1, "policy": "critical-first", "order": ["critical", "bulk"], "critical_host_read_ms": 0.48915017396211624, "end_ms": 1.1850707232952118}
+{"rank": 0, "turn": 1, "policy": "critical-first", "order": ["critical", "bulk"], "critical_host_read_ms": 0.4450501874089241, "end_ms": 1.132509671151638}
+{"rank": 1, "turn": 2, "policy": "critical-first", "order": ["critical", "bulk"], "critical_host_read_ms": 0.3905203193426132, "end_ms": 1.0466501116752625}
+{"rank": 0, "turn": 2, "policy": "critical-first", "order": ["critical", "bulk"], "critical_host_read_ms": 0.41457079350948334, "end_ms": 1.0974602773785591}
+{"rank": 0, "turn": 3, "policy": "fifo", "order": ["bulk", "critical"], "critical_host_read_ms": 1.1875703930854797, "end_ms": 1.5527904033660889}
+{"rank": 1, "turn": 3, "policy": "fifo", "order": ["bulk", "critical"], "critical_host_read_ms": 0.9699305519461632, "end_ms": 1.3124505057930946}

@@ -19,3 +19,5 @@ Qwen TP=2 请求级 profile 已取得。实验2汇总的 LCOC 开/关 A/B 显示
 ## 判定标准
 
 以 profiler 中的等待时间和通信/计算重叠比例为主证据，并要求数值正确。
+
+2026-11-29 重跑 `run_ready_order.py` 的 FIFO/critical-first 交错对照，仍是独立双卡 HCCL 程序。critical-first 降低该程序 critical 张量的 host-read 时间，但它未接入 Qwen scheduler，也没有模型微批就绪事件；不能表述为 Qwen 通信优先级调度已实现。日志见 [`evidence/20261129/experiment3-independent.txt`](../evidence/20261129/experiment3-independent.txt)。
