@@ -4,6 +4,10 @@ import os
 from pathlib import Path
 import sys
 
+if os.getenv("ATB_PROFILING_ENABLE") == "1":
+    os.environ["PROFILING_FILEPATH"] = str(
+        Path(os.environ["PROFILING_FILEPATH"]) / ("rank" + os.environ["LOCAL_RANK"]))
+
 sys.path.insert(0, str(Path(os.getenv("ATB_ROOT", "/usr/local/Ascend/atb-models"))))
 from atb_llm.utils.env import ENV
 from examples.run_pa import PARunner, parse_arguments

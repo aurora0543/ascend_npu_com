@@ -28,7 +28,10 @@ if "$ROOT_DIR/tools/with_ascend_env.sh" torchrun --standalone --nproc-per-node=2
     "$ROOT_DIR/experiment2-collective-fusion/run_batch_control.py" \
     --model_path "$MODEL_DIR" --tp 2 --pp 1 --max_batch_size 2 \
     --max_input_length 128 --max_output_length "$MAX_OUTPUT_LENGTH" >"$log" 2>&1; then
-    rg 'BATCH_CONTROL' "$log"
+    grep 'BATCH_CONTROL' "$log"
+    if [[ "$PROFILE" == 1 ]]; then
+        python3 "$ROOT_DIR/tools/trace_metrics.py" "$PROFILING_FILEPATH" --expected "$((6 * ROUNDS))"
+    fi
     echo "Full log: $log"
 else
     tail -80 "$log" >&2

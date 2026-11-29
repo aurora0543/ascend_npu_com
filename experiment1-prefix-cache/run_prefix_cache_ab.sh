@@ -8,8 +8,6 @@ MODEL_DIR="${MODEL_DIR:-$ROOT_DIR/models/Qwen2.5-7B-Instruct}"
 SERVICE_ROOT="${MINDIE_SERVICE_ROOT:-/usr/local/Ascend/mindie/3.1.0/mindie-service}"
 LLM_ROOT="${MINDIE_LLM_ROOT:-/usr/local/Ascend/mindie/3.1.0/mindie-llm}"
 SERVICE_BIN="$SERVICE_ROOT/bin/mindieservice_daemon"
-BASE_CONFIG="$EXP_DIR/configs/baseline.json"
-PREFIX_CONFIG="$EXP_DIR/configs/prefix_cache.json"
 N_REQUESTS="${N_REQUESTS:-10}"
 PREFIX_WORDS="${PREFIX_WORDS:-256}"
 MAX_TOKENS="${MAX_TOKENS:-16}"
@@ -23,6 +21,9 @@ RUN_ID=$(date -u +%Y%m%dT%H%M%SZ)
 RESULT_DIR="$EXP_DIR/results/$RUN_ID"
 mkdir -p "$RESULT_DIR"
 chmod 750 "$RESULT_DIR"
+BASE_CONFIG="$RESULT_DIR/baseline.json"
+PREFIX_CONFIG="$RESULT_DIR/prefix_cache.json"
+cp "$EXP_DIR/configs/baseline.json" "$BASE_CONFIG"
 SERVICE_PID=""
 SERVICE_APP_PID=""
 ACTIVE_CONFIG=""
@@ -168,9 +169,9 @@ if seen != expected or wrong:
     raise SystemExit(f"Checkpoint is not fully FP16: tensors={seen}/{expected}; first mismatches={wrong[:5]}")
 cfg_path = p / "config.json"
 cfg = json.loads(cfg_path.read_text())
-cfg["torch_dtype"] = "float16"
-cfg_path.write_text(json.dumps(cfg, indent=2) + "\n")
-print(f"Verified {seen} FP16 tensors; set {cfg_path} torch_dtype=float16")
+if cfg.get("torch_dtype") != "float16":
+    raise SystemExit(f"FP16 model must declare torch_dtype=float16 in {cfg_path}")
+print(f"Verified {seen} FP16 tensors and checkpoint metadata")
 PY
 
 # Load CANN, ATB and MindIE. Do not source the MindIE-LLM helper: it clears /dev/shm.
