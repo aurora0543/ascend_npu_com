@@ -30,7 +30,14 @@ def main():
                 is_chat_model=args.is_chat_model)
             if ENV.rank == 0:
                 texts.extend(out)
-                counts.extend(int(n) for n in sizes)
+                previous_total = 0
+                for size in sizes:
+                    if isinstance(size, (tuple, list)):
+                        cumulative = int(size[-1])
+                        counts.append(cumulative - previous_total)
+                        previous_total = cumulative
+                    else:
+                        counts.append(int(size))
                 total += seconds
         if ENV.rank == 0:
             record = dict(turn=turn, arm=arm, prompt_token_lengths=lengths,

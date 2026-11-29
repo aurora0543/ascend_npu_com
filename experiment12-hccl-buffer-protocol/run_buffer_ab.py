@@ -15,6 +15,10 @@ def verify(log, expected):
     requested = set(re.findall(rf"RESULT_CONFIG rank=([01]) hccl_buffer={expected}\b", log))
     created = set(re.findall(rf"TP_SUBCOMM_CONFIG group=\d+ rank=([01]) buffer={expected} ret=0 domain=(\S+)", log))
     attention = set(re.findall(r"QWEN_TP_ATTENTION requested=0 eligible=0 backend=hccl rank=([01]) domain=(\S+)", log))
+    self_assigned = re.findall(r"TP_COMM_DOMAIN_ROUTE .*route=self-assigned global_comm=absent domain=(\S+)", log)
+    if self_assigned and not created:
+        raise ValueError("HCCL buffer was requested but this model used self-assigned domains "
+                         f"without HcclCreateSubCommConfig: {sorted(set(self_assigned))}")
     linked = attention & created
     if requested != {"0", "1"} or {rank for rank, _ in linked} != requested or attention != linked:
         raise ValueError(f"Incomplete communicator evidence: requested={requested}, created={created}, attention={attention}")

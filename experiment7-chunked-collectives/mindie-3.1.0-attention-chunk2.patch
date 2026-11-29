@@ -1,8 +1,8 @@
 diff --git a/examples/atb_models/atb_framework/core/base/external_comm_manager.cpp b/examples/atb_models/atb_framework/core/base/external_comm_manager.cpp
-index 394a912..9128ba5 100644
+index 394a912..6180a66 100644
 --- a/examples/atb_models/atb_framework/core/base/external_comm_manager.cpp
 +++ b/examples/atb_models/atb_framework/core/base/external_comm_manager.cpp
-@@ -307,6 +307,8 @@ std::string ExternalCommManager::GetHcclSubCommDomain(std::shared_ptr<CommInfo>
+@@ -307,8 +307,13 @@ std::string ExternalCommManager::GetHcclSubCommDomain(std::shared_ptr<CommInfo>
          char hcclCommName[128] = {};
          HcclGetCommName(hcclComm, hcclCommName);
          commDomain = std::string(hcclCommName);
@@ -10,7 +10,19 @@ index 394a912..9128ba5 100644
 +            << " buffer=" << config.hcclBufferSize << " ret=" << ret << " domain=" << commDomain);
      } else {
          commDomain = GetSelfAssignedCommDomain(commInfo, groupId);
++        ATB_SPEED_LOG_INFO("TP_COMM_DOMAIN_ROUTE group=" << groupId << " rank=" << commInfo->subCommRankId_
++            << " backend=" << commInfo->backend_ << " buffer=" << commInfo->bufferSize_
++            << " route=self-assigned global_comm=absent domain=" << commDomain);
      }
+     ATB_SPEED_LOG_DEBUG("GetHcclSubCommDomain end.");
+     return commDomain;
+@@ -366,4 +371,4 @@ void ExternalCommManager::ResumeHcclComm()
+         }
+     }
+ }
+-}  // namespace atb_speed
+\ No newline at end of file
++}  // namespace atb_speed
 diff --git a/examples/atb_models/atb_framework/operations/fusion/attention/fusion_attention.cpp b/examples/atb_models/atb_framework/operations/fusion/attention/fusion_attention.cpp
 index 96529c2..2a8aaf9 100644
 --- a/examples/atb_models/atb_framework/operations/fusion/attention/fusion_attention.cpp
