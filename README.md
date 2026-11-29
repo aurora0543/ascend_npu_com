@@ -13,7 +13,7 @@
 - **实验 1**：MindIE prefix cache 在 TP=2 Qwen 上将 TTFT 中位数从 138.838 ms 降到 97.472 ms（-29.8%），9/10 测量请求命中缓存。
 - **实验 2**：Qwen 原生合批将两请求的 AllReduce 次数从 1,792 降至 896、AllGather 从 64 降至 32，payload 不变。关闭 profiler 后 6 次/组的两请求完成时延中位数从 1.546 s 降到 0.777 s（-49.7%）。这是当前最明确的模型级通信启动收益；自定义 pack/INT8 尚未接入 Qwen 图。
 - **实验 10**：Qwen TP=2 runner 可运行，短请求 E2E 中位数约为 TP=1 的 55%。
-- 实验 3/4/6/7/8 已实际验证但无通信收益；9、11、12 和 PP/EP 子路线受阻，详情见对应汇总文档。
+- 已实现并测得指标但没有通信收益的路径（3/6/7/8）归在“已验证”；没有形成目标配置有效对照的算法 selector、NUMA locality、PP/层切分、ATB buffer 透传和 zero-copy 归在“放弃”。
 
 MindIE Service 没有通用 Qwen 服务端点配置；实验 1 使用本机 MindIE 服务脚本，其余 Qwen 实验通过 ATB-Models runner。本仓库不包含模型权重、服务密钥或原始 profiler 数据，只保留必要的结果摘录与汇总。模型默认路径为 `models/Qwen2.5-7B-Instruct`，大文件由 Git 忽略。
 
