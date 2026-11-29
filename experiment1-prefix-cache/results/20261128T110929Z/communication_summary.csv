@@ -1,0 +1,5 @@
+collective,baseline_occurrences,prefix_cache_occurrences,occurrences_change_pct,baseline_total_ms,prefix_cache_total_ms,total_time_change_pct,baseline_avg_ms,prefix_cache_avg_ms
+hcom_allGather_,298,303,1.678,92.38,224.829,143.375,0.309999,0.74201
+hcom_allGatherv_,228,228,0.0,209.815,213.081,1.556,0.920242,0.934565
+hcom_allReduce_,8169,8320,1.848,2780.039,1973.172,-29.024,0.340316,0.23716
+hcom_reduceScatterv_,224,224,0.0,190.253,193.569,1.743,0.849344,0.864146

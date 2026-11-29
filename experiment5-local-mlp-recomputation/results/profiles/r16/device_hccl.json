@@ -1,0 +1,30 @@
+[
+  {
+    "profile": "/workspace/tp_selective_replication/results/v2_r16_profile/prof/PROF_000001_20261120161335573_00181935PROEFJEN",
+    "device": 0,
+    "request": "r0_p0",
+    "decode_steps": 128,
+    "allreduce_ops": 5120,
+    "matched_device_ops": 5120,
+    "unmatched_master_tasks": 0,
+    "device_allreduce_total_ms": 138.7523715,
+    "device_allreduce_ms_per_token": 1.08400290234375,
+    "host_allreduce_total_ms": 2894.52193,
+    "host_allreduce_ms_per_token": 22.613452578125,
+    "complete": true
+  },
+  {
+    "profile": "/workspace/tp_selective_replication/results/v2_r16_profile/prof/PROF_000001_20261120161335681_00181937MMIMBAND",
+    "device": 1,
+    "request": "r0_p0",
+    "decode_steps": 128,
+    "allreduce_ops": 5120,
+    "matched_device_ops": 5120,
+    "unmatched_master_tasks": 0,
+    "device_allreduce_total_ms": 171.6028135,
+    "device_allreduce_ms_per_token": 1.34064698046875,
+    "host_allreduce_total_ms": 2824.75531,
+    "host_allreduce_ms_per_token": 22.068400859375,
+    "complete": true
+  }
+]

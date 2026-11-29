@@ -1,0 +1,20 @@
+Qwen2.5-7B TP=2; two identical 7-token prompts; one output token each; profiler enabled only around runner.infer(); rank 0.
+DAP arm used a test wrapper that split the two equal-length prefill requests and called the model’s existing dap_forward on both ranks. Both arms returned the same token text.
+standard batch:
+  per-run HCCL total ms / AllReduce ms / AllReduce calls / AllGather calls / trace payload bytes:
+  1: 74.448 / 3.608 / 56 / 2 / 5974016
+  2: 6.401 / 2.515 / 56 / 2 / 5974016
+  3: 1.500 / 1.143 / 56 / 2 / 5974016
+  4: 1.763 / 1.442 / 56 / 2 / 5974016
+  5: 1.677 / 1.406 / 56 / 2 / 5974016
+  median HCCL total=1.763 ms; AllReduce=1.442 ms; counts=56/2; payload=5974016 B
+DAP paired prefill:
+  per-run HCCL total ms / AllReduce ms / AllReduce calls / AllGather calls / trace payload bytes:
+  1: 94.453 / 29.204 / 112 / 4 / 5974016
+  2: 7.885 / 7.211 / 112 / 4 / 5974016
+  3: 5.906 / 5.062 / 112 / 4 / 5974016
+  4: 5.571 / 4.892 / 112 / 4 / 5974016
+  5: 5.144 / 4.466 / 112 / 4 / 5974016
+  median HCCL total=5.906 ms; AllReduce=5.062 ms; counts=112/4; payload=5974016 B
+Unprofiled?: no; these E2E figures are collected while profiler is enabled and are not performance numbers. Standard batch median=5.946346 s; DAP median=6.979787 s.
+Across the five traces, DAP doubled collective calls and kept payload unchanged. HCCL event duration increased; this schedule did not reduce communication overhead.
