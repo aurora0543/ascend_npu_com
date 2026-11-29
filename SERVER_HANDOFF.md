@@ -1,5 +1,7 @@
 # 云端收尾交接（2026-11-29）
 
+> 本文记录首次云端交接状态。其后已完成实验 7 请求范围 trace/交错首 token 测量、实验 2 原生合批通信计数及实验 12 两组独立 domain 核查；请以[实验补测汇总](EXPERIMENT_FOLLOWUP_20261129.md)和[实验总览](EXPERIMENTS.md)中的最新数据为准。本文中的“尚未采集 trace/调用数”等描述已过期，保留本文件仅为构建环境与首次交接过程参考。
+
 环境记录：Ascend 310P3 双卡（设备 0/1 可见），CANN Toolkit 9.0.1（V100R001C10SPC002B220），ATB 9.0.1.B030（a11a75ab），MindIE-LLM 3.1.0（固定提交 `1c18b4b7b907b07025a79f9868c32a0f98c2a8a4`），PyTorch 2.9.0+cpu / torch_npu 2.9.0.post4，Qwen2.5-7B-Instruct FP16。设备可见性、模型加载和双卡推理均实际确认。安装版库在 `/usr/local/Ascend/atb-models/lib`；构建版在 `/tmp/mindie-llm.doMsoX/examples/atb_models/output/atb_models/lib`，本轮运行通过实验 7 结果目录 overlay 加载新库，未覆盖安装包和权重。
 
 固定提交的源码在干净目录执行 `tools/check_atb_development.py --upstream "$src"` 通过。完整 `scripts/build.sh master` 成功，随后修改通信域自分配分支增加实际路径日志并增量重编成功。可从本仓库复现的 C++ 改动都在 `experiment7-chunked-collectives/mindie-3.1.0-attention-chunk2.patch`。编译时只有容器只读 `/proc/sys/kernel/randomize_va_space` 告警及 CANN attention 头文件弃用告警，没有编译错误。

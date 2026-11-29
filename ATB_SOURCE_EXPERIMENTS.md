@@ -1,5 +1,7 @@
 # 双卡 310P3 的 ATB 源码实验
 
+> 以下包含初始设计与构建说明。实际执行结果已于 2026-11-29 更新，状态以[实验补测汇总](EXPERIMENT_FOLLOWUP_20261129.md)为准；尤其是实验 7 的 trace 和实验 9 的设备/NUMA 映射。
+
 目标环境为 MindIE 3.1.0、CANN 9.0.1、Qwen2.5-7B FP16、单机 TP=2。已离线核查 [Ascend/MindIE-LLM 3.1.0 固定提交](https://github.com/Ascend/MindIE-LLM/tree/1c18b4b7b907b07025a79f9868c32a0f98c2a8a4/examples/atb_models)。发布包可能带下游修改，上机先记录 CANN、ATB、torch_npu 的实际版本并确认加载路径。以下源码路径均相对 examples/atb_models。
 
 | 方法 | 3.1.0 源码证据 | 可检验的改动与指标 |
