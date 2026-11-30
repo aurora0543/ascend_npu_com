@@ -24,7 +24,7 @@
 
 ### 实验 5：局部 MLP 重计算
 
-旧 MindIE 历史数据已清除，对当前 PyTorch/HCCL 重建入口做一轮平衡顺序采集并验证作图链路。每轮保存完整 decode 计数和逐 rank profiler；通信时间只覆盖前 16 个 decode 步，排除 prefill 和加载。
+已完成当前 PyTorch/HCCL 入口的一轮五配置重测，全部生成 160 token，采集/解析/终端指标/CSV/图链路均已贯通。关闭逐形状 JIT 后，Baseline 前向步骤累计约 26.8 秒，R16 约 37.4 秒。通信时间采样前 16 个 decode 步，排除 prefill 和加载。调用数从每步每 rank 56 降至 40；事件累计时间在两个 rank 上变化方向不同，不能据此宣称稳定时间收益。**V1/R16 的输出一致性检查失败**（从第 108 个输出 token 起不同），图和终端已标注。[完整结果和限制](experiments/experiment5-local-mlp-recomputation/history/20261130T105608Z/run_summary.md)
 
 ## 运行环境
 
