@@ -53,7 +53,7 @@ def extract(run, exp, tmp, sample_rows=None):
             if sample_rows is not None:
                 sample_rows.append(row)
         for arm, values in measurements.items():
-            yield arm, 1, "service window", *(median(row[i] for row in values)
+            yield arm, 1, "service window", *(None if i == 5 else median(row[i] for row in values)
                                               for i in (3,4,5))
     elif exp == "experiment2":
         logs = [json.loads(line.split("BATCH_CONTROL ", 1)[1]) for line in
@@ -176,7 +176,7 @@ def print_metrics(rows, exp, source, samples=None):
                         continue
                     for index, label in enumerate(("calls", "event_ms", "logical_bytes")):
                         before, after = pair_values[baseline_arm][index], pair_values[arm][index]
-                        if before:
+                        if before is not None and after is not None and before:
                             changes[label].append((after / before - 1) * 100)
                 labels = {"calls": "calls", "event_ms": "accumulated event time",
                           "logical_bytes": "logical payload"}
@@ -186,7 +186,7 @@ def print_metrics(rows, exp, source, samples=None):
                         details.append(f"{labels[label]} {median(values):+.1f}% (n={len(values)} pairs)")
                         if label == "event_ms":
                             lower = sum(value < 0 for value in values)
-                            details.append(f"batch time lower in {lower}/{len(values)} pairs")
+                            details.append(f"{ARM_LABELS.get(arm,arm)} time lower in {lower}/{len(values)} pairs")
                 if details:
                     print(f"  Median paired change vs {ARM_LABELS[baseline_arm]} → "
                           f"{ARM_LABELS[arm]}: " + "; ".join(details))
@@ -432,7 +432,7 @@ def main():
     chart = ROOT / "plots" / (name + ".png")
     with TemporaryDirectory(dir=ROOT) as temp:
         tmp = Path(temp)
-        samples = [] if args.experiment == "experiment2" else None
+        samples = []
         rows = list(extract(run, args.experiment, tmp, sample_rows=samples))
         print_metrics(rows, args.experiment, f"{run} · TP=2", samples=samples)
         if args.experiment == "experiment2":

@@ -20,6 +20,7 @@ for arm in baseline prefix_cache; do
         found=0
         for prof in "${profiles[@]}"; do
             [[ -d "$prof" ]] || continue
+            [[ -d "$prof/device_1" ]] || continue
             found=1
             db="$prof/device_1/sqlite/hccl_single_device.db"
             if [[ ! -s "$db" ]]; then
