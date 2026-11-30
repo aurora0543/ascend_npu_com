@@ -3,4 +3,4 @@
 *.patch text eol=lf
 *.xlsx binary
 *.pptx binary
-*.csv text eol=lf
+experiments/experiment1-prefix-cache/history/20261128T110929Z/*.csv text eol=lf
