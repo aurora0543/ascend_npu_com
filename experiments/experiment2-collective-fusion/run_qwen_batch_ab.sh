@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-MODEL_DIR=${MODEL_DIR:-$ROOT_DIR/models/Qwen2.5-7B-Instruct-FP16}
+MODEL_DIR=${MODEL_DIR:-$ROOT_DIR/models/Qwen2.5-7B-Instruct}
 RESULT_DIR=${RESULT_DIR:-$ROOT_DIR/results/experiment2-collective-fusion-$(date -u +%Y%m%dT%H%M%SZ)}
 MAX_OUTPUT_LENGTH=${MAX_OUTPUT_LENGTH:-16}
 ROUNDS=${BATCH_CONTROL_ROUNDS:-3}

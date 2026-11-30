@@ -4,32 +4,41 @@
 
 当前采集入口为实验 1、2、5，使用双卡 Ascend 310P3、MindIE 3.1.0、CANN 9.0.1 和 Qwen2.5-7B-Instruct FP16。实验 3、4 与补充测试保留供查阅。
 
-### 1. 从魔塔下载并准备 FP16 权重
+### 1. 从魔塔下载模型并设置精度
 
-在云端 MindIE 容器的 Bash 中，从仓库根目录执行。原始 checkpoint 下载到项目的 `models/Qwen2.5-7B-Instruct/`，转换后的 FP16 副本保存到同级的 `models/Qwen2.5-7B-Instruct-FP16/`。首次准备两份权重，建议预留至少 35 GB 磁盘空间。[魔塔 Qwen 下载说明](https://www.modelscope.cn/posts/402)
+在云端 MindIE 容器的 Bash 中，从仓库根目录执行。模型目录为项目下的 `models/Qwen2.5-7B-Instruct/`。已有模型可直接从修改配置开始。[魔塔 Qwen 下载说明](https://www.modelscope.cn/posts/402)
 
 ```bash
 export REPO="$PWD"
 mkdir -p "$REPO/models"
-python3 -m pip install modelscope safetensors
+python3 -m pip install modelscope
 modelscope download --model qwen/Qwen2.5-7B-Instruct \
   --local_dir "$REPO/models/Qwen2.5-7B-Instruct"
 ```
 
-三个实验使用 FP16。转换脚本用容器内已有的 PyTorch 在 CPU 上逐分片转换 BF16 张量，同时将副本的 `config.json` 声明设为 `float16`。已有转换完成的 FP16 目录可以直接用于下一步。
+在原目录的 `config.json` 中将 `torch_dtype` 设置为 `float16`（FP16）。
 
 ```bash
-python3 "$REPO/supplementary-parallel-strategy/prepare_fp16.py" \
-  --source "$REPO/models/Qwen2.5-7B-Instruct" \
-  --output "$REPO/models/Qwen2.5-7B-Instruct-FP16"
+python3 - "$REPO/models/Qwen2.5-7B-Instruct/config.json" <<'PY_CONFIG'
+import json
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+config = json.loads(path.read_text())
+config["torch_dtype"] = "float16"
+path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n")
+PY_CONFIG
 ```
+
+这个操作只修改配置中的精度声明。实验 1 启动前还会检查 safetensors 张量的实际精度，已有 FP16 权重才能通过该检查。
 
 ### 2. 加载运行环境
 
 继续在同一个 Bash 中执行。环境脚本加载 CANN、ATB、ATB-Models、MindIE Service，并设置 MindIE LLM 的 Python 和动态库路径。
 
 ```bash
-export MODEL_DIR="$REPO/models/Qwen2.5-7B-Instruct-FP16"
+export MODEL_DIR="$REPO/models/Qwen2.5-7B-Instruct"
 export ASCEND_RT_VISIBLE_DEVICES=0,1
 source tools/setup_env.sh
 command -v msprof && npu-smi info

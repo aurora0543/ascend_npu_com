@@ -7,7 +7,7 @@
 从本实验目录执行，下列模型目录替换为本机绝对路径。
 
 ```bash
-export MODEL_DIR="$PWD/../../models/Qwen2.5-7B-Instruct-FP16"
+export MODEL_DIR="$PWD/../../models/Qwen2.5-7B-Instruct"
 source ../../tools/setup_env.sh
 bash run_prefix_cache_ab.sh
 ```
