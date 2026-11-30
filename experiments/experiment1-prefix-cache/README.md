@@ -1,6 +1,6 @@
 # 实验 1 · 前缀缓存
 
-在同一端口运行 baseline 与 prefix cache 服务配置，比较 10 条有共享前缀的请求。默认按 3 轮 ABBA 重复，每次服务启动后先做真实就绪探测和预热。使用双卡 310P3、完整 MindIE Service/MindIE LLM、FP16 safetensors 模型，并预先加载 CANN 使 `msprof` 可用。
+在同一端口运行 baseline 与 prefix cache 服务配置，比较 10 条有共享前缀的请求。默认完成 1 轮 ABBA 对照，每次服务启动后先做真实就绪探测和预热。使用双卡 310P3、完整 MindIE Service/MindIE LLM、FP16 safetensors 模型，并预先加载 CANN 使 `msprof` 可用。
 
 ## 运行与分析
 
@@ -15,7 +15,7 @@ bash tools/export_experiment1.sh results/实验1结果目录名
 python3 tools/plot.py experiment1
 ```
 
-`PREFIX_CACHE_ROUNDS` 可增加 ABBA 重复次数；`PROFILE=0` 只保留请求性能，不会产生通信图表。将 `results/实验1结果目录名` 换成脚本实际打印的本轮结果目录。导出脚本会处理每轮 baseline/prefix_cache 的所有 `PROF_*`。
+`PREFIX_CACHE_ROUNDS` 可增加 ABBA 重复次数；默认单轮结果用于链路验收，不能支持稳定性结论；`PROFILE=0` 只保留请求性能，不会产生通信图表。将 `results/实验1结果目录名` 换成脚本实际打印的本轮结果目录。导出脚本会处理每轮 baseline/prefix_cache 的所有 `PROF_*`。
 
 每轮保存独立服务日志、请求 CSV 和 profiler。`plot.py` 输出 HCCL 调用数、事件累计时长、成对变化与样本范围。HCCL 窗口包含启动、就绪探测、预热和请求；事件可能重叠，累计时长不是请求墙钟延迟。请求 CSV 中的 TTFT/TPOT 与通信事件时间分开解释。
 

@@ -6,7 +6,7 @@
 
 ### 实验 1：前缀缓存
 
-旧测量归档已清除，正在按五轮 ABBA 重新采集。每轮服务启动、预热和请求数据都会保留；报告会区分完整服务窗口 HCCL 事件时间与请求 CSV 的延迟指标。
+旧测量归档已清除，按一轮 ABBA 重新采集并验证作图链路。每轮服务启动、预热和请求数据都会保留；报告会区分完整服务窗口 HCCL 事件时间与请求 CSV 的延迟指标。
 
 ### 实验 2：原生请求合批
 
@@ -24,7 +24,7 @@
 
 ### 实验 5：局部 MLP 重计算
 
-旧 MindIE 历史数据已清除，正在对当前 PyTorch/HCCL 重建入口做五轮平衡顺序采集。每轮保存 decode 计数和 rank profiler；报告会分开列 decode-token 结构指标与完整进程 HCCL 事件时长。
+旧 MindIE 历史数据已清除，对当前 PyTorch/HCCL 重建入口做一轮平衡顺序采集并验证作图链路。每轮保存 decode 计数和 rank profiler；报告会分开列 decode-token 结构指标与完整进程 HCCL 事件时长。
 
 ## 运行环境
 
@@ -62,7 +62,7 @@ export MODEL_DIR="$PWD/supplementary-parallel-strategy/model-fp16"
 
 ## 实验 1 · 前缀缓存
 
-在同一端口按五轮 ABBA 运行 baseline 和 prefix cache 服务配置。每次默认使用 10 条共享前缀请求；设备 1 profiler 窗口覆盖服务启动、预热和请求。
+在同一端口按一轮 ABBA 运行 baseline 和 prefix cache 服务配置。每次默认使用 10 条共享前缀请求；设备 1 profiler 窗口覆盖服务启动、预热和请求。
 
 ```bash
 cd experiments/experiment1-prefix-cache
@@ -94,12 +94,12 @@ python3 tools/plot.py experiment2
 
 ## 实验 5 · 局部 MLP 重计算
 
-该入口用 PyTorch/HCCL 重建 Baseline、V1、R4、R8、R16 五种配置，每个配置按五轮平衡顺序重复。需要 Transformers 4.46.3：
+该入口用 PyTorch/HCCL 重建 Baseline、V1、R4、R8、R16 五种配置，每个配置按一轮平衡顺序运行；此轮用于链路验收，不代表重复性测量。需要 Transformers 4.46.3：
 
 ```bash
 python3 -m pip install 'transformers==4.46.3' accelerate safetensors
 cd experiments/experiment5-local-mlp-recomputation
-RECOMPUTATION_ROUNDS=5 bash run_ab.sh --tokens 160
+bash run_ab.sh --tokens 160
 cd ../..
 python3 tools/plot.py experiment5
 ```

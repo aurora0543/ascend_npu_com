@@ -4,7 +4,7 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$root/../.." && pwd)
 command -v msprof >/dev/null || { echo "msprof missing; source tools/setup_env.sh" >&2; exit 2; }
-rounds=${RECOMPUTATION_ROUNDS:-5}
+rounds=${RECOMPUTATION_ROUNDS:-1}
 [[ "$rounds" =~ ^[1-9][0-9]*$ ]] || { echo "RECOMPUTATION_ROUNDS must be positive" >&2; exit 2; }
 mkdir -p "$repo/results"
 out="$repo/results/experiment5-local-mlp-recomputation-$(date -u +%Y%m%dT%H%M%SZ)"
@@ -30,12 +30,14 @@ for ((round=1; round<=rounds; round++)); do
         mkdir -p "$arm/msprof"
         log="$arm/run.log"
         echo "Round $round_id, replicated layers $layers"
+        python3 "$repo/tools/cleanup_stale_mindie_shm.py"
         msprof --output="$arm/msprof" --hccl=on --task-time=on \
             torchrun --standalone --nproc-per-node=2 "$root/run.py" --model "$MODEL_DIR" \
             --layers "$layers" --output "$arm" "$@" >"$log" 2>&1 || {
                 tail -80 "$log" >&2
                 exit 1
             }
+        python3 "$repo/tools/cleanup_stale_mindie_shm.py"
         found_profile=0
         for prof in "$arm/msprof"/PROF_*; do
             [[ -d "$prof" ]] || continue

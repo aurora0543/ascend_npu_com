@@ -32,14 +32,20 @@ def hccl(folder, device, tmp):
 def extract(run, exp, tmp, sample_rows=None):
     if exp == "experiment1":
         measurements = defaultdict(list)
-        profiles = sorted(run.glob("*_r??_[a-d]_msprof"))
-        if len(profiles) < 4 or len(profiles) % 4:
-            raise ValueError(f"Expected complete ABBA profiler sets under {run}, found {len(profiles)}")
-        for profile in profiles:
-            match = re.fullmatch(r"(baseline|prefix_cache)_r(\d+)_([a-d])_msprof", profile.name)
+        arm_dirs = sorted(run.glob("*_r??_[a-d]_msprof"))
+        if len(arm_dirs) < 4 or len(arm_dirs) % 4:
+            raise ValueError(f"Expected complete ABBA profiler sets under {run}, found {len(arm_dirs)}")
+        for arm_dir in arm_dirs:
+            match = re.fullmatch(r"(baseline|prefix_cache)_r(\d+)_([a-d])_msprof", arm_dir.name)
             if not match:
-                raise ValueError(f"Unexpected experiment 1 profile directory: {profile}")
+                raise ValueError(f"Unexpected experiment 1 profiler directory: {arm_dir}")
             arm, round_id, position = match.groups()
+            profiles=sorted(p for p in arm_dir.glob("PROF_*") if p.is_dir())
+            profile=next((p for p in profiles if
+                          (p/"device_1/sqlite/hccl_single_device.db").is_file() and
+                          (p/"device_1/sqlite/hccl_single_device.db").stat().st_size>0),None)
+            if profile is None:
+                raise ValueError(f"No exported device_1 HCCL database under {arm_dir}")
             calls, ms = hccl(profile, 1, tmp)
             pair = (int(round_id)-1)*2 + (0 if position in ("a", "b") else 1)
             row=(arm, 1, "service window", calls, ms, None, pair)
@@ -75,8 +81,8 @@ def extract(run, exp, tmp, sample_rows=None):
                 yield arm, rank, "two requests (median)", *map(median, zip(*values))
     else:
         rounds=sorted(p for p in run.glob("round-[0-9][0-9]") if p.is_dir())
-        if len(rounds) < 3:
-            raise ValueError(f"Expected at least three measured rounds under {run}")
+        if not rounds:
+            raise ValueError(f"No complete measured rounds under {run}")
         measurements=defaultdict(list)
         for round_path in rounds:
             round_id=int(round_path.name.split("-")[1])
@@ -229,9 +235,23 @@ def print_metrics(rows, exp, source, samples=None):
     elif exp == "experiment1":
         print("Window includes service startup, warm-up, and measured requests; "
               "event durations may overlap and are not wall-clock latency.")
+        if samples:
+            for arm in ("baseline", "prefix_cache"):
+                values=[sample[4] for sample in samples if sample[0]==arm]
+                if values:
+                    print(f"  {ARM_LABELS[arm]} window range (n={len(values)}): "
+                          f"{min(values):,.3f}–{max(values):,.3f} ms")
     else:
         print("Decode-token rows are normalized by recorded decode steps. "
               "Process-window HCCL totals include prefill and decode; event durations may overlap.")
+        if samples:
+            by_variant=defaultdict(list)
+            for sample in samples:
+                if sample[2]=="process window":
+                    by_variant[sample[0],sample[1]].append(sample[4])
+            for (arm,rank),values in by_variant.items():
+                print(f"  {ARM_LABELS.get(arm,arm)} rank {rank} process-window range "
+                      f"(n={len(values)}): {min(values):,.3f}–{max(values):,.3f} ms")
 
 
 def print_request_timing(run):
@@ -363,9 +383,8 @@ def plot(rows, exp, source, output, samples=None):
             "Accumulated event time (ms)" if unit == "Event time (ms)" else unit)
         ax.set_title(title, loc="left", weight="bold", color="#152b45", pad=19)
         subtitle = WINDOW_LABELS[window]
-        if samples and exp == "experiment2" and unit == "Event time (ms)":
-            sample_n = sum(1 for row in samples if row[0] == "separate" and row[1] == 0)
-            subtitle += f" · whiskers show min–max (n={sample_n})"
+        if samples and unit == "Event time (ms)":
+            subtitle += " · whiskers show run min–max"
         ax.text(0, 1.025, subtitle, transform=ax.transAxes,
                 fontsize=8, color="#435773")
         ymax = max(value for _, _, value in entries)

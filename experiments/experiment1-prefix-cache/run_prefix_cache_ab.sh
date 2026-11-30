@@ -9,7 +9,7 @@ MODEL_DIR="${MODEL_DIR:-}"
 SERVICE_ROOT="${MINDIE_SERVICE_ROOT:-/usr/local/Ascend/mindie/3.1.0/mindie-service}"
 SERVICE_BIN="$SERVICE_ROOT/bin/mindieservice_daemon"
 N_REQUESTS="${N_REQUESTS:-10}"
-ROUNDS="${PREFIX_CACHE_ROUNDS:-5}"
+ROUNDS="${PREFIX_CACHE_ROUNDS:-1}"
 PREFIX_WORDS="${PREFIX_WORDS:-256}"
 MAX_TOKENS="${MAX_TOKENS:-16}"
 PORT="${PORT:-1025}"
@@ -71,6 +71,7 @@ RESULT_DIR="$ROOT_DIR/results/experiment1-prefix-cache-$RUN_ID"
 mkdir -p "$ROOT_DIR/results"
 mkdir "$RESULT_DIR"
 chmod 750 "$RESULT_DIR"
+python3 "$ROOT_DIR/tools/cleanup_stale_mindie_shm.py"
 BASE_CONFIG="$RESULT_DIR/baseline.json"
 PREFIX_CONFIG="$RESULT_DIR/prefix_cache.json"
 cp "$EXP_DIR/configs/baseline.json" "$BASE_CONFIG"
@@ -375,11 +376,12 @@ run_arm() {
     echo "Prefix Cache Reporter lines for $label:"
     grep -n 'Prefix Cache Reporter' "$log_file" || echo "(no reporter lines found in service log)"
     cleanup_service
+    python3 "$ROOT_DIR/tools/cleanup_stale_mindie_shm.py"
     sleep 3
     if [[ "$PROFILE" == "1" ]]; then
         echo "msprof artifacts for $label:"
         find "$profiler_dir" -maxdepth 5 -type f -printf '%p (%s bytes)\n' >"$profiler_dir/artifact_manifest.txt"
-        sed -n '1,40p' "$profiler_dir/artifact_manifest.txt"
+        echo "Wrote artifact manifest: $profiler_dir/artifact_manifest.txt"
     fi
 }
 
