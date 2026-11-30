@@ -12,10 +12,15 @@ modelscope download --model qwen/Qwen2.5-7B-Instruct --local_dir models/Qwen2.5-
 bash tools/run_all.sh
 ```
 
-已有仓库和真实 FP16 模型时，在仓库根目录设置 `MODEL_DIR` 后直接执行最后一行。总脚本加载环境、检查设备，按需把默认目录中的 BF16 模型转换为独立 FP16 副本，顺序跑六组对照，自动构建实验 4、导出实验 1 数据并逐项绘图。终端会打印本次 `results/suite-*` 目录，内含日志、汇总和逐样本 CSV、PNG。出现错误时停止；全部成功后写入该目录的 `COMPLETE`。
-
+已有仓库和真实 FP16 模型时，在仓库根目录设置 `MODEL_DIR` 后直接执行最后一行。总脚本加载环境、检查设备，按需把默认目录中的 BF16 模型转换为独立 FP16 副本，按顺序调用六个实验入口。实验 4 缺少现成库时，脚本会先构建。终端打印的 `results/suite-*` 包含汇总表、各实验的分析文件副本及运行日志。全部成功后写入该目录的 `COMPLETE`，出错时保留已生成的结果。
 
 这个仓库包含双卡 Ascend 上的若干推理通信对照。实验目标分为三类：减少 collective 调用、降低 profiler 记录的 collective 事件累计时长、观察端到端请求时间。三者不能互相替代：调用数减少不自动等于 HCCL 时间或请求延迟下降；HCCL 事件累计时间也可能重叠，不能当作墙钟时间或物理链路字节数。
+
+## 统一对照表
+
+启用 profiler 的单项实验在本轮 `analysis/` 下生成 `<实验ID>-comparison.csv`，同时输出逐配置 CSV、逐样本 CSV 和 PNG。总脚本依次调用各实验入口，汇总它们产出的对照表为 `comparison.csv`。每行记录同一实验、同一设备和采样窗口内的 baseline 与 variant，列出 HCCL 调用数、累计通信事件时间、逻辑数据量、工作负载耗时、前后变化百分比及输出一致性证据。正百分比表示减少。计时窗口和 profiler 随行保存，实验参数见对应原始运行目录的 `run_metadata.txt`。实验 1 是完整服务采集与单独的 HTTP 请求计时，实验 5 是解码采样窗口与逐步墙钟计时。表中设备纯计算时间和物理链路字节标记为未采集，输出一致性检查覆盖同输入的文本或 token ID。
+
+实验 1 默认关闭 Runtime API 采集，保留 HCCL 和任务时间。诊断时可用 `MSPROF_RUNTIME_API=on bash tools/run_all.sh` 恢复该采集。轻量设置的 310P3 实机验证仍待完成。[CANN msprof 参数说明](https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/900/devaids/Profiling/atlasprofiling_16_0011.html)
 
 ## 当前实验与证据状态
 
@@ -49,7 +54,7 @@ Excel 中的“通信与计算融合”对应 [FlashComm 长输入预填充对�
 
 五项实验和 FlashComm 都有独立采集入口。共同目标环境是两张 Ascend 310P3、CANN 9.0.1、MindIE 3.1.0 和 Qwen2.5-7B-Instruct FP16；各实验还会用到 ATB-Models、torch_npu 或 Transformers，具体以对应实验说明为准。实验 4 还需要与安装版匹配的 C++ 构建环境。
 
-以下准备命令从仓库根目录运行。已有完整模型时可跳过下载。模型目录默认为 `models/Qwen2.5-7B-Instruct/`：
+单跑任一实验时，先在同一个 Bash 会话执行下方准备命令，再从仓库根目录运行对应入口。已有完整模型时可跳过下载。模型目录默认为 `models/Qwen2.5-7B-Instruct/`：
 
 ```bash
 mkdir -p models
@@ -74,7 +79,7 @@ python3 supplementary-parallel-strategy/prepare_fp16.py
 export MODEL_DIR="$PWD/supplementary-parallel-strategy/model-fp16"
 ```
 
-选定 FP16 目录后从仓库根目录执行 `bash tools/check_ascend.sh` 检查命令、分片完整性和可见设备数量，再查看 npu-smi 输出确认设备空闲。实验 1 另外需要 msprof，实验 4 另外需要打过补丁的库。
+选定 FP16 目录后，从仓库根目录执行 `bash tools/check_ascend.sh` 检查命令、分片完整性和可见设备数量，再查看 npu-smi 输出确认设备空闲。实验 1 另外需要 msprof，实验 4 另外需要打过补丁的库。
 
 一次只运行一个双卡实验。采集脚本会把原始数据写入 `results/` 下带 UTC 时间码的目录。不要在采集中运行另一个实验。
 
@@ -92,15 +97,7 @@ export MODEL_DIR="$PWD/supplementary-parallel-strategy/model-fp16"
 bash experiments/experiment1-prefix-cache/run_prefix_cache_ab.sh
 ```
 
-采集完成后，使用运行脚本打印的结果路径调用导出脚本，再生成通信表与图：
-
-```bash
-run="results/experiment1-prefix-cache-时间码"
-bash tools/export_experiment1.sh "$run"
-python3 tools/plot.py experiment1 --run "$run"
-```
-
-`plot.py` 会打印各 arm 的 HCCL 调用数、事件累计时长和相对变化，并写入 `resource/latest/` 与 `plots/`。导出仅适用于启用 profiler 的采集。
+入口自动导出 device 1 的 HCCL 数据库，再生成本轮对照表和图。
 
 ## 实验 2 · 原生请求合批
 
@@ -108,7 +105,6 @@ python3 tools/plot.py experiment1 --run "$run"
 
 ```bash
 ATB_PROFILING_ENABLE=1 bash experiments/experiment2-collective-fusion/run_qwen_batch_ab.sh
-python3 tools/plot.py experiment2
 ```
 
 终端摘要同时列出每 rank 的调用数、事件累计时间、逻辑载荷、ABBA 逐对变化和事件时长观测范围，并列两 rank 调用总数。图中的事件时间柱为各 arm 中位数，误差线展示该 arm 配对样本的最小值和最大值。事件累计时长是 trace 中 HCCL 事件 `dur` 的求和；可能重叠，不是设备墙钟耗时或物理链路流量。
@@ -117,7 +113,6 @@ python3 tools/plot.py experiment2
 
 ```bash
 bash experiment3-dap-dual-microbatch/run_ab.sh
-python3 tools/plot.py experiment3
 ```
 
 每组保存五份逐 rank 请求 trace、逐请求 `trace_metrics.csv` 和生成结果。绘图按 rank 取五次样本中位数。[配置与验收条件](experiment3-dap-dual-microbatch/README.md)
@@ -128,7 +123,6 @@ python3 tools/plot.py experiment3
 bash experiment4-chunked-collective/build.sh
 # 使用构建结束打印的 export BUILT_ATB_MODELS=... 命令
 bash experiment4-chunked-collective/run_model_chunk_ab.sh
-python3 tools/plot.py experiment4
 ```
 
 两种配置各采集一次逐 rank trace。脚本核对建图标记和生成 token 后写入 `COMPLETE`。[构建依赖与故障排查](experiment4-chunked-collective/README.md)
@@ -140,7 +134,6 @@ python3 tools/plot.py experiment4
 ```bash
 python3 -m pip install 'transformers==4.46.3' accelerate safetensors
 bash experiments/experiment5-local-mlp-recomputation/run_ab.sh --tokens 160
-python3 tools/plot.py experiment5
 ```
 
 完整生成 160 token；图表和终端区分全部 decode 步的结构计数与前 16 个 decode 步的 profiler 通信事件累计时长。采集由每 rank 的 torch_npu profiler 自动导出；单配置默认最多 300 秒，超时停止。
@@ -149,7 +142,6 @@ python3 tools/plot.py experiment5
 
 ```bash
 bash experiments/flashcomm/run_ab.sh
-python3 tools/plot.py flashcomm
 ```
 
 每种配置预热后采一条长输入，检查启用状态、生成结果和两卡 trace。[运行要求](experiments/flashcomm/README.md)
@@ -159,12 +151,20 @@ python3 tools/plot.py flashcomm
 ```text
 results/<experiment>-<UTC时间码>/   本机原始采集，默认不纳入版本控制
   run_metadata.txt                  软件包版本、ATB/仓库提交及采集参数
-resource/latest/<experiment>.csv   最近一次提取的逐配置指标
-plots/<experiment>.png             最近一次提取的图
+  analysis/                         本轮逐配置、逐样本和前后对照 CSV，以及 PNG
+results/suite-*/comparison.csv      六项实验的统一对照表
 plots/history/                      仅保留实验 2 的历史预览
 ```
 
-采集和验收通过后写入 `COMPLETE`。实验 1、2 关闭 profiler 时仅保留请求数据。`tools/plot.py` 只选择带 `COMPLETE` 的最新时间码目录；同时有多轮时，可用 `--run /绝对路径` 指定已完成的原始数据目录，或用 `--output-dir /绝对路径` 将 CSV 和 PNG 写到同一目录。实验 1 先导出所选轮次的原始 profiler 数据。
+结果目录的 `COMPLETE` 表示原始采集通过验收，`analysis/COMPLETE` 表示本轮 CSV 和 PNG 已生成。实验 1 用 `PROFILE=0`、实验 2 用 `ATB_PROFILING_ENABLE=0` 时仅保留请求数据。
+
+原始采集已完成时，可以从仓库根目录重做分析，无需再次启动推理。将下面的实验 ID 和路径替换为本次运行的信息。实验 ID 为 `experiment1` 至 `experiment5` 或 `flashcomm`。
+
+```bash
+bash tools/analyze_run.sh experiment1 /绝对路径/结果目录
+```
+
+历史数据可直接出图，默认写到 `plots/experiment*-history.png`。
 
 ```bash
 python3 tools/plot.py experiment1 --history
@@ -181,7 +181,8 @@ python3 tools/plot.py experiment5 --history
 | 缺少模型、模块或库 | 核对 `MODEL_DIR` 和 `source tools/setup_env.sh` 的返回码。实验 4 核对 `BUILT_ATB_MODELS`、固定上游提交和补丁建图标记。 |
 | 启动或退出超时 | 先查看该次路径下的日志和 `npu-smi info`。退出 124 表示整项超时。实验 1 另有 `STARTUP_TIMEOUT`，实验 5 的单配置另有 `VARIANT_TIMEOUT`。确认旧进程结束后，在新目录重跑。 |
 | 端口冲突 | 实验 1 换用一组空闲的连续端口，`PORT` 是第一项。 |
-| 缺 trace、数据库或 COMPLETE | 确认命令退出码和 profiler 开关。实验 1 在原始采集所在机器执行导出，单个导出默认 600 秒，可用 `EXPORT_TIMEOUT_SECONDS` 调整。其他实验需要将每个 rank 的 trace 一并复制。 |
+| 采集目录有 `COMPLETE`，分析目录尚未完成 | 找到该项入口的错误日志，修复后用 `tools/analyze_run.sh` 重做分析。实验 1 的单次导出默认限时 600 秒，可用 `EXPORT_TIMEOUT_SECONDS` 调整。 |
+| 采集目录缺 `COMPLETE` | 查看采集退出码、profiler 开关和原始日志。启用 profiler 后重跑失败项。 |
 | 输出或 FlashComm 状态校验失败 | 查看该组日志和生成记录。失败轮次保留用于定位，重新采集前核对模型、图配置和补丁。 |
 
 ## 其他材料

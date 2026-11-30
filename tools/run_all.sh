@@ -25,16 +25,15 @@ echo "Suite results: $suite"
 trap 'echo "Failed at line $LINENO. Logs: $suite" >&2' ERR
 
 collect() {
-    local id=$1 log run
+    local id=$1 analysis
     shift
-    log="$suite/$id.log"
-    bash "$@" 2>&1 | tee "$log"
-    run=$(sed -nE 's/^(Results directory|Raw results|Results): (.*)$/\2/p' "$log" | tail -1)
-    [[ -f "$run/COMPLETE" ]] || { echo "$id: missing COMPLETE at $run" >&2; return 1; }
-    if [[ "$id" == experiment1 ]]; then
-        bash tools/export_experiment1.sh "$run"
+    EXPERIMENT_RESULT_FILE="$suite/$id.source" bash "$@" 2>&1 | tee "$suite/$id.log"
+    IFS= read -r analysis < "$suite/$id.source"
+    if [[ ! -f "$analysis/COMPLETE" || ! -f "$analysis/$id-comparison.csv" ]]; then
+        echo "$id: missing completed analysis in $analysis" >&2
+        return 1
     fi
-    python3 tools/plot.py "$id" --run "$run" --output-dir "$suite"
+    cp -R "$analysis" "$suite/$id"
 }
 collect experiment1 experiments/experiment1-prefix-cache/run_prefix_cache_ab.sh
 collect experiment2 experiments/experiment2-collective-fusion/run_qwen_batch_ab.sh
@@ -47,5 +46,6 @@ fi
 collect experiment4 experiment4-chunked-collective/run_model_chunk_ab.sh
 collect experiment5 experiments/experiment5-local-mlp-recomputation/run_ab.sh --tokens 160
 collect flashcomm experiments/flashcomm/run_ab.sh
+python3 tools/compare_suite.py "$suite"
 touch "$suite/COMPLETE"
 echo "All experiments completed. CSV, PNG and logs: $suite"

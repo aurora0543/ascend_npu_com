@@ -41,3 +41,4 @@ for arm in off on; do
 done
 cmp "$run/off/output.txt" "$run/on/output.txt"
 touch "$run/COMPLETE"
+bash "$repo/tools/analyze_run.sh" flashcomm "$run"

@@ -29,3 +29,4 @@ done
 cmp "$out/standard/outputs.json" "$out/dap/outputs.json"
 echo "Five paired outputs match."
 touch "$out/COMPLETE"
+bash "$repo/tools/analyze_run.sh" experiment3 "$out"

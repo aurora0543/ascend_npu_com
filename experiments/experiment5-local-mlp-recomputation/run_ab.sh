@@ -98,5 +98,6 @@ for round_id in range(1,rounds+1):
 
 PY
 touch "$out/COMPLETE"
+bash "$repo/tools/analyze_run.sh" experiment5 "$out"
 touch "$out/ACCEPTED"
 echo "Raw results: $out"

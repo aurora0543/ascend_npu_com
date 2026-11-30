@@ -11,6 +11,7 @@ from statistics import median
 from shutil import copyfile
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
+from compare_suite import comparisons, write_comparisons
 from export_experiment1 import arm_profiles, verify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -540,6 +541,7 @@ def main():
     print(f"Raw input: {run}", flush=True)
     data = (args.output_dir or ROOT / "resource/latest") / (name + ".csv")
     chart = (args.output_dir or ROOT / "plots") / (name + ".png")
+    comparison = data.with_name(f"{args.experiment}-comparison.csv")
     with TemporaryDirectory() as temp:
         tmp = Path(temp)
         samples = []
@@ -553,6 +555,8 @@ def main():
             writer = csv.writer(stream)
             writer.writerow(("run", *FIELDS))
             writer.writerows((run.name, *r) for r in rows)
+        write_comparisons(tmp / comparison.name,
+                          list(comparisons(args.experiment, run, read_csv(tmp / data.name))))
         if samples:
             sample_output = data.with_name(data.stem + '-samples.csv')
             with (tmp / sample_output.name).open('w', newline='') as stream:
@@ -562,7 +566,7 @@ def main():
         quality_note = ' · OUTPUT CHECK FAILED' if (run/'QUALITY_FAILED').exists() else ''
         plot(rows, args.experiment, f"Run {run.name} · TP=2{quality_note}",
              tmp / chart.name, samples=samples)
-        outputs=(data, chart, sample_output) if samples else (data, chart)
+        outputs = (data, chart, sample_output, comparison) if samples else (data, chart, comparison)
         for dest in outputs:
             dest.parent.mkdir(parents=True, exist_ok=True)
             with NamedTemporaryFile(dir=dest.parent, delete=False) as staged:

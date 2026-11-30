@@ -56,16 +56,19 @@ def main():
     prompt = runner.tokenizer.encode(" communication", add_special_tokens=False)
     inputs = [torch.full((7,), prompt[0], dtype=torch.long) for _ in range(2)]
     records = []
+    timings = []
     for _ in range(5):
-        texts, counts, _ = runner.infer(inputs=inputs, batch_size=2, max_output_length=1,
+        texts, counts, seconds = runner.infer(inputs=inputs, batch_size=2, max_output_length=1,
                                         ignore_eos=True, is_chat_model=False)
         if rank == 0:
             if len(texts) != 2:
                 raise RuntimeError("Missing paired outputs")
+            timings.append(seconds)
             records.append(dict(texts=texts, counts=counts))
     if arm == "dap" and calls != 5:
         raise RuntimeError(f"rank {rank}: expected 5 paired DAP forwards, got {calls}")
     if rank == 0:
+        (out / "timing.json").write_text(json.dumps(timings))
         (out / "outputs.json").write_text(json.dumps(records, ensure_ascii=False))
 
 

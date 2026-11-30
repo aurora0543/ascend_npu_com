@@ -27,6 +27,7 @@ def request_once(url, model, prompt, max_tokens, api_key, insecure):
     start = time.perf_counter()
     first = None
     times = []
+    content = []
     output_tokens = None
     finished = False
     with urllib.request.urlopen(req, context=context, timeout=600) as response:
@@ -55,6 +56,7 @@ def request_once(url, model, prompt, max_tokens, api_key, insecure):
                 if first is None:
                     first = now
                 times.append(now)
+                content.append(choices[0]["delta"].get("content") or "")
         else:
             if not finished:
                 raise RuntimeError("Completion stream closed before a terminal event")
@@ -69,6 +71,7 @@ def request_once(url, model, prompt, max_tokens, api_key, insecure):
         "tpot_ms": round(tpot, 3) if tpot is not None else "",
         "elapsed_ms": round((end - start) * 1000, 3),
         "stream_chunks": len(times),
+        "output_text": "".join(content),
         "completion_tokens": output_tokens if output_tokens is not None else "",
     }
 

@@ -6,15 +6,17 @@
 
 在双卡 Linux 开发容器内，从本实验目录执行。准备与 MindIE 3.1.0 匹配的 CANN/ATB 开发头文件和库、已安装的 ATB-Models、PyTorch/torch_npu、Git、CMake、C++ 编译器和上游构建依赖。首次构建需要访问 MindIE-LLM 仓库，或通过 MINDIE_SOURCE 指向包含指定提交的本地 Git 仓库。
 
+请先按根 README 准备环境和 Python 依赖。[运行环境](../README.md#运行环境)
+
 ```bash
 export MODEL_DIR=/absolute/path/to/Qwen2.5-7B-Instruct
 bash build.sh
 # 将下面的路径替换为构建结束时打印的 export 值
 export BUILT_ATB_MODELS=/absolute/build/path/examples/atb_models/output/atb_models
 bash run_model_chunk_ab.sh
-cd ..
-python3 tools/plot.py experiment4
 ```
+
+启用 profiler 的单次运行结束后，本轮 `analysis/experiment4-comparison.csv` 提供优化前后对照。同目录还有逐配置 CSV、逐样本 CSV 和 PNG。成功后写入 `analysis/COMPLETE`。
 
 build.sh 在 results 下新建源码目录，检出固定提交 1c18b4b 并应用随附补丁。构建结果也记录在该目录的 build.env，可用 source 加载。已有相同补丁及版本的构建产物时，直接从设置 BUILT_ATB_MODELS 开始。
 
@@ -22,4 +24,4 @@ build.sh 在 results 下新建源码目录，检出固定提交 1c18b4b 并应�
 
 历史 rank 0 两组均为 985 次、662,229,504 B；累计时间由 922.215 增至 1,130.221 ms。[历史 trace 摘要](results/recorded_trace_summary.txt) · [生成校验](results/recorded_generation_summary.txt)
 
-成功轮次保存到仓库根目录的 `results/`，并写入 `COMPLETE`。绘图时可用 `--run` 选中该目录，并生成汇总 CSV、逐样本 CSV 和 PNG。
+成功轮次保存到仓库根目录的 `results/`，并写入 `COMPLETE`。

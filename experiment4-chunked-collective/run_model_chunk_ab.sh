@@ -82,3 +82,4 @@ if outputs[0] != outputs[1]:
 print("Both ranks built chunk2; smoke prompt text and token count match.")
 PY
 touch "$run/COMPLETE"
+bash "$repo/tools/analyze_run.sh" experiment4 "$run"

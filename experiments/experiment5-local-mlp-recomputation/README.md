@@ -6,19 +6,21 @@
 
 当前入口是 PyTorch/HCCL 重建实现，使用 Transformers 4.46.3 的 Qwen2 eager attention；这次重测不沿用旧 MindIE 归档时间。主机须能同时加载两个进程的 checkpoint，两个 NPU 须有足够权重和 KV cache 空间。
 
+请先按根 README 准备环境和 Python 依赖。[运行环境](../../README.md#运行环境)
+
 ```bash
 python3 -m pip install 'transformers==4.46.3' accelerate safetensors
 cd experiments/experiment5-local-mlp-recomputation
 export MODEL_DIR="${MODEL_DIR:-$PWD/../../models/Qwen2.5-7B-Instruct}"
 export ASCEND_RT_VISIBLE_DEVICES=0,1
 bash run_ab.sh --tokens 160
-cd ../..
-python3 tools/plot.py experiment5
 ```
 
-采集按一轮平衡变换顺序运行 Baseline、V1、R4、R8、R16，每个配置每轮一次。每轮内验证同配置两个 rank 的输出一致，并分别记录相对 Baseline 的序列质量检查；后者失败写入 `QUALITY_FAILED`，终端和图明确标注。AllReduce 计数和逻辑输入字节必须通过核验。每次运行写入独立的 JSON、逐 rank 的 torch_npu profiler 原始数据与自动导出的 trace。模型加载完成后才启动采集，不再用外层 msprof 包裹 torchrun。
+启用 profiler 的单次运行结束后，本轮 `analysis/experiment5-comparison.csv` 提供优化前后对照。同目录还有逐配置 CSV、逐样本 CSV 和 PNG。成功后写入 `analysis/COMPLETE`。
 
-`plot.py` 同时打印全部 decode 步的结构计数和 profiler 采样窗口的 HCCL 次数、累计事件时长、逻辑载荷。默认采样前 16 个 decode 步，排除 prefill 和模型加载；完整生成仍为 160 token。`--profile-steps` 可调整采样长度，实际窗口长度保存到 rank JSON 并显示在终端和图上。HCCL event 时长可能重叠，逻辑载荷不是物理链路流量。新运行写入 `results/experiment5-local-mlp-recomputation-<UTC时间码>/`，汇总表写入 `resource/latest/experiment5-local-mlp-recomputation.csv`。
+采集按一轮平衡变换顺序运行 Baseline、V1、R4、R8、R16，每个配置每轮一次。每轮内验证同配置两个 rank 的输出一致，并分别记录相对 Baseline 的序列质量检查；后者失败写入 `QUALITY_FAILED`，终端记录失败原因。AllReduce 计数和逻辑输入字节必须通过核验。每次运行写入独立的 JSON、逐 rank 的 torch_npu profiler 原始数据与自动导出的 trace。模型加载完成后才启动采集，不再用外层 msprof 包裹 torchrun。
+
+`plot.py` 同时打印全部 decode 步的结构计数和 profiler 采样窗口的 HCCL 次数、累计事件时长、逻辑载荷。默认采样前 16 个 decode 步，排除 prefill 和模型加载；完整生成仍为 160 token。`--profile-steps` 可调整采样长度，实际窗口长度保存到 rank JSON 并显示在终端和图上。HCCL event 时长可能重叠，逻辑载荷不是物理链路流量。新运行写入 `results/experiment5-local-mlp-recomputation-<UTC时间码>/`，汇总表写入本轮的 `analysis/`。
 
 ## 实测验收
 

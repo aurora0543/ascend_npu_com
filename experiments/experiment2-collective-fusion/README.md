@@ -6,12 +6,14 @@
 
 从本实验目录执行：
 
+请先按根 README 准备环境和 Python 依赖。[运行环境](../../README.md#运行环境)
+
 ```bash
 export MODEL_DIR="${MODEL_DIR:-$PWD/../../models/Qwen2.5-7B-Instruct}"
 ATB_PROFILING_ENABLE=1 bash run_qwen_batch_ab.sh
-cd ../..
-python3 tools/plot.py experiment2
 ```
+
+启用 profiler 的单次运行结束后，本轮 `analysis/experiment2-comparison.csv` 提供优化前后对照。同目录还有逐配置 CSV、逐样本 CSV 和 PNG。成功后写入 `analysis/COMPLETE`。
 
 默认输出 16 个 token，执行 5 轮；可分别用 MAX_OUTPUT_LENGTH、BATCH_CONTROL_ROUNDS 调整。关闭采集时使用 ATB_PROFILING_ENABLE=0。脚本校验两条请求的生成文本和长度，失败时显示日志尾部。
 

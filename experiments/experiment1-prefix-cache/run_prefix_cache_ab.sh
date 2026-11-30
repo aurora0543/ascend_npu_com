@@ -21,6 +21,7 @@ PORT="${PORT:-1025}"
 MODEL_NAME="${MODEL_NAME:-qwen25_7b}"
 STARTUP_TIMEOUT="${STARTUP_TIMEOUT:-600}"
 PROFILE="${PROFILE:-1}"
+export MSPROF_RUNTIME_API="${MSPROF_RUNTIME_API:-off}"
 MSPROF_BIN="${MSPROF_BIN:-$(command -v msprof || true)}"
 MODEL_DIR_ENV="$MODEL_DIR"
 
@@ -261,6 +262,7 @@ else
 fi
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-10}"
 bash "$ROOT_DIR/tools/record_run_metadata.sh" "$RESULT_DIR" experiment1
+printf 'MSPROF_RUNTIME_API=%s\n' "$MSPROF_RUNTIME_API" >> "$RESULT_DIR/run_metadata.txt"
 printf 'resolved_parameters=MODEL_DIR=%s N_REQUESTS=%s PREFIX_WORDS=%s MAX_TOKENS=%s PORT=%s PROFILE=%s STARTUP_TIMEOUT=%s\n' \
     "$MODEL_DIR" "$N_REQUESTS" "$PREFIX_WORDS" "$MAX_TOKENS" "$PORT" "$PROFILE" "$STARTUP_TIMEOUT" \
     >> "$RESULT_DIR/run_metadata.txt"
@@ -366,7 +368,7 @@ run_arm() {
     echo "Starting $label with $config"
     ACTIVE_CONFIG="$config"
     if [[ "$PROFILE" == "1" ]]; then
-        "$MSPROF_BIN" --output="$profiler_dir" --hccl=on --task-time=on --runtime-api=on \
+        "$MSPROF_BIN" --output="$profiler_dir" --hccl=on --task-time=on --runtime-api="$MSPROF_RUNTIME_API" \
             "$SERVICE_BIN" --config-file "$config" >"$log_file" 2>&1 &
     else
         "$SERVICE_BIN" --config-file "$config" >"$log_file" 2>&1 &
@@ -403,7 +405,7 @@ echo "Repository: $ROOT_DIR"
 echo "Model directory: $MODEL_DIR"
 echo "Ascend SLOG diagnostics are enabled and captured in the service logs."
 if [[ "$PROFILE" == "1" ]]; then
-    echo "msprof HCCL/task-time/runtime-api profiling is enabled; profiled request latencies include profiler overhead."
+    echo "msprof HCCL/task-time profiling enabled (runtime API: $MSPROF_RUNTIME_API); profiled request latencies include profiler overhead."
 else
     echo "msprof collection is disabled (PROFILE=0)."
 fi
@@ -442,4 +444,7 @@ for label in ("baseline", "prefix_cache"):
         print(f"  {col} median={statistics.median(xs):.3f} ms mean={statistics.mean(xs):.3f} ms")
 PY
 echo "Finished. Compare the CSV files and inspect the service logs under $RESULT_DIR."
-if [[ "$PROFILE" == 1 ]]; then touch "$RESULT_DIR/COMPLETE"; fi
+if [[ "$PROFILE" == 1 ]]; then
+    touch "$RESULT_DIR/COMPLETE"
+    bash "$ROOT_DIR/tools/analyze_run.sh" experiment1 "$RESULT_DIR"
+fi

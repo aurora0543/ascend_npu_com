@@ -47,4 +47,7 @@ else
     tail -80 "$log" >&2
     exit 1
 fi
-if [[ "$PROFILE" == 1 ]]; then touch "$RESULT_DIR/COMPLETE"; fi
+if [[ "$PROFILE" == 1 ]]; then
+    touch "$RESULT_DIR/COMPLETE"
+    bash "$ROOT_DIR/tools/analyze_run.sh" experiment2 "$RESULT_DIR"
+fi

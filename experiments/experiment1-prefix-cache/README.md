@@ -6,18 +6,18 @@
 
 从本实验目录执行：
 
+请先按根 README 准备环境和 Python 依赖。[运行环境](../../README.md#运行环境)
+
 ```bash
 export MODEL_DIR="${MODEL_DIR:-$PWD/../../models/Qwen2.5-7B-Instruct}"
 source ../../tools/setup_env.sh
 bash run_prefix_cache_ab.sh
-cd ../..
-run="results/实验1结果目录名"
-bash tools/export_experiment1.sh "$run"
-python3 tools/plot.py experiment1 --run "$run"
 ```
 
-`PREFIX_CACHE_ROUNDS` 可增加 ABBA 重复次数；默认单轮结果用于链路验收，不能支持稳定性结论；`PROFILE=0` 只保留请求性能，不会产生通信图表。将 `results/实验1结果目录名` 换成脚本实际打印的本轮结果目录。导出脚本逐组检查并导出 device 1 的 HCCL 数据库。
+启用 profiler 的单次运行结束后，本轮 `analysis/experiment1-comparison.csv` 提供优化前后对照。同目录还有逐配置 CSV、逐样本 CSV 和 PNG。成功后写入 `analysis/COMPLETE`。
+
+`PREFIX_CACHE_ROUNDS` 可增加 ABBA 重复次数；默认单轮结果用于链路验收，不能支持稳定性结论；`PROFILE=0` 只保留请求性能，不会产生通信图表。导出脚本逐组检查并导出 device 1 的 HCCL 数据库。
 
 每轮保存独立服务日志、请求 CSV 和 profiler。`plot.py` 输出 HCCL 调用数、事件累计时长、成对变化与样本范围。HCCL 窗口包含启动、就绪探测、预热和请求；事件可能重叠，累计时长不是请求墙钟延迟。请求 CSV 中的 TTFT/TPOT 与通信事件时间分开解释。
 
-实验 1 的本轮原始结果在 `results/experiment1-prefix-cache-<UTC时间码>/`，机器生成的汇总表在 `resource/latest/experiment1-prefix-cache.csv`。各实验共同的运行边界见[根 README](../../README.md)。
+实验 1 的本轮原始结果在 `results/experiment1-prefix-cache-<UTC时间码>/`，机器生成的汇总表在本轮的 `analysis/`。各实验共同的运行边界见[根 README](../../README.md)。
