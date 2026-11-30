@@ -102,3 +102,7 @@ experiment3-dap-dual-microbatch/results/*
 experiment4-chunked-collective/results/*
 !/experiment4-chunked-collective/results/recorded_trace_summary.txt
 !/experiment4-chunked-collective/results/recorded_generation_summary.txt
+
+# Current run-derived tables and charts; historical previews are tracked.
+/resource/latest/*.csv
+/plots/*.png

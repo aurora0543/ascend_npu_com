@@ -2,11 +2,10 @@
 # Repeatable MindIE prefix-cache A/B for the local 2-NPU Qwen2.5-7B setup.
 set -Eeuo pipefail
 
-ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-EXP_DIR="$ROOT_DIR/experiment1-prefix-cache"
+ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+EXP_DIR="$ROOT_DIR/experiments/experiment1-prefix-cache"
 MODEL_DIR="${MODEL_DIR:-$ROOT_DIR/models/Qwen2.5-7B-Instruct}"
 SERVICE_ROOT="${MINDIE_SERVICE_ROOT:-/usr/local/Ascend/mindie/3.1.0/mindie-service}"
-LLM_ROOT="${MINDIE_LLM_ROOT:-/usr/local/Ascend/mindie/3.1.0/mindie-llm}"
 SERVICE_BIN="$SERVICE_ROOT/bin/mindieservice_daemon"
 N_REQUESTS="${N_REQUESTS:-10}"
 PREFIX_WORDS="${PREFIX_WORDS:-256}"
@@ -18,8 +17,9 @@ PROFILE="${PROFILE:-1}"
 MSPROF_BIN="${MSPROF_BIN:-$(command -v msprof || true)}"
 
 RUN_ID=$(date -u +%Y%m%dT%H%M%SZ)
-RESULT_DIR="$EXP_DIR/results/$RUN_ID"
-mkdir -p "$RESULT_DIR"
+RESULT_DIR="$ROOT_DIR/results/experiment1-prefix-cache-$RUN_ID"
+mkdir -p "$ROOT_DIR/results"
+mkdir "$RESULT_DIR"
 chmod 750 "$RESULT_DIR"
 BASE_CONFIG="$RESULT_DIR/baseline.json"
 PREFIX_CONFIG="$RESULT_DIR/prefix_cache.json"
@@ -133,14 +133,7 @@ cleanup_service() {
 }
 trap cleanup_service EXIT INT TERM
 
-for required in \
-    /usr/local/Ascend/cann-9.0.1/set_env.sh \
-    /usr/local/Ascend/nnal/atb/set_env.sh \
-    /usr/local/Ascend/atb-models/set_env.sh \
-    "$SERVICE_ROOT/set_env.sh" \
-    "$SERVICE_BIN"; do
-    [[ -e "$required" ]] || { echo "Required path missing: $required" >&2; exit 2; }
-done
+[[ -x "$SERVICE_BIN" ]] || { echo "Missing $SERVICE_BIN" >&2; exit 2; }
 if [[ "$PROFILE" == "1" && -z "$MSPROF_BIN" ]]; then
     echo "PROFILE=1 but msprof was not found; source the CANN environment or set MSPROF_BIN." >&2
     exit 2
@@ -174,19 +167,6 @@ if cfg.get("torch_dtype") != "float16":
 print(f"Verified {seen} FP16 tensors and checkpoint metadata")
 PY
 
-# Load CANN, ATB and MindIE. Do not source the MindIE-LLM helper: it clears /dev/shm.
-# Vendor set_env scripts assume unset shell variables are allowed (for example
-# ZSH_VERSION); temporarily disable nounset while sourcing them.
-set +u
-source /usr/local/Ascend/cann-9.0.1/set_env.sh
-source /usr/local/Ascend/nnal/atb/set_env.sh
-source /usr/local/Ascend/atb-models/set_env.sh
-source "$SERVICE_ROOT/set_env.sh"
-set -u
-export MINDIE_LLM_HOME_PATH="$LLM_ROOT"
-LLM_LIB_DIRS=$(find "$LLM_ROOT/lib" /usr/local/lib64/python3.11/site-packages/torch/lib -type d -printf '%p:')
-export LD_LIBRARY_PATH="${LLM_LIB_DIRS}${LD_LIBRARY_PATH:-}"
-export PYTHONPATH="$LLM_ROOT:$LLM_ROOT/lib:${PYTHONPATH:-}"
 export MINDIE_LOG_TO_STDOUT=1
 export MINDIE_LOG_LEVEL=INFO
 export ASCEND_GLOBAL_LOG_LEVEL=3
@@ -352,3 +332,4 @@ for label in ("baseline", "prefix_cache"):
         print(f"  {col} median={statistics.median(xs):.3f} ms mean={statistics.mean(xs):.3f} ms")
 PY
 echo "Finished. Compare the CSV files and inspect the service logs under $RESULT_DIR."
+if [[ "$PROFILE" == 1 ]]; then touch "$RESULT_DIR/COMPLETE"; fi

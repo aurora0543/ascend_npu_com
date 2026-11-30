@@ -25,7 +25,7 @@ R16 前 128 个完整 Decode step 的设备侧累计通信：rank 0 从 2.099 �
 在已配置 CANN、匹配版本的 PyTorch 和 torch_npu 的双卡 Linux 环境中执行。使用 Transformers 4.46.3 的 Qwen2 eager attention；主机须能同时加载两个进程的 checkpoint，各卡须容纳对应权重及 KV cache。
 
 ```bash
-cd experiment5-local-mlp-recomputation
+cd experiments/experiment5-local-mlp-recomputation
 python3 -m pip install 'transformers==4.46.3' accelerate safetensors
 export MODEL_DIR=/absolute/path/to/Qwen2.5-7B-Instruct
 export ASCEND_RT_VISIBLE_DEVICES=0,1
@@ -36,10 +36,12 @@ bash run_ab.sh --tokens 160
 
 ## 数据位置
 
-- [完整汇总](results/experiment_summary.md)、[第二版报告](results/recorded_report_v2.md)、[机器可读汇总](results/v2_summary.json)
-- [质量对照](results/quality_comparison.json)、[容量公式](results/capacity_model.md)
-- [四配置 HCCL、设备时间和逐层 trace](results/profiles/)、[校验记录](results/evidence/v2_verification.txt)
+- [完整汇总](history/experiment_summary.md)、[第二版报告](history/recorded_report_v2.md)、[机器可读汇总](history/v2_summary.json)
+- [质量对照](history/quality_comparison.json)、[容量公式](history/capacity_model.md)
+- [四配置 HCCL、设备时间和逐层 trace](history/profiles/)、[校验记录](history/evidence/v2_verification.txt)
 
 ## 验收
 
-在本轮 results/run-* 下检查五个 layers-* 目录，每个目录应有 rank0.json 和 rank1.json。默认 160 个输出 token 对应 159 个 decode 步；将 allreduce_calls 和 logical_input_bytes 分别除以 decode_steps。Baseline 应得到每 rank 每步 56 次、401,408 B，R16 应得到 40 次、286,720 B。脚本同时检查本轮各组生成 ID 与本轮 Baseline 一致。若显存不足，请检查是否另有服务占卡以及每卡实际可用显存；R16 还需容纳额外复制权重。
+在本轮 根目录 results/experiment5-local-mlp-recomputation-时间码 下检查五个 layers-* 目录，每个目录应有 rank0.json 和 rank1.json。默认 160 个输出 token 对应 159 个 decode 步；将 allreduce_calls 和 logical_input_bytes 分别除以 decode_steps。Baseline 应得到每 rank 每步 56 次、401,408 B，R16 应得到 40 次、286,720 B。脚本同时检查本轮各组生成 ID 与本轮 Baseline 一致。若显存不足，请检查是否另有服务占卡以及每卡实际可用显存；R16 还需容纳额外复制权重。
+
+原始结果、提取命令及绘图输出位置见[根目录运行说明](../../README.md)。

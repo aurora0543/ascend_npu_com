@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CANN_ENV = Path(os.getenv("CANN_ENV", "/usr/local/Ascend/cann-9.0.1/set_env.sh"))
 ATB_ENV = Path(os.getenv("ATB_ENV", "/usr/local/Ascend/atb-models/set_env.sh"))
 EXPERIMENTS = {
-    "2": ["experiment2-collective-fusion/benchmark_fusion.py", "--warmup", "3", "--iterations", "10"],
-    "2-int8": ["experiment2-collective-fusion/benchmark_int8_reduce.py", "--elements", "262144",
+    "2": ["experiments/experiment2-collective-fusion/benchmark_fusion.py", "--warmup", "3", "--iterations", "10"],
+    "2-int8": ["experiments/experiment2-collective-fusion/benchmark_int8_reduce.py", "--elements", "262144",
                "--scale", "0.001", "--warmup", "3", "--iterations", "10"],
 }
 
