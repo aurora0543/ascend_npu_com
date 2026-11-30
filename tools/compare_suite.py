@@ -113,9 +113,9 @@ def write_comparisons(path, rows):
         writer.writerows(rows)
 
 
-def main(suite):
+def main(suite, experiments=None):
     rows = []
-    for experiment in BASELINES:
+    for experiment in experiments or BASELINES:
         path = suite / experiment / f"{experiment}-comparison.csv"
         table = read_rows(path)
         if not table or any(row["experiment"] != experiment for row in table):
@@ -129,4 +129,14 @@ def main(suite):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("suite", type=Path)
-    main(parser.parse_args().suite)
+    parser.add_argument("--only", help="comma-separated experiment IDs to include")
+    args = parser.parse_args()
+    selected = None
+    if args.only:
+        selected = [item.strip() for item in args.only.split(",") if item.strip()]
+        unknown = set(selected) - BASELINES.keys()
+        if unknown:
+            parser.error(f"unsupported experiment(s): {','.join(sorted(unknown))}")
+        if not selected or len(selected) != len(set(selected)):
+            parser.error("--only must contain unique experiment IDs")
+    main(args.suite, selected)

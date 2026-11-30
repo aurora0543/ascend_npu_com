@@ -12,6 +12,8 @@ modelscope download --model qwen/Qwen2.5-7B-Instruct --local_dir models/Qwen2.5-
 bash tools/run_all.sh
 ```
 
+可用 `--only` 只运行指定实验并生成对应的部分汇总表。例如 `bash tools/run_all.sh --only 1,2,3,5` 会跳过实验 4（也不会构建实验 4），并跳过 FlashComm。也接受 `experiment1,experiment2` 形式；省略参数时仍运行全部实验。
+
 已有仓库和真实 FP16 模型时，在仓库根目录设置 `MODEL_DIR` 后直接执行最后一行。总脚本加载环境、检查设备，按需把默认目录中的 BF16 模型转换为独立 FP16 副本，按顺序调用六个实验入口。实验 4 缺少现成库时，脚本会先构建。终端打印的 `results/suite-*` 包含汇总表、各实验的分析文件副本及运行日志。全部成功后写入该目录的 `COMPLETE`，出错时保留已生成的结果。
 
 这个仓库包含双卡 Ascend 上的若干推理通信对照。实验目标分为三类：减少 collective 调用、降低 profiler 记录的 collective 事件累计时长、观察端到端请求时间。三者不能互相替代：调用数减少不自动等于 HCCL 时间或请求延迟下降；HCCL 事件累计时间也可能重叠，不能当作墙钟时间或物理链路字节数。

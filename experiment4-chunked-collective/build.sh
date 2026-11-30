@@ -21,16 +21,22 @@ env -u LD_LIBRARY_PATH git clone "${MINDIE_SOURCE:-https://github.com/Ascend/Min
 env -u LD_LIBRARY_PATH git -C "$src" checkout --detach 1c18b4b7b907b07025a79f9868c32a0f98c2a8a4
 env -u LD_LIBRARY_PATH git -C "$src" apply "$here/mindie-3.1.0-attention-chunk2.patch"
 fi
-# CMake also links system curl/LDAP. Prefer system libraries for this tool
-# while retaining Ascend-only libraries needed by configure/build checks.
+# CMake also links system curl/LDAP. Prefer system libraries for CMake and
+# make, including the absolute /usr/bin/cmake invoked by generated Makefiles.
 export CHUNK2_REAL_CMAKE=$(command -v cmake)
+export CHUNK2_REAL_MAKE=$(command -v make)
 mkdir -p "$src/build-tools"
 cat > "$src/build-tools/cmake" <<'SH'
 #!/usr/bin/env bash
 export LD_LIBRARY_PATH="/usr/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 exec "$CHUNK2_REAL_CMAKE" "$@"
 SH
-chmod 755 "$src/build-tools/cmake"
+cat > "$src/build-tools/make" <<'SH'
+#!/usr/bin/env bash
+export LD_LIBRARY_PATH="/usr/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$CHUNK2_REAL_MAKE" "$@"
+SH
+chmod 755 "$src/build-tools/cmake" "$src/build-tools/make"
 export PATH="$src/build-tools:$PATH"
 cd "$src/examples/atb_models"
 export CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-2}
