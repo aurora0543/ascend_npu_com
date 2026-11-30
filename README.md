@@ -4,22 +4,23 @@
 
 当前采集入口为实验 1、2、5，使用双卡 Ascend 310P3、MindIE 3.1.0、CANN 9.0.1 和 Qwen2.5-7B-Instruct FP16。实验 3、4 与补充测试保留供查阅。
 
+以下命令都在仓库根目录的同一个 Bash 中执行。
+
 ### 1. 从魔塔下载模型并设置精度
 
-在云端 MindIE 容器的 Bash 中，从仓库根目录执行。模型目录为项目下的 `models/Qwen2.5-7B-Instruct/`。已有模型可直接从修改配置开始。[魔塔 Qwen 下载说明](https://www.modelscope.cn/posts/402)
+模型目录为项目下的 `models/Qwen2.5-7B-Instruct/`。已有模型可直接从修改配置开始。[魔塔 Qwen 下载说明](https://www.modelscope.cn/posts/402)
 
 ```bash
-export REPO="$PWD"
-mkdir -p "$REPO/models"
+mkdir -p models
 python3 -m pip install modelscope
 modelscope download --model qwen/Qwen2.5-7B-Instruct \
-  --local_dir "$REPO/models/Qwen2.5-7B-Instruct"
+  --local_dir models/Qwen2.5-7B-Instruct
 ```
 
 在原目录的 `config.json` 中将 `torch_dtype` 设置为 `float16`（FP16）。
 
 ```bash
-python3 - "$REPO/models/Qwen2.5-7B-Instruct/config.json" <<'PY_CONFIG'
+python3 - "models/Qwen2.5-7B-Instruct/config.json" <<'PY_CONFIG'
 import json
 import sys
 from pathlib import Path
@@ -38,7 +39,7 @@ PY_CONFIG
 继续在同一个 Bash 中执行。环境脚本加载 CANN、ATB、ATB-Models、MindIE Service，并设置 MindIE LLM 的 Python 和动态库路径。
 
 ```bash
-export MODEL_DIR="$REPO/models/Qwen2.5-7B-Instruct"
+export MODEL_DIR="$PWD/models/Qwen2.5-7B-Instruct"
 export ASCEND_RT_VISIBLE_DEVICES=0,1
 source tools/setup_env.sh
 command -v msprof && npu-smi info
@@ -58,16 +59,15 @@ python3 -m pip install 'matplotlib>=3.6'
 
 | 场景 | 在上述 Bash 中执行 | 原始文件与测量窗口 |
 |---|---|---|
-| 1 前缀缓存 | `cd "$REPO/experiments/experiment1-prefix-cache" && bash run_prefix_cache_ab.sh` | 两组服务配置、请求 CSV、服务日志及 msprof 目录。设备 1 的 HCCL 汇总覆盖启动、预热及请求。 |
-| 2 原生合批 | `cd "$REPO/experiments/experiment2-collective-fusion" && bash run_qwen_batch_ab.sh` | run.log 和 torch_npu profiler 的逐 rank 请求 trace。每轮比较相同的两条请求，默认三轮 ABBA。 |
-| 5 局部重计算 | `cd "$REPO/experiments/experiment5-local-mlp-recomputation" && bash run_ab.sh --tokens 160` | 五种复制层数，每组含两个 rank 的解码计数 JSON 及整次进程的 msprof 数据。当前实现使用 PyTorch/HCCL。 |
+| 1 前缀缓存 | `cd experiments/experiment1-prefix-cache && bash run_prefix_cache_ab.sh` | 两组服务配置、请求 CSV、服务日志及 msprof 目录。设备 1 的 HCCL 汇总覆盖启动、预热及请求。 |
+| 2 原生合批 | `cd experiments/experiment2-collective-fusion && bash run_qwen_batch_ab.sh` | run.log 和 torch_npu profiler 的逐 rank 请求 trace。每轮比较相同的两条请求，默认三轮 ABBA。 |
+| 5 局部重计算 | `cd experiments/experiment5-local-mlp-recomputation && bash run_ab.sh --tokens 160` | 五种复制层数，每组含两个 rank 的解码计数 JSON 及整次进程的 msprof 数据。当前实现使用 PyTorch/HCCL。 |
 
 ### 4. 提取表格并绘图
 
-从根目录执行对应的一行。程序选取该实验时间码最新且已完成采集的目录，打印原始输入、CSV 和 PNG 的绝对路径。重复提取会更新同一实验的表和图。
+在仓库根目录执行对应的一行。程序选取该实验时间码最新且已完成采集的目录，打印原始输入、CSV 和 PNG 的绝对路径。重复提取会更新同一实验的表和图。
 
 ```bash
-cd "$REPO"
 python3 tools/process_run.py experiment1
 python3 tools/process_run.py experiment2
 python3 tools/process_run.py experiment5
