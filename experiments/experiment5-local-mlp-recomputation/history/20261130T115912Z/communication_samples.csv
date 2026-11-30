@@ -1,0 +1,21 @@
+run,arm,device_or_rank,window,calls,event_ms,logical_bytes,pair_id
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-0,0,decode token,56.0,,401408.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-0,0,decode profile (16 steps),896.0,21.108477999999984,6422528.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-0,1,decode token,56.0,,401408.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-0,1,decode profile (16 steps),896.0,37.34399399999998,6422528.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-2,0,decode token,54.0,,387072.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-2,0,decode profile (16 steps),864.0,69.25617299999989,6193152.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-2,1,decode token,54.0,,387072.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-2,1,decode profile (16 steps),864.0,14.413568000000037,6193152.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-4,0,decode token,52.0,,372736.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-4,0,decode profile (16 steps),832.0,22.583035999999993,5963776.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-4,1,decode token,52.0,,372736.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-4,1,decode profile (16 steps),832.0,14.63612099999999,5963776.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-8,0,decode token,48.0,,344064.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-8,0,decode profile (16 steps),768.0,48.38760000000007,5505024.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-8,1,decode token,48.0,,344064.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-8,1,decode profile (16 steps),768.0,38.933054999999975,5505024.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-16,0,decode token,40.0,,286720.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-16,0,decode profile (16 steps),640.0,56.13055700000002,4587520.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-16,1,decode token,40.0,,286720.0,0
+experiment5-local-mlp-recomputation-20261130T115912Z,layers-16,1,decode profile (16 steps),640.0,42.46012900000001,4587520.0,0

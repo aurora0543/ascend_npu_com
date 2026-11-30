@@ -5,11 +5,39 @@ import os
 import time
 from datetime import timedelta
 from pathlib import Path
+from types import MethodType
 
 import torch
 import torch.distributed as dist
 import torch_npu
-from transformers import AutoModelForCausalLM, AutoTokenizer
+
+
+def replicated_mlp_forward(self, hidden):
+    """Keep the TP=2 FP16 rounding boundaries while computing both shards locally."""
+    partials = []
+    for gate_proj, up_proj, down_proj in self.local_shards:
+        partials.append(down_proj(self.act_fn(gate_proj(hidden)) * up_proj(hidden)))
+    return partials[0] + partials[1]
+
+
+def replicate_mlp(mlp):
+    shards = torch.nn.ModuleList()
+    for rank in (0, 1):
+        projections = torch.nn.ModuleList()
+        for name, axis in (("gate_proj", 0), ("up_proj", 0), ("down_proj", 1)):
+            original = getattr(mlp, name)
+            if original.bias is not None:
+                raise ValueError("Replicated Qwen MLP projections must be bias-free")
+            weight = original.weight.chunk(2, dim=axis)[rank].contiguous().clone()
+            projection = torch.nn.Linear(weight.shape[1], weight.shape[0], bias=False,
+                                         dtype=weight.dtype, device=weight.device)
+            projection.weight = torch.nn.Parameter(weight, requires_grad=False)
+            projections.append(projection)
+        shards.append(projections)
+    mlp.local_shards = shards
+    for name in ("gate_proj", "up_proj", "down_proj"):
+        delattr(mlp, name)
+    mlp.forward = MethodType(replicated_mlp_forward, mlp)
 
 
 def shard(linear, axis, rank):
@@ -43,10 +71,13 @@ def partition(model, rank, replicated, reduce_output):
             shard(layer.mlp.up_proj, 0, rank)
             shard(layer.mlp.down_proj, 1, rank)
             layer.mlp.down_proj.register_forward_hook(reduce_output)
+        else:
+            replicate_mlp(layer.mlp)
 
 
 @torch.inference_mode()
 def main():
+    from transformers import AutoModelForCausalLM, AutoTokenizer
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--layers", type=int, choices=(0, 2, 4, 8, 16), required=True)
@@ -88,6 +119,7 @@ def main():
         ids = tokenizer(args.prompt, return_tensors="pt").input_ids.to(device)
         past = None
         generated = []
+        token_scores = []
         profiler = None
         if args.profile:
             profiler = torch_npu.profiler.profile(
@@ -110,6 +142,10 @@ def main():
             past = out.past_key_values
             ids = out.logits[:, -1].argmax(dim=-1, keepdim=True)
             generated.append(ids.item())
+            top_values, top_ids = out.logits[:, -1].topk(2, dim=-1)
+            token_scores.append(dict(token_index=step,
+                                     candidates=top_ids[0].tolist(),
+                                     logits=top_values[0].float().tolist()))
             inference_seconds += time.monotonic() - step_started
             if step < 3 or (step + 1) % 16 == 0 or step + 1 == args.tokens:
                 print(f"Rank {rank}: token {step+1}/{args.tokens}; "
@@ -130,13 +166,28 @@ def main():
         result = dict(rank=rank, replicated_layers=args.layers, decode_steps=args.tokens-1,
                       allreduce_calls=count, logical_input_bytes=size, token_ids=generated,
                       inference_seconds=inference_seconds, jit_compile=False)
+        result['top_two_scores'] = token_scores
+        result['replicated_mlp_arithmetic'] = 'two local FP16 shards, then local sum'
         if args.profile:
             result['profile_steps'] = profile_steps
             result['profile_window'] = 'initial decode steps; prefill excluded'
         with (args.output / f"rank{rank}.json").open("x") as stream:
             json.dump(result, stream)
     finally:
+        print(f"Rank {rank}: synchronizing before HCCL shutdown", flush=True)
+        torch.npu.synchronize()
         dist.destroy_process_group()
+        print(f"Rank {rank}: HCCL shutdown complete", flush=True)
+        if 'model' in locals():
+            del model
+        if 'past' in locals():
+            del past
+        if 'out' in locals():
+            del out
+        import gc
+        gc.collect()
+        torch.npu.empty_cache()
+        print(f"Rank {rank}: cleanup complete", flush=True)
 
 
 if __name__ == "__main__":

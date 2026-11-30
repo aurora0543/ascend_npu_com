@@ -88,8 +88,9 @@ for round_id in range(1,rounds+1):
     quality_path.write_text(json.dumps(quality,indent=2)+"\n")
     if any(not item['baseline_tokens_equal'] for item in quality):
         (root/'QUALITY_FAILED').touch()
-        print(f"QUALITY FAILED: see {quality_path}; communication collection remains available")
+        raise SystemExit(f"QUALITY FAILED: see {quality_path}; run is not accepted")
 
 PY
 touch "$out/COMPLETE"
+touch "$out/ACCEPTED"
 echo "Raw results: $out"

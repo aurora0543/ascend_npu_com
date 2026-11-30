@@ -24,7 +24,7 @@
 
 ### 实验 5：局部 MLP 重计算
 
-已完成当前 PyTorch/HCCL 入口的一轮五配置重测，全部生成 160 token，采集/解析/终端指标/CSV/图链路均已贯通。关闭逐形状 JIT 后，Baseline 前向步骤累计约 26.8 秒，R16 约 37.4 秒。通信时间采样前 16 个 decode 步，排除 prefill 和加载。调用数从每步每 rank 56 降至 40；事件累计时间在两个 rank 上变化方向不同，不能据此宣称稳定时间收益。**V1/R16 的输出一致性检查失败**（从第 108 个输出 token 起不同），图和终端已标注。[完整结果和限制](experiments/experiment5-local-mlp-recomputation/history/20261130T105608Z/run_summary.md)
+当前入口五配置重测已通过验收：双 rank 全部 160-token 输出与 Baseline 一致，通信事件计数完整，进程正常退出，采集→终端指标→CSV→图均成功。R16 每步每 rank AllReduce 从 56 减至 40（−28.57%），但本轮通信事件累计时长没有下降，前向步骤累计时间从约 26.9 秒增至 37.7 秒。[最终验收报告](experiments/experiment5-local-mlp-recomputation/history/20261130T115912Z/run_summary.md)
 
 ## 运行环境
 

@@ -1,0 +1,36 @@
+[
+  {
+    "layers": 0,
+    "generated_tokens": 108,
+    "selected_token": 100650,
+    "top_two_at_108": {
+      "token_index": 107,
+      "candidates": [
+        100650,
+        102724
+      ],
+      "logits": [
+        24.96875,
+        24.96875
+      ]
+    },
+    "arithmetic": "two local FP16 shards, then local sum"
+  },
+  {
+    "layers": 16,
+    "generated_tokens": 108,
+    "selected_token": 100650,
+    "top_two_at_108": {
+      "token_index": 107,
+      "candidates": [
+        100650,
+        102724
+      ],
+      "logits": [
+        24.96875,
+        24.96875
+      ]
+    },
+    "arithmetic": "two local FP16 shards, then local sum"
+  }
+]

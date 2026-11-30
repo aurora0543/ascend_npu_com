@@ -1,0 +1,32 @@
+[
+  {
+    "layers": 0,
+    "rank_outputs_equal": true,
+    "baseline_tokens_equal": true,
+    "first_difference_token": null
+  },
+  {
+    "layers": 2,
+    "rank_outputs_equal": true,
+    "baseline_tokens_equal": true,
+    "first_difference_token": null
+  },
+  {
+    "layers": 4,
+    "rank_outputs_equal": true,
+    "baseline_tokens_equal": true,
+    "first_difference_token": null
+  },
+  {
+    "layers": 8,
+    "rank_outputs_equal": true,
+    "baseline_tokens_equal": true,
+    "first_difference_token": null
+  },
+  {
+    "layers": 16,
+    "rank_outputs_equal": true,
+    "baseline_tokens_equal": true,
+    "first_difference_token": null
+  }
+]

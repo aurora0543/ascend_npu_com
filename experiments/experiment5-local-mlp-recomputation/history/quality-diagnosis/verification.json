@@ -1,0 +1,78 @@
+[
+  {
+    "layers": 2,
+    "rank": 0,
+    "baseline_tokens_equal": true,
+    "generated_tokens": 160,
+    "decode_calls": 8586,
+    "top_two_at108": {
+      "token_index": 107,
+      "candidates": [
+        100650,
+        102724
+      ],
+      "logits": [
+        24.96875,
+        24.96875
+      ]
+    },
+    "inference_seconds": 28.146579537540674
+  },
+  {
+    "layers": 2,
+    "rank": 1,
+    "baseline_tokens_equal": true,
+    "generated_tokens": 160,
+    "decode_calls": 8586,
+    "top_two_at108": {
+      "token_index": 107,
+      "candidates": [
+        100650,
+        102724
+      ],
+      "logits": [
+        24.96875,
+        24.96875
+      ]
+    },
+    "inference_seconds": 28.14642886724323
+  },
+  {
+    "layers": 16,
+    "rank": 0,
+    "baseline_tokens_equal": true,
+    "generated_tokens": 160,
+    "decode_calls": 6360,
+    "top_two_at108": {
+      "token_index": 107,
+      "candidates": [
+        100650,
+        102724
+      ],
+      "logits": [
+        24.984375,
+        24.984375
+      ]
+    },
+    "inference_seconds": 37.405333595350385
+  },
+  {
+    "layers": 16,
+    "rank": 1,
+    "baseline_tokens_equal": true,
+    "generated_tokens": 160,
+    "decode_calls": 6360,
+    "top_two_at108": {
+      "token_index": 107,
+      "candidates": [
+        100650,
+        102724
+      ],
+      "logits": [
+        24.984375,
+        24.984375
+      ]
+    },
+    "inference_seconds": 37.40564750880003
+  }
+]

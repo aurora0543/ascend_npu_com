@@ -26,8 +26,14 @@ python3 tools/plot.py experiment5
 
 ## 编译与超时
 
-入口显式设置 `torch.npu.set_compile_mode(jit_compile=False)`，避免递增 KV 长度导致逐形状静态编译。运行日志记录模型加载完成和 token 进度、每步耗时。采样导出会在第 16 个 decode 步后同步发生；`inference_seconds` 只累计前向步骤耗时，排除离线解析等待。`VARIANT_TIMEOUT` 默认为 300 秒，覆盖单配置加载、160-token 推理、采样窗口解析；超时写 `FAILED` 并停止后续配置。只有所有配置完成、同配置两个 rank 一致且 profiler 事件数核验通过才写 `COMPLETE`；相对 Baseline 的输出等价状态单独记录，不因通信计数正确就视为质量通过。
+入口显式设置 `torch.npu.set_compile_mode(jit_compile=False)`，避免递增 KV 长度导致逐形状静态编译。运行日志记录模型加载完成和 token 进度、每步耗时。采样导出会在第 16 个 decode 步后同步发生；`inference_seconds` 只累计前向步骤耗时，排除离线解析等待。`VARIANT_TIMEOUT` 默认为 300 秒，覆盖单配置加载、160-token 推理、采样窗口解析；超时写 `FAILED` 并停止后续配置。只有所有配置完成、进程正常退出、同配置两个 rank 一致且 profiler 事件数核验通过才进入最终验收；相对 Baseline 的输出等价检查也必须通过；失败不写 `COMPLETE`。通过后另写 `ACCEPTED`。
 
-## 修复后的实测结果
+## 最终验收结果
 
-一轮五配置的全部 160-token 推理已完成，Baseline 前向步骤累计约 26.8 秒，R16 约 37.4 秒。全部 profiler 采样计数通过核验，但 V1/R16 从第 108 个输出 token 起与 Baseline 不同，不能作为等价输出优化通过验收。[逐 rank 指标、质量结果和测量窗口](history/20261130T105608Z/run_summary.md)。
+五配置、双 rank 的 160-token 输出全部与本轮 Baseline 一致，所有采样事件计数核验通过，各进程正常退出；采集脚本退出码为 0，写入 `COMPLETE` 和 `ACCEPTED`。R16 调用数/逻辑输入减少 28.57%，但本轮累计通信事件时长没有下降。[最终验收明细和数据](history/20261130T115912Z/run_summary.md)。旧失败采集只作追溯，不代表当前验收状态。
+
+## FP16 数值一致性
+
+复制层在本卡分别计算两份与 TP=2 相同尺寸、连续布局的 MLP 分片，再把两份 FP16 部分结果本地相加；不把它们合成一次完整矩阵乘法。这样尽量保留 Baseline 的舍入边界，又省去跨卡 AllReduce。代价是同卡需要执行两份分片计算，性能必须重新测量。
+
+每次生成保存各步前两名 token 的 logits，以定位接近或并列候选导致的贪心输出分岔。第 108 个 token 的诊断中，两个候选分数均为 24.96875，处于 FP16 并列边界；仅有文本分歧不足以认定模型实现错误。仍保留严格 token 等价检查，不把近似一致直接算作通过，也不能保证所有输入逐 token 完全一致。旧采集结果不会被本次修订覆盖。

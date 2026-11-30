@@ -349,6 +349,9 @@ def plot(rows, exp, source, output, samples=None):
         for unit, value in zip(("Calls", "Event time (ms)", "Logical input (KiB)"), values):
             if value is not None:
                 panels[window, unit].append((arm, rank, value / 1024 if unit.endswith("(KiB)") else value))
+    if exp == 'experiment5':
+        panels={key:entries for key,entries in panels.items()
+                if not (key[0].startswith('decode profile') and key[1]=='Logical input (KiB)')}
     experiment2_callout = None
     if exp == "experiment2":
         # Payload is intentionally unchanged between arms; focus the chart on
@@ -420,7 +423,12 @@ def plot(rows, exp, source, output, samples=None):
         ax.set_title(title, loc="left", weight="bold", color="#152b45", pad=19)
         subtitle = WINDOW_LABELS.get(window, window + ' · prefill excluded')
         if samples and unit == "Event time (ms)":
-            subtitle += " · whiskers show run min–max"
+            counts=defaultdict(int)
+            for row in samples:
+                if row[2]==window:
+                    counts[row[0],row[1]]+=1
+            subtitle += (' · whiskers show run min–max' if max(counts.values(),default=0)>1
+                         else ' · one sample/config/rank')
         ax.text(0, 1.025, subtitle, transform=ax.transAxes,
                 fontsize=8, color="#435773")
         ymax = max(value for _, _, value in entries)
