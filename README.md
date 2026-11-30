@@ -1,14 +1,36 @@
 # Ascend MindIE 通信优化实验
 
-## 上云运行
+这个仓库包含双卡 Ascend 上的若干推理通信对照。实验目标分为三类：减少 collective 调用、降低 profiler 记录的 collective 事件累计时长、观察端到端请求时间。三者不能互相替代：调用数减少不自动等于 HCCL 时间或请求延迟下降；HCCL 事件累计时间也可能重叠，不能当作墙钟时间或物理链路字节数。
 
-当前采集入口为实验 1、2、5，使用双卡 Ascend 310P3、MindIE 3.1.0、CANN 9.0.1 和 Qwen2.5-7B-Instruct FP16。实验 3、4 与补充测试保留供查阅。
+## 当前实验与证据状态
 
-以下命令都在仓库根目录的同一个 Bash 中执行。
+### 实验 1：前缀缓存
 
-### 1. 从魔塔下载模型并设置精度
+已归档的 MindIE Service A/B 确认 10 个测量请求中有 9 个命中 256 个共享前缀 token。设备 1 的整段 profiler 窗口覆盖服务启动、预热和请求：AllReduce 调用数从 8,169 增至 8,320（+1.8%），AllReduce 事件累计时间从 2,780.039 ms 降至 1,973.172 ms（−29.0%）；四类 collective 事件时长之和约从 3,272.49 ms 降至 2,604.65 ms（−20.4%）。请求侧 TPOT 代理值基本持平（+0.4%）。这份证据支持“该窗口观测到事件累计时间下降”，不支持“通信次数减少”或“请求明显加速”。[实验记录与口径](experiments/experiment1-prefix-cache/history/20261128T110929Z/analysis.md)
 
-模型目录为项目下的 `models/Qwen2.5-7B-Instruct/`。已有模型可直接从修改配置开始。[魔塔 Qwen 下载说明](https://www.modelscope.cn/posts/402)
+### 实验 2：原生请求合批
+
+最新归档运行是 2026-11-30 的五轮 ABBA 对照，torch_npu profiler 为每个请求、每个 rank 记录 trace。每 rank 对同等两请求工作量的 HCCL 调用中位数从 1,856 降至 928（−50%），逻辑载荷均为 25,115,648 B。每 rank 的逐对累计事件时长中位变化分别为 −78.4%（rank 0，9/10 对下降）和 −19.0%（rank 1，6/10 对下降）；但单独看两 arm 中位数，rank 1 从 713.239 升至 991.809 ms，受极端样本影响。两请求的 `PARunner.infer` 时间中位数从 38.281 s 降至 18.909 s（−50.6%），这是推理时间，不是通信时间。该轮确实采集了通信事件时间，但轮间波动很大，不能把有限样本描述成稳定或因果的通信时长下降。
+
+最新运行的可复核摘要和逐配对指标保存在[本轮摘要](experiments/experiment2-collective-fusion/history/20261130T065028Z/run_summary.md)与[通信 CSV](experiments/experiment2-collective-fusion/history/20261130T065028Z/communication_summary.csv)。较早的同日三轮运行及 11 月 29 日历史运行分别归档在[三轮摘要](experiments/experiment2-collective-fusion/history/20261130T060238Z/run_summary.md)和[历史逐轮数据](experiments/experiment2-collective-fusion/history/20261129T141838Z/communication_summary.csv)。旧运行的逐对变化也很分散：11 月 29 日 rank 0、1 的六对样本中，batch 时长较低的分别为 3 对和 4 对。各轮分别分析，不跨运行合并。解读请看[实验 2 说明](experiments/experiment2-collective-fusion/README.md)。
+
+### 实验 3：DAP 双微批预填充
+
+历史 rank 0 的 collective 次数从 58 增至 116，逻辑载荷不变（5,974,016 B）；当前记录不支持通信开销下降。[逐轮数据](experiment3-dap-dual-microbatch/results/recorded_trace_summary.txt)
+
+### 实验 4：分块归约图
+
+历史 rank 0 两种模式均为 985 次、662,229,504 B，事件累计时长从 922.215 增至 1,130.221 ms；该运行没有观测到通信收益。[trace 摘要](experiment4-chunked-collective/results/recorded_trace_summary.txt)
+
+### 实验 5：局部 MLP 重计算
+
+归档的 MindIE 实测确认 R16 每 rank 每 decode token 的 AllReduce 从 56 次降至 40 次（−28.57%）。两个 rank 的设备侧累计区间都下降，host HCCL 调用区间反而上升；R16 TPOT 也增加。当前仓库的运行入口是 PyTorch/HCCL 重建实现，不能把它与归档的 MindIE profiler 时间混为同一次运行。[完整测量口径和代价](experiments/experiment5-local-mlp-recomputation/history/recorded_report_v2.md)
+
+## 运行环境
+
+采集入口为实验 1、2、5。共同目标环境是两张 Ascend 310P3、CANN 9.0.1、MindIE 3.1.0 和 Qwen2.5-7B-Instruct FP16；各实验还会用到 ATB-Models、torch_npu 或 Transformers，具体以对应实验说明为准。实验 3、4 和补充测试是独立的历史/研究入口。
+
+以下准备命令从仓库根目录运行。已有完整模型时可跳过下载。模型目录默认为 `models/Qwen2.5-7B-Instruct/`：
 
 ```bash
 mkdir -p models
@@ -17,102 +39,95 @@ modelscope download --model qwen/Qwen2.5-7B-Instruct \
   --local_dir models/Qwen2.5-7B-Instruct
 ```
 
-在原目录的 `config.json` 中将 `torch_dtype` 设置为 `float16`（FP16）。
+实验 1 要求实际 safetensors 权重和 `config.json` 声明均为 FP16；脚本会核验权重，不会把 BF16 权重仅靠改配置伪装成 FP16。配置 CANN/MindIE 环境并确认设备可用：
 
 ```bash
-python3 - "models/Qwen2.5-7B-Instruct/config.json" <<'PY_CONFIG'
-import json
-import sys
-from pathlib import Path
-
-path = Path(sys.argv[1])
-config = json.loads(path.read_text())
-config["torch_dtype"] = "float16"
-path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n")
-PY_CONFIG
-```
-
-这个操作只修改配置中的精度声明。实验 1 启动前还会检查 safetensors 张量的实际精度，已有 FP16 权重才能通过该检查。
-
-### 2. 加载运行环境
-
-继续在同一个 Bash 中执行。环境脚本加载 CANN、ATB、ATB-Models、MindIE Service，并设置 MindIE LLM 的 Python 和动态库路径。
-
-```bash
+python3 -m pip install safetensors 'matplotlib>=3.6'
 export MODEL_DIR="$PWD/models/Qwen2.5-7B-Instruct"
 export ASCEND_RT_VISIBLE_DEVICES=0,1
 source tools/setup_env.sh
-command -v msprof && npu-smi info
+command -v msprof
+npu-smi info
 python3 -c 'import torch, torch_npu; print(torch.__version__, torch.npu.device_count())'
 ```
 
-实验 5 使用 Transformers 4.46.3 的 eager attention，需安装对应依赖。绘图使用 matplotlib，可在复制回原始结果后于本机执行。
+若下载到的是 BF16 checkpoint，需先转换权重；只改 `config.json` 不会转换张量。仓库脚本会创建独立的 FP16 副本，且拒绝覆盖已有目标目录：
+
+```bash
+python3 supplementary-parallel-strategy/prepare_fp16.py
+export MODEL_DIR="$PWD/supplementary-parallel-strategy/model-fp16"
+```
+
+一次只运行一个双卡实验。采集脚本会把原始数据写入 `results/` 下带 UTC 时间码的目录。不要在采集中运行另一个实验。
+
+## 实验 1 · 前缀缓存
+
+在同一端口先后运行 baseline 和 prefix cache 服务配置。默认使用 10 条共享前缀请求，设备 1 profiler 窗口覆盖服务启动、预热和请求。
+
+```bash
+cd experiments/experiment1-prefix-cache
+bash run_prefix_cache_ab.sh
+cd ../..
+```
+
+采集完成后，使用运行脚本打印的结果路径调用导出脚本，再生成通信表与图：
+
+```bash
+bash tools/export_experiment1.sh results/experiment1-prefix-cache-时间码
+python3 tools/plot.py experiment1
+```
+
+`plot.py` 会打印各 arm 的 HCCL 调用数、事件累计时长和相对变化，并写入 `resource/latest/` 与 `plots/`。导出仅适用于启用 profiler 的采集。
+
+## 实验 2 · 原生请求合批
+
+默认三轮 ABBA，每次比较两条请求分别执行与原生 batch=2；脚本核对生成文本和长度。profiler trace 按请求和 rank 配对。
+
+```bash
+cd experiments/experiment2-collective-fusion
+ATB_PROFILING_ENABLE=1 bash run_qwen_batch_ab.sh
+cd ../..
+python3 tools/plot.py experiment2
+```
+
+终端摘要同时列出每 rank 的调用数、事件累计时间、逻辑载荷及相对变化，并列两 rank 调用总数和事件时长观测范围。图中的事件时间柱为中位数，误差线展示该轮配对的最小值和最大值。事件累计时长是 trace 中 HCCL 事件 `dur` 的求和；可能重叠，不是设备墙钟耗时或物理链路流量。
+
+## 实验 5 · 局部 MLP 重计算
+
+该入口用 PyTorch/HCCL 重建 Baseline、V1、R4、R8、R16 五种配置，不等同于归档报告中的 MindIE Service 测量。需要 Transformers 4.46.3：
 
 ```bash
 python3 -m pip install 'transformers==4.46.3' accelerate safetensors
-python3 -m pip install 'matplotlib>=3.6'
+cd experiments/experiment5-local-mlp-recomputation
+bash run_ab.sh --tokens 160
+cd ../..
+python3 tools/plot.py experiment5
 ```
 
-### 3. 进入所选实验目录采集
+图表和终端结果分别区分每 decode token 的结构计数/逻辑输入，与整段进程 profiler 的 HCCL 时间；整段窗口包含 prefill，不应和 decode-token 行直接比较。
 
-每次运行一项，保持两卡空闲。脚本打印本轮原始结果的绝对路径。时间码采用 UTC，格式为 YYYYMMDDTHHMMSSZ。完成对照后写入 COMPLETE 标记。
+## 输出和复核
 
-| 场景 | 在上述 Bash 中执行 | 原始文件与测量窗口 |
-|---|---|---|
-| 1 前缀缓存 | `cd experiments/experiment1-prefix-cache && bash run_prefix_cache_ab.sh` | 两组服务配置、请求 CSV、服务日志及 msprof 目录。设备 1 的 HCCL 汇总覆盖启动、预热及请求。 |
-| 2 原生合批 | `cd experiments/experiment2-collective-fusion && bash run_qwen_batch_ab.sh` | run.log 和 torch_npu profiler 的逐 rank 请求 trace。每轮比较相同的两条请求，默认三轮 ABBA。 |
-| 5 局部重计算 | `cd experiments/experiment5-local-mlp-recomputation && bash run_ab.sh --tokens 160` | 五种复制层数，每组含两个 rank 的解码计数 JSON 及整次进程的 msprof 数据。当前实现使用 PyTorch/HCCL。 |
+```text
+results/<experiment>-<UTC时间码>/   本机原始采集，默认不纳入版本控制
+  run_metadata.txt                  软件包版本、ATB/仓库提交及采集参数
+resource/latest/<experiment>.csv   最近一次提取的逐配置指标
+plots/<experiment>.png             最近一次提取的图
+plots/history/                      随仓库提供的历史结果预览
+```
 
-### 4. 提取表格并绘图
-
-在仓库根目录执行对应的一行。程序选取该实验时间码最新且已完成采集的目录，打印原始输入、CSV 和 PNG 的绝对路径。重复提取会更新同一实验的表和图。
+每个采集入口在成功且启用 profiler 后写入 `COMPLETE`。`tools/plot.py` 只选择带 `COMPLETE` 的最新时间码目录；历史归档可显式重绘：
 
 ```bash
-python3 tools/process_run.py experiment1
-python3 tools/process_run.py experiment2
-python3 tools/process_run.py experiment5
+python3 tools/plot.py experiment2 --history
 ```
 
-| 位置 | 内容 |
-|---|---|
-| `results/<实验名>-<时间码>/` | 每轮独立保存的原始采集 |
-| `resource/latest/<实验名>.csv` | 本轮各配置、设备、统计窗口、调用次数、事件累计时间（ms）、逻辑输入量（B）及来源目录 |
-| `plots/<实验名>.png` | 同一统计窗口内的配置对照图 |
-| `plots/history/` | 随仓库提供的历史实测预览：[前缀缓存](plots/history/experiment1.png) · [原生合批](plots/history/experiment2.png) · [MindIE 局部重计算](plots/history/experiment5.png) |
+结果中的“逻辑载荷”由 trace 的元素数和 dtype 推导，不是实测物理链路字节。事件累计时间是 profiler event duration 的总和，可能有并行重叠。各实验 README 和归档报告记录窗口边界、设备/Rank、请求数、缺失数据及历史版本；若记录之间口径不同，应分别引用，不合并平均。
 
-可以用 `python3 tools/process_run.py experiment2 --history` 从历史实测归档重新生成预览图。将实验编号替换为 1 或 5 可重绘对应图。
+## 其他材料
 
-表中空值表示该窗口未采集该指标。实验 2 对每个 rank 的两次逐条推理求和，与一次 batch 推理配对，再取各组中位数。实验 5 将解码调用数和逻辑字节除以实际 decode 步数，整次进程的 HCCL 次数和时间另列。事件累计时间可包含重叠，物理链路流量需另行测量。
-
-若提取器提示缺少 hccl_single_device.db，在目标机对提示目录中的每个 PROF_* 目录执行 `msprof --export=on --output=/绝对路径/PROF_目录` 后重新提取。实验 1 若设置 PROFILE=0、实验 2 若设置 ATB_PROFILING_ENABLE=0，仅保留请求结果，通信图表需要重新开启采集。
-
-## 历史结果
-
-历史实测使用双卡 Ascend 310P3、CANN 9.0.1、MindIE 3.1.0，张量并行度为 TP=2。表中箭头表示从基线切换到实验配置，通信时间为对应窗口内通信事件的累计时长。
-
-### 已验证
-
-| 实验与对照 | 集合通信次数 | 通信时间 | 通信数据量 |
-|---|---:|---|---|
-| 1 · 前缀缓存关闭 → 开启 | 8,919 → 9,075 | **3,272.487 → 2,604.650 ms（−20.4%）** | 未采集 |
-| 2 · 两条请求逐条执行 → 原生 batch | **每 rank 1,856 → 928（−50%）** | rank 0：688.935 → 223.121 ms；rank 1：131.878 → 78.664 ms | 每 rank 的 trace 载荷均为 25,115,648 B |
-| 5 · 重计算，Baseline → R16 | **每 token、每 rank 的 AllReduce 由 56 → 40（−28.57%）** | rank 0：2.099 → 1.084 ms/token；rank 1：2.402 → 1.341 ms/token | 每 token、每 rank 的 AllReduce 逻辑输入 **401,408 → 286,720 B（−28.57%）** |
-
-**实验 1** 的 10 条请求中，9 条复用了 256 个前缀 token。时间窗口包含服务启动、预热和请求，AllReduce 累计时间下降 29.0%。[配置与请求记录](experiments/experiment1-prefix-cache/history/20261128T110929Z/analysis.md)
-
-**实验 2** 采用 3 轮交错对照，表中时间为各 rank 的中位数。两条请求合批后输出文本与 token 数一致，相同载荷通过一半的调用完成。[逐轮通信汇总](experiments/experiment2-collective-fusion/history/20261129T141838Z/communication_summary.csv)
-
-**实验 5** 在两个 rank 上分别计算前 16 层的完整 MLP，保留全部 28 次 Attention 归约和后 12 层的 MLP 归约。Batch=1，每次归约输入为 3,584 个 FP16 元素。表中次数按 159 个解码步折算，每个 rank 的实测总数由 **8,904 降至 6,360**；设备时间取前 128 个完整步。每步省去 112 KiB 逻辑输入，物理链路字节数未采集。代价为每 rank 增加 3,108 MiB 权重，平均 TPOT 从 51.482 升至 69.311 ms。[权重配置、质量对照与逐层记录](experiments/experiment5-local-mlp-recomputation/README.md)
-
-### 未实现
-
-DAP 双微批和分块归约图均已完成对照测试，两项在当前配置下均未实现预期的通信开销下降。
-
-| 实验与对照 | 集合通信次数 | HCCL 累计时间 | trace 载荷 |
-|---|---:|---:|---:|
-| 3 · 标准 batch → DAP 双微批预填充 | 58 → 116 | 1.763 → 5.906 ms | 均为 5,974,016 B |
-| 4 · 分块归约图 mode=0 → mode=1 | 985 → 985 | 922.215 → 1,130.221 ms | 均为 662,229,504 B |
-
-实验 3 取 rank 0 的 5 次配对中位时间，双微批使相同载荷分两批通信。实验 4 取 rank 0 单次推理，分块后次数和载荷均持平，累计通信时间增加 22.56%。[实验 3 逐轮记录](experiment3-dap-dual-microbatch/results/recorded_trace_summary.txt) · [实验 4 分类型记录](experiment4-chunked-collective/results/recorded_trace_summary.txt)
-
-[补充测试与观察](appendix/README.md)
+- [实验 1：脚本与结果细节](experiments/experiment1-prefix-cache/README.md)
+- [实验 2：脚本与逐轮结果](experiments/experiment2-collective-fusion/README.md)
+- [实验 5：重建入口与 MindIE 归档报告](experiments/experiment5-local-mlp-recomputation/README.md)
+- [实验 3](experiment3-dap-dual-microbatch/README.md) · [实验 4](experiment4-chunked-collective/README.md)
+- [补充测试与适用边界](appendix/README.md)

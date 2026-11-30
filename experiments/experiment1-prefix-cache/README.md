@@ -14,16 +14,24 @@ bash run_prefix_cache_ab.sh
 
 默认端口为 1025，可用 PORT 改动。PROFILE=0 仅采集请求性能。服务启动失败时查看终端末尾及结果目录的服务日志。等待真实推理就绪的默认上限为 600 秒，可通过 STARTUP_TIMEOUT 调整。
 
-脚本打印本轮 results 子目录。两份请求 CSV 分别记录 TTFT、TPOT 代理值和请求时延。查看 prefix_cache_service.log 中的 Prefix Cache Reporter，核对实际命中数。对启用采集的运行，执行以下命令导出同一设备的 HCCL 次数和事件时间：
+脚本打印本轮结果目录的绝对路径。两份请求 CSV 分别记录 TTFT、TPOT 代理值和请求时延。查看 prefix_cache_service.log 中的 Prefix Cache Reporter，核对实际命中数。对启用采集的运行，在仓库根目录依次执行导出和提取：
 
 ```bash
-run=../../results/本轮目录名
+cd ../..
+bash tools/export_experiment1.sh results/实验1结果目录名
+python3 tools/plot.py experiment1
+```
+
+将 `results/实验1结果目录名` 替换为采集脚本打印路径相对于仓库根目录的路径。导出脚本处理 baseline 和 prefix_cache 下的所有 `PROF_*` 目录。若需单独检查设备 1 的 HCCL 统计，可在本实验目录执行：
+
+```bash
+run=../../results/实验1结果目录名
 for arm in baseline prefix_cache; do
     python3 ../../tools/summarize_hccl.py "$run/${arm}_msprof" \
         --device device_1 --label "$arm" --output "$run/${arm}_hccl.csv"
 done
 ```
 
-汇总需要 msprof 导出后的 hccl_single_device.db；若采集仅生成 PROF_* 原始目录，先在目标环境执行 msprof --export=on --output=对应的PROF目录。total_time_ns 除以一百万换算为 ms。历史窗口含启动和预热，缓存命中 9/10，设备 1 累计通信时间下降 20.4%。[历史记录](history/20261128T110929Z/analysis.md)
+total_time_ns 除以一百万换算为 ms。历史窗口含启动和预热，缓存命中 9/10，设备 1 累计通信时间下降 20.4%。[历史记录](history/20261128T110929Z/analysis.md)
 
 原始结果、提取命令及绘图输出位置见[根目录运行说明](../../README.md)。

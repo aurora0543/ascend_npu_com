@@ -36,7 +36,7 @@ bash run_ab.sh --tokens 160
 
 ## 数据位置
 
-- [完整汇总](history/experiment_summary.md)、[第二版报告](history/recorded_report_v2.md)、[机器可读汇总](history/v2_summary.json)
+- [历史资料索引](history/README.md)、[完整汇总](history/experiment_summary.md)、[第二版报告](history/recorded_report_v2.md)、[机器可读汇总](history/v2_summary.json)
 - [质量对照](history/quality_comparison.json)、[容量公式](history/capacity_model.md)
 - [四配置 HCCL、设备时间和逐层 trace](history/profiles/)、[校验记录](history/evidence/v2_verification.txt)
 

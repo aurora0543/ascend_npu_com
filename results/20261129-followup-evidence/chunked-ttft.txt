@@ -1,4 +1,0 @@
-Profiler disabled; same 1600-word prompt, TP=2, FP16, one generated token per request; interleaved order 0/1/1/0/0/1.
-mode 0: 530.644, 458.233, 459.036 ms; median 459.036 ms
-mode 1: 527.705, 574.035, 574.807 ms; median 574.035 ms
-chunk2 median delta: 114.999 ms (+25.05%).

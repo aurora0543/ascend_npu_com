@@ -8,6 +8,12 @@ mkdir -p "$repo/results"
 out="$repo/results/experiment5-local-mlp-recomputation-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir "$out"
 echo "Results: $out"
+bash "$repo/tools/record_run_metadata.sh" "$out" experiment5
+{
+    printf 'script_arguments='
+    printf '%q ' "$@"
+    printf '\n'
+} >> "$out/run_metadata.txt"
 for layers in 0 2 4 8 16; do
     mkdir -p "$out/layers-$layers/msprof"
     log="$out/layers-$layers/run.log"

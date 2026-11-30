@@ -256,6 +256,10 @@ else
     unset HCCL_EXEC_TIMEOUT
 fi
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-10}"
+bash "$ROOT_DIR/tools/record_run_metadata.sh" "$RESULT_DIR" experiment1
+printf 'resolved_parameters=MODEL_DIR=%s N_REQUESTS=%s PREFIX_WORDS=%s MAX_TOKENS=%s PORT=%s PROFILE=%s STARTUP_TIMEOUT=%s\n' \
+    "$MODEL_DIR" "$N_REQUESTS" "$PREFIX_WORDS" "$MAX_TOKENS" "$PORT" "$PROFILE" "$STARTUP_TIMEOUT" \
+    >> "$RESULT_DIR/run_metadata.txt"
 
 # Create matched service configs; only plugin_params differs between the two arms.
 python3 - "$BASE_CONFIG" "$PREFIX_CONFIG" "$MODEL_DIR" "$MODEL_NAME" "$PORT" <<'PY'

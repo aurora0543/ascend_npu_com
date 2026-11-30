@@ -24,6 +24,9 @@ if [[ "$PROFILE" == "1" ]]; then
     export PROFILING_LEVEL=${PROFILING_LEVEL:-Level0}
     export PROFILING_FILEPATH=$RESULT_DIR/profiler
 fi
+bash "$ROOT_DIR/tools/record_run_metadata.sh" "$RESULT_DIR" experiment2
+printf 'resolved_parameters=MODEL_DIR=%s MAX_OUTPUT_LENGTH=%s ROUNDS=%s PROFILE=%s\n' \
+    "$MODEL_DIR" "$MAX_OUTPUT_LENGTH" "$ROUNDS" "$PROFILE" >> "$RESULT_DIR/run_metadata.txt"
 
 log="$RESULT_DIR/run.log"
 if torchrun --standalone --nproc-per-node=2 \

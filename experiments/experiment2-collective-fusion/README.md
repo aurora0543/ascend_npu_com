@@ -13,7 +13,15 @@ ATB_PROFILING_ENABLE=1 bash run_qwen_batch_ab.sh
 
 默认输出 16 个 token，执行 3 轮；可分别用 MAX_OUTPUT_LENGTH、BATCH_CONTROL_ROUNDS 调整。关闭采集时使用 ATB_PROFILING_ENABLE=0。脚本校验两条请求的生成文本和长度，失败时显示日志尾部。
 
-结果目录含 run.log 和 profiler/ 下各 rank 的原始 trace。每个 rank 每轮的 6 条 trace 依序对应逐条的两个请求、两次原生 batch、再逐条的两个请求。比较相同工作量时，逐条组按相邻两个请求求和，batch 组取一次推理；各 rank 单独比较。历史每 rank 的调用数从 1,856 降至 928，逻辑载荷均为 25,115,648 B。[历史配对表](history/20261129T141838Z/communication_summary.csv)
+结果目录含 `run.log` 和 `profiler/` 下各 rank 的原始逐请求 trace。每轮顺序为 separate、batch、batch、separate；separate 的两条单请求 trace 配成一个工作量，batch 使用一条 trace。脚本逐 rank 汇总 HCCL 调用、trace 事件累计时长与按元素 dtype 推导的逻辑载荷。事件时长可能重叠，不是物理链路流量或端到端墙钟时间。
+
+## 最新五轮测量
+
+2026-11-30 五轮运行中，每 rank 每对请求的 HCCL 调用中位数从 1,856 降至 928（−50%），逻辑载荷保持 25,115,648 B。各 arm 单独计算的事件时长中位数为 rank 0：522.405 → 32.266 ms，rank 1：713.239 → 991.809 ms。按 ABBA 配对逐对计算后再取中位百分比变化，rank 0 为 −78.4%（10 对中 9 对 batch 较低），rank 1 为 −19.0%（10 对中 6 对较低）。事件时间范围很宽，且 rank 1 两种汇总口径方向相反；这批样本是观察性证据，不能据此声称稳定或因果的通信时长下降。
+
+同一运行的 `PARunner.infer` 两请求合计时间中位数为 separate 38.281 s、batch 18.909 s（−50.6%）。这是请求推理时间，不是通信时间。五轮逐对 profiler 汇总和采集限制见[本轮报告](history/20261130T065028Z/run_summary.md)与[通信 CSV](history/20261130T065028Z/communication_summary.csv)；原始 trace 和完整 `run.log` 留在本机 `results/`，默认不随版本库分发。
+
+较早的同日三轮运行单独保存在[三轮摘要](history/20261130T060238Z/run_summary.md)；2026-11-29 的历史运行保存在[历史逐轮表](history/20261129T141838Z/communication_summary.csv)。各轮单独分析，不跨运行合并均值。
 
 同目录中的 benchmark_fusion.py、benchmark_int8_reduce.py 和 run_qwen_flashcomm.py 是其他测试入口。本实验主表使用 run_qwen_batch_ab.sh。
 
