@@ -4,13 +4,32 @@
 
 当前采集入口为实验 1、2、5，使用双卡 Ascend 310P3、MindIE 3.1.0、CANN 9.0.1 和 Qwen2.5-7B-Instruct FP16。实验 3、4 与补充测试保留供查阅。
 
-### 1. 在容器的 Bash 中准备一次环境
+### 1. 从魔塔下载并准备 FP16 权重
 
-从仓库根目录执行。将模型路径换成实际目录。环境脚本加载 CANN、ATB、ATB-Models、MindIE Service，并设置 MindIE LLM 的 Python 和动态库路径。
+在云端 MindIE 容器的 Bash 中，从仓库根目录执行。原始 checkpoint 下载到项目的 `models/Qwen2.5-7B-Instruct/`，转换后的 FP16 副本保存到同级的 `models/Qwen2.5-7B-Instruct-FP16/`。首次准备两份权重，建议预留至少 35 GB 磁盘空间。[魔塔 Qwen 下载说明](https://www.modelscope.cn/posts/402)
 
 ```bash
 export REPO="$PWD"
-export MODEL_DIR=/absolute/path/to/Qwen2.5-7B-Instruct
+mkdir -p "$REPO/models"
+python3 -m pip install modelscope safetensors
+modelscope download --model qwen/Qwen2.5-7B-Instruct \
+  --local_dir "$REPO/models/Qwen2.5-7B-Instruct"
+```
+
+三个实验使用 FP16。转换脚本用容器内已有的 PyTorch 在 CPU 上逐分片转换 BF16 张量，同时将副本的 `config.json` 声明设为 `float16`。已有转换完成的 FP16 目录可以直接用于下一步。
+
+```bash
+python3 "$REPO/supplementary-parallel-strategy/prepare_fp16.py" \
+  --source "$REPO/models/Qwen2.5-7B-Instruct" \
+  --output "$REPO/models/Qwen2.5-7B-Instruct-FP16"
+```
+
+### 2. 加载运行环境
+
+继续在同一个 Bash 中执行。环境脚本加载 CANN、ATB、ATB-Models、MindIE Service，并设置 MindIE LLM 的 Python 和动态库路径。
+
+```bash
+export MODEL_DIR="$REPO/models/Qwen2.5-7B-Instruct-FP16"
 export ASCEND_RT_VISIBLE_DEVICES=0,1
 source tools/setup_env.sh
 command -v msprof && npu-smi info
@@ -24,7 +43,7 @@ python3 -m pip install 'transformers==4.46.3' accelerate safetensors
 python3 -m pip install 'matplotlib>=3.6'
 ```
 
-### 2. 进入所选实验目录采集
+### 3. 进入所选实验目录采集
 
 每次运行一项，保持两卡空闲。脚本打印本轮原始结果的绝对路径。时间码采用 UTC，格式为 YYYYMMDDTHHMMSSZ。完成对照后写入 COMPLETE 标记。
 
@@ -34,7 +53,7 @@ python3 -m pip install 'matplotlib>=3.6'
 | 2 原生合批 | `cd "$REPO/experiments/experiment2-collective-fusion" && bash run_qwen_batch_ab.sh` | run.log 和 torch_npu profiler 的逐 rank 请求 trace。每轮比较相同的两条请求，默认三轮 ABBA。 |
 | 5 局部重计算 | `cd "$REPO/experiments/experiment5-local-mlp-recomputation" && bash run_ab.sh --tokens 160` | 五种复制层数，每组含两个 rank 的解码计数 JSON 及整次进程的 msprof 数据。当前实现使用 PyTorch/HCCL。 |
 
-### 3. 提取表格并绘图
+### 4. 提取表格并绘图
 
 从根目录执行对应的一行。程序选取该实验时间码最新且已完成采集的目录，打印原始输入、CSV 和 PNG 的绝对路径。重复提取会更新同一实验的表和图。
 

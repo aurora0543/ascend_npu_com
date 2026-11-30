@@ -7,7 +7,7 @@
 从本实验目录执行：
 
 ```bash
-export MODEL_DIR=/absolute/path/to/Qwen2.5-7B-Instruct
+export MODEL_DIR="$PWD/../../models/Qwen2.5-7B-Instruct-FP16"
 ATB_PROFILING_ENABLE=1 bash run_qwen_batch_ab.sh
 ```
 

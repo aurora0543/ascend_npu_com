@@ -4,7 +4,7 @@ set -Eeuo pipefail
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 EXP_DIR="$ROOT_DIR/experiments/experiment1-prefix-cache"
-MODEL_DIR="${MODEL_DIR:-$ROOT_DIR/models/Qwen2.5-7B-Instruct}"
+MODEL_DIR="${MODEL_DIR:-$ROOT_DIR/models/Qwen2.5-7B-Instruct-FP16}"
 SERVICE_ROOT="${MINDIE_SERVICE_ROOT:-/usr/local/Ascend/mindie/3.1.0/mindie-service}"
 SERVICE_BIN="$SERVICE_ROOT/bin/mindieservice_daemon"
 N_REQUESTS="${N_REQUESTS:-10}"

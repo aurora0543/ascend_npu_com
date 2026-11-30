@@ -27,7 +27,7 @@ R16 前 128 个完整 Decode step 的设备侧累计通信：rank 0 从 2.099 �
 ```bash
 cd experiments/experiment5-local-mlp-recomputation
 python3 -m pip install 'transformers==4.46.3' accelerate safetensors
-export MODEL_DIR=/absolute/path/to/Qwen2.5-7B-Instruct
+export MODEL_DIR="$PWD/../../models/Qwen2.5-7B-Instruct-FP16"
 export ASCEND_RT_VISIBLE_DEVICES=0,1
 bash run_ab.sh --tokens 160
 ```

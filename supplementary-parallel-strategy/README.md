@@ -10,4 +10,4 @@ set -o pipefail
     2>&1 | tee tp-baseline.log
 ```
 
-查看日志中的 rank 配置及逐次生成记录。历史 PP、EP 与层切分受初始化、设备数量和显存条件限制，目前交付的可运行对照为 TP 基线。若只有 BF16 checkpoint，prepare_fp16.py 可将仓库 models/Qwen2.5-7B-Instruct 转换为本目录下的新 model-fp16 副本；需要 safetensors、torch、足够磁盘空间，源目录与目标目录需支持硬链接。
+查看日志中的 rank 配置及逐次生成记录。历史 PP、EP 与层切分受初始化、设备数量和显存条件限制，目前交付的可运行对照为 TP 基线。可用 `prepare_fp16.py --source <原始目录> --output <FP16目录>` 转换 BF16 checkpoint；需要 safetensors、torch、足够磁盘空间。
