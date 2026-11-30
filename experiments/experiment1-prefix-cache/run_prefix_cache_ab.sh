@@ -4,7 +4,8 @@ set -Eeuo pipefail
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 EXP_DIR="$ROOT_DIR/experiments/experiment1-prefix-cache"
-MODEL_DIR="${MODEL_DIR:-$ROOT_DIR/models/Qwen2.5-7B-Instruct}"
+MODEL_NAME_HINT="Qwen2.5-7B-Instruct"
+MODEL_DIR="${MODEL_DIR:-}"
 SERVICE_ROOT="${MINDIE_SERVICE_ROOT:-/usr/local/Ascend/mindie/3.1.0/mindie-service}"
 SERVICE_BIN="$SERVICE_ROOT/bin/mindieservice_daemon"
 N_REQUESTS="${N_REQUESTS:-10}"
@@ -15,6 +16,54 @@ MODEL_NAME="${MODEL_NAME:-qwen25_7b}"
 STARTUP_TIMEOUT="${STARTUP_TIMEOUT:-600}"
 PROFILE="${PROFILE:-1}"
 MSPROF_BIN="${MSPROF_BIN:-$(command -v msprof || true)}"
+MODEL_DIR_ENV="$MODEL_DIR"
+
+# Resolve the checkpoint directory. MODEL_DIR wins when it points at a real
+# directory; otherwise fall back to the known locations so a stale value left
+# in the shell (for example MODEL_DIR=/models/... copied from another
+# container) does not abort the run.
+model_candidates() {
+    local hint
+    for hint in "$MODEL_NAME_HINT" "$MODEL_NAME_HINT-FP16"; do
+        printf '%s\n' "$ROOT_DIR/models/$hint" "/models/$hint" "$HOME/models/$hint"
+    done
+}
+
+resolve_model_dir() {
+    local candidate
+    if [[ -n "$MODEL_DIR_ENV" ]]; then
+        if [[ -d "$MODEL_DIR_ENV" ]]; then
+            printf '%s\n' "$MODEL_DIR_ENV"
+            return 0
+        fi
+        echo "Ignoring MODEL_DIR=$MODEL_DIR_ENV (not a directory); searching known locations." >&2
+    fi
+    while IFS= read -r candidate; do
+        if [[ -d "$candidate" ]]; then
+            printf '%s\n' "$candidate"
+            return 0
+        fi
+    done < <(model_candidates)
+    return 1
+}
+
+if ! MODEL_DIR=$(resolve_model_dir); then
+    {
+        echo "Model directory missing. Looked for:"
+        if [[ -n "$MODEL_DIR_ENV" ]]; then
+            echo "  $MODEL_DIR_ENV (from MODEL_DIR; not a directory)"
+        fi
+        while IFS= read -r candidate; do
+            echo "  $candidate"
+        done < <(model_candidates)
+        echo "Download the checkpoint or set MODEL_DIR to an existing Qwen2.5-7B-Instruct directory."
+    } >&2
+    exit 2
+fi
+if [[ ! -f "$MODEL_DIR/config.json" || ! -f "$MODEL_DIR/model.safetensors.index.json" ]]; then
+    echo "Model directory $MODEL_DIR is incomplete: expected config.json and model.safetensors.index.json; download the full checkpoint." >&2
+    exit 2
+fi
 
 RUN_ID=$(date -u +%Y%m%dT%H%M%SZ)
 RESULT_DIR="$ROOT_DIR/results/experiment1-prefix-cache-$RUN_ID"
@@ -134,6 +183,30 @@ cleanup_service() {
 trap cleanup_service EXIT INT TERM
 
 [[ -x "$SERVICE_BIN" ]] || { echo "Missing $SERVICE_BIN" >&2; exit 2; }
+
+# MindIE needs CANN, ATB, MindIE and Torch shared libraries on the loader path.
+# A bare `bash run_prefix_cache_ab.sh` does not have them, so load the
+# repository environment script unless the daemon already resolves cleanly.
+# Third-party env scripts are not `set -u` clean (e.g. ZSH_VERSION), hence the
+# temporary nounset relaxation.
+missing_libs() {
+    ldd "$SERVICE_BIN" 2>/dev/null | grep -c 'not found' || true
+}
+if [[ "$(missing_libs)" -gt 0 && -f "$ROOT_DIR/tools/setup_env.sh" ]]; then
+    echo "Loading runtime environment from $ROOT_DIR/tools/setup_env.sh"
+    set +u
+    # shellcheck disable=SC1091
+    source "$ROOT_DIR/tools/setup_env.sh"
+    set -u
+fi
+if [[ "$(missing_libs)" -gt 0 ]]; then
+    echo "MindIE daemon still cannot resolve its shared libraries:" >&2
+    ldd "$SERVICE_BIN" 2>/dev/null | grep 'not found' >&2 || true
+    echo "Load the container environment first: source $ROOT_DIR/tools/setup_env.sh" >&2
+    exit 2
+fi
+MSPROF_BIN="${MSPROF_BIN:-$(command -v msprof || true)}"
+
 if [[ "$PROFILE" == "1" && -z "$MSPROF_BIN" ]]; then
     echo "PROFILE=1 but msprof was not found; source the CANN environment or set MSPROF_BIN." >&2
     exit 2
@@ -306,6 +379,8 @@ run_arm() {
 }
 
 echo "Results directory: $RESULT_DIR"
+echo "Repository: $ROOT_DIR"
+echo "Model directory: $MODEL_DIR"
 echo "Ascend SLOG diagnostics are enabled and captured in the service logs."
 if [[ "$PROFILE" == "1" ]]; then
     echo "msprof HCCL/task-time/runtime-api profiling is enabled; profiled request latencies include profiler overhead."
