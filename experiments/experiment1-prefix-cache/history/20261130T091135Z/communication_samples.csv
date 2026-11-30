@@ -1,0 +1,5 @@
+arm,pair_id,device,calls,event_ms,window
+baseline,0,1,9013,3344.70791,service startup + warmup + 10 requests
+baseline,1,1,9143,3639.952245,service startup + warmup + 10 requests
+prefix_cache,0,1,8898,1971.508477,service startup + warmup + 10 requests
+prefix_cache,1,1,8943,2106.251841,service startup + warmup + 10 requests

@@ -16,10 +16,14 @@ cd ../..
 python3 tools/plot.py experiment5
 ```
 
-采集按一轮平衡变换顺序运行 Baseline、V1、R4、R8、R16，每个配置每轮一次。每轮内验证两个 rank 的输出 token 序列一致，并校验 AllReduce 计数和逻辑输入字节。每次运行写入独立的 JSON、`msprof` 原始数据与导出数据库。
+采集按一轮平衡变换顺序运行 Baseline、V1、R4、R8、R16，每个配置每轮一次。每轮内验证两个 rank 的输出 token 序列一致，并校验 AllReduce 计数和逻辑输入字节。每次运行写入独立的 JSON、逐 rank 的 torch_npu profiler 原始数据与自动导出的 trace。模型加载完成后才启动采集，不再用外层 msprof 包裹 torchrun。
 
-`plot.py` 同时打印 decode-token 结构计数和整段进程 profiler 的 HCCL 次数/累计时长、逐轮变化与范围；整段窗口包含 prefill，不能和 decode-token 行直接比较。HCCL event 时长可能重叠，逻辑载荷不是物理链路流量。新运行写入 `results/experiment5-local-mlp-recomputation-<UTC时间码>/`，汇总表写入 `resource/latest/experiment5-local-mlp-recomputation.csv`。
+`plot.py` 同时打印全部 decode 步的结构计数和 profiler 采样窗口的 HCCL 次数、累计事件时长、逻辑载荷。默认采样前 16 个 decode 步，排除 prefill 和模型加载；完整生成仍为 160 token。`--profile-steps` 可调整采样长度，实际窗口长度保存到 rank JSON 并显示在终端和图上。HCCL event 时长可能重叠，逻辑载荷不是物理链路流量。新运行写入 `results/experiment5-local-mlp-recomputation-<UTC时间码>/`，汇总表写入 `resource/latest/experiment5-local-mlp-recomputation.csv`。
 
 ## 实测验收
 
 160 个输出 token 对应 159 个 decode 步。Baseline 应为每 rank 每步 56 次 AllReduce、401,408 B；R16 应为 40 次、286,720 B。若显存不足，先确认没有其他服务占卡；R16 还需要容纳额外复制权重。更多公共说明见[根 README](../../README.md)。
+
+## 编译与超时
+
+入口显式设置 `torch.npu.set_compile_mode(jit_compile=False)`，避免递增 KV 长度导致逐形状静态编译。运行日志记录模型加载完成和 token 进度、每步耗时。采样导出会在第 16 个 decode 步后同步发生；`inference_seconds` 只累计前向步骤耗时，排除离线解析等待。`VARIANT_TIMEOUT` 默认为 300 秒，覆盖单配置加载、160-token 推理、采样窗口解析；超时写 `FAILED` 并停止后续配置。只有所有配置、输出对照及 profiler 事件数核验完成才写 `COMPLETE`。

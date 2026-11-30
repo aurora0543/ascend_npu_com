@@ -2,6 +2,8 @@
 import argparse
 import json
 import os
+import time
+from datetime import timedelta
 from pathlib import Path
 
 import torch
@@ -51,13 +53,21 @@ def main():
     parser.add_argument("--tokens", type=int, default=160)
     parser.add_argument("--prompt", default="请简要介绍张量并行。")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profile", action="store_true", help="capture per-rank request traces after model loading")
+    parser.add_argument("--profile-steps", type=int, default=16,
+                        help="number of initial decode steps to profile; prefill is excluded")
     args = parser.parse_args()
     if args.tokens < 2 or int(os.environ["WORLD_SIZE"]) != 2:
         parser.error("Require two ranks and at least two output tokens")
+    if args.profile_steps < 1:
+        parser.error("--profile-steps must be positive")
+    profile_steps = min(args.profile_steps, args.tokens - 1)
     rank = int(os.environ["LOCAL_RANK"])
+    # Growing KV lengths must not cause a new static TBE compilation per token.
+    torch.npu.set_compile_mode(jit_compile=False)
     device = torch.device(f"npu:{rank}")
     torch.npu.set_device(device)
-    dist.init_process_group("hccl")
+    dist.init_process_group("hccl", timeout=timedelta(seconds=120))
     count = size = 0
 
     def reduce_output(module, inputs, output):
@@ -73,23 +83,56 @@ def main():
             attn_implementation="eager", local_files_only=True).eval()
         partition(model, rank, args.layers, reduce_output)
         model.to(device)
+        print(f"Rank {rank}: model ready; jit_compile=False", flush=True)
         tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
         ids = tokenizer(args.prompt, return_tensors="pt").input_ids.to(device)
         past = None
         generated = []
+        profiler = None
+        if args.profile:
+            profiler = torch_npu.profiler.profile(
+                activities=[torch_npu.profiler.ProfilerActivity.NPU],
+                schedule=torch_npu.profiler.schedule(wait=0, warmup=0, active=1, repeat=1),
+                on_trace_ready=torch_npu.profiler.tensorboard_trace_handler(
+                    str(args.output / "profiler" / f"rank{rank}")),
+                experimental_config=torch_npu.profiler._ExperimentalConfig(
+                    profiler_level=torch_npu.profiler.ProfilerLevel.Level0,
+                    aic_metrics=torch_npu.profiler.AiCMetrics.AiCoreNone),
+            )
+        dist.barrier()
+        started = time.monotonic()
+        inference_seconds = 0.0
         for step in range(args.tokens):
+            if profiler is not None and step == 1:
+                profiler.start()
+            step_started = time.monotonic()
             out = model(input_ids=ids, past_key_values=past, use_cache=True)
             past = out.past_key_values
             ids = out.logits[:, -1].argmax(dim=-1, keepdim=True)
             generated.append(ids.item())
+            inference_seconds += time.monotonic() - step_started
+            if step < 3 or (step + 1) % 16 == 0 or step + 1 == args.tokens:
+                print(f"Rank {rank}: token {step+1}/{args.tokens}; "
+                      f"step={time.monotonic()-step_started:.3f}s; "
+                      f"elapsed={time.monotonic()-started:.3f}s", flush=True)
             if step == 0:
                 count = size = 0  # First output token belongs to prefill.
+            if profiler is not None and step == profile_steps:
+                print(f"Rank {rank}: exporting {profile_steps}-step decode profile", flush=True)
+                profiler.step()
+                profiler.stop()
+                dist.barrier()
+                print(f"Rank {rank}: profile export complete", flush=True)
         expected = (args.tokens - 1) * (56 - args.layers)
         if count != expected or size != expected * 7168:
             raise RuntimeError(f"Unexpected decode totals: {count} calls, {size} bytes")
         args.output.mkdir(parents=True, exist_ok=True)
         result = dict(rank=rank, replicated_layers=args.layers, decode_steps=args.tokens-1,
-                      allreduce_calls=count, logical_input_bytes=size, token_ids=generated)
+                      allreduce_calls=count, logical_input_bytes=size, token_ids=generated,
+                      inference_seconds=inference_seconds, jit_compile=False)
+        if args.profile:
+            result['profile_steps'] = profile_steps
+            result['profile_window'] = 'initial decode steps; prefill excluded'
         with (args.output / f"rank{rank}.json").open("x") as stream:
             json.dump(result, stream)
     finally:

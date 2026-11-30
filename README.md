@@ -6,7 +6,7 @@
 
 ### 实验 1：前缀缓存
 
-旧测量归档已清除，按一轮 ABBA 重新采集并验证作图链路。每轮服务启动、预热和请求数据都会保留；报告会区分完整服务窗口 HCCL 事件时间与请求 CSV 的延迟指标。
+已重新完成一轮 ABBA（两个配对），采集、shell 导出、终端指标、CSV 和图均已验证。设备 1 完整服务窗口 HCCL 调用中位数 9,078 → 8,920，累计事件时长 3,492.330 → 2,038.880 ms。窗口包含启动、就绪探测、预热和请求；单轮只用于链路验收。[本轮报告与逐对数据](experiments/experiment1-prefix-cache/history/20261130T091135Z/run_summary.md)
 
 ### 实验 2：原生请求合批
 
@@ -24,7 +24,7 @@
 
 ### 实验 5：局部 MLP 重计算
 
-旧 MindIE 历史数据已清除，对当前 PyTorch/HCCL 重建入口做一轮平衡顺序采集并验证作图链路。每轮保存 decode 计数和 rank profiler；报告会分开列 decode-token 结构指标与完整进程 HCCL 事件时长。
+旧 MindIE 历史数据已清除，对当前 PyTorch/HCCL 重建入口做一轮平衡顺序采集并验证作图链路。每轮保存完整 decode 计数和逐 rank profiler；通信时间只覆盖前 16 个 decode 步，排除 prefill 和加载。
 
 ## 运行环境
 
@@ -104,7 +104,7 @@ cd ../..
 python3 tools/plot.py experiment5
 ```
 
-图表和终端结果分别区分每 decode token 的结构计数/逻辑输入，与整段进程 profiler 的 HCCL 时间；整段窗口包含 prefill，不应和 decode-token 行直接比较。
+完整生成 160 token；图表和终端区分全部 decode 步的结构计数与前 16 个 decode 步的 profiler 通信事件累计时长。采集由每 rank 的 torch_npu profiler 自动导出；单配置默认最多 300 秒，超时停止。
 
 ## 输出和复核
 

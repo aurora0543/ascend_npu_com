@@ -1,0 +1,11 @@
+label,request,prefix_words,ttft_ms,tpot_ms,elapsed_ms,stream_chunks,completion_tokens
+prefix_cache_r01_b,1,256,141.002,53.521,943.992,16,16
+prefix_cache_r01_b,2,256,173.795,53.471,975.982,16,16
+prefix_cache_r01_b,3,256,74.183,53.425,875.689,16,16
+prefix_cache_r01_b,4,256,97.895,54.525,915.914,16,16
+prefix_cache_r01_b,5,256,98.001,53.566,901.612,16,16
+prefix_cache_r01_b,6,256,99.725,53.947,909.052,16,16
+prefix_cache_r01_b,7,256,98.768,53.552,902.169,16,16
+prefix_cache_r01_b,8,256,97.228,53.326,897.233,16,16
+prefix_cache_r01_b,9,256,72.737,53.897,881.289,16,16
+prefix_cache_r01_b,10,256,77.083,53.503,879.74,16,16

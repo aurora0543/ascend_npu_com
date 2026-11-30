@@ -88,6 +88,10 @@ def extract(run, exp, tmp, sample_rows=None):
             round_id=int(round_path.name.split("-")[1])
             for layers in (0, 2, 4, 8, 16):
                 arm=f"layers-{layers}"; folder=round_path/arm
+                table=tmp/f"traces-{round_id}-{layers}.csv"
+                subprocess.run([sys.executable, ROOT / "tools/trace_metrics.py", folder / "profiler",
+                                "--expected", "1", "--output", table], check=True)
+                traces={int(row["rank"]):row for row in read_csv(table)}
                 for rank in (0,1):
                     record=json.loads((folder/f"rank{rank}.json").read_text())
                     steps=record["decode_steps"]
@@ -98,9 +102,14 @@ def extract(run, exp, tmp, sample_rows=None):
                             None,record["logical_input_bytes"]/steps,pair)
                     measurements[arm,rank,"decode token"].append(sample)
                     if sample_rows is not None: sample_rows.append(sample)
-                    calls,ms=hccl(folder/"msprof",rank,tmp)
-                    sample=(arm,rank,"process window",calls,ms,None,pair)
-                    measurements[arm,rank,"process window"].append(sample)
+                    trace=traces[rank]
+                    window=f"decode profile ({record['profile_steps']} steps)"
+                    expected=record['profile_steps']*(56-layers)
+                    if float(trace['calls']) != expected:
+                        raise ValueError(f"Incomplete decode trace for {folder}, rank {rank}: {trace['calls']} != {expected}")
+                    sample=(arm,rank,window,float(trace["calls"]),
+                            float(trace["event_ms"]),float(trace["logical_bytes"]),pair)
+                    measurements[arm,rank,window].append(sample)
                     if sample_rows is not None: sample_rows.append(sample)
         for (arm,rank,window),values in measurements.items():
             yield arm,rank,window,*(None if all(v[i] is None for v in values)
@@ -125,6 +134,7 @@ WINDOW_LABELS = {
     "two requests (median)": "Per pair of requests · median",
     "decode token": "Per decode token",
     "process window": "Full process window · includes prefill",
+    "inference window": "Model forward only · prefill + decode",
     "MindIE decode token (128 steps)": "Per decode token · 128 MindIE decode steps",
 }
 
@@ -243,14 +253,15 @@ def print_metrics(rows, exp, source, samples=None):
                           f"{min(values):,.3f}–{max(values):,.3f} ms")
     else:
         print("Decode-token rows are normalized by recorded decode steps. "
-              "Process-window HCCL totals include prefill and decode; event durations may overlap.")
+              "Profile-window HCCL totals cover the recorded initial decode steps, excluding prefill and model loading; "
+              "event durations may overlap.")
         if samples:
             by_variant=defaultdict(list)
             for sample in samples:
-                if sample[2]=="process window":
+                if sample[2].startswith('decode profile'):
                     by_variant[sample[0],sample[1]].append(sample[4])
             for (arm,rank),values in by_variant.items():
-                print(f"  {ARM_LABELS.get(arm,arm)} rank {rank} process-window range "
+                print(f"  {ARM_LABELS.get(arm,arm)} rank {rank} decode-profile range "
                       f"(n={len(values)}): {min(values):,.3f}–{max(values):,.3f} ms")
 
 
@@ -283,6 +294,30 @@ def print_request_timing(run):
         print(f"  median paired change={median(paired_changes):+.1f}% "
               f"(batch lower in {lower}/{len(paired_changes)} pairs)")
     print("  This is inference timing, not HCCL event duration.")
+
+
+def print_recomputation_timing(run):
+    quality_paths=sorted(run.glob('round-??/quality.json'))
+    if not quality_paths:
+        raise ValueError(f'Missing output quality checks under {run}')
+    print('\nOutput equivalence check:')
+    for path in quality_paths:
+        for record in json.loads(path.read_text()):
+            status='PASS' if record['baseline_tokens_equal'] else 'FAIL'
+            difference=record['first_difference_token']
+            detail='' if difference is None else f'; first different output token {difference+1}'
+            print(f"  {path.parent.name} {ARM_LABELS['layers-'+str(record['layers'])]}: {status}{detail}")
+    if (run/'QUALITY_FAILED').exists():
+        print('  QUALITY FAILED: communication measurements do not establish an equivalent-output optimization.')
+    print("\nSum of model forward step times (prefill + decode; excludes loading and trace parsing):")
+    values=defaultdict(list)
+    for path in sorted(run.glob("round-??/layers-*/rank?.json")):
+        row=json.loads(path.read_text())
+        values[row["replicated_layers"],row["rank"]].append(row["inference_seconds"])
+    for (layers,rank),times in values.items():
+        print(f"  {ARM_LABELS[f'layers-{layers}']} rank {rank}: "
+              f"median={median(times):.3f}s; range={min(times):.3f}–{max(times):.3f}s; n={len(times)}")
+    print("  One round is a pipeline check, not evidence of repeatability.")
 
 
 def historical_rows(exp, history, sample_rows=None):
@@ -332,7 +367,7 @@ def plot(rows, exp, source, output, samples=None):
     from matplotlib.patches import Patch
     from matplotlib.ticker import FuncFormatter, MaxNLocator
 
-    ncols = 2 if len(panels) in (2, 4) else len(panels)
+    ncols = 2 if len(panels) in (2, 4) else min(3, len(panels))
     nrows = (len(panels) + ncols - 1) // ncols
     extra_header = 1.0 if exp == "experiment2" else 0
     fig, axes = plt.subplots(nrows, ncols, figsize=((5.6 if nrows > 1 else 4.7) * ncols,
@@ -354,7 +389,7 @@ def plot(rows, exp, source, output, samples=None):
     fig.legend(handles=[Patch(color=colors[rank], label=f"{rank_label} {rank}") for rank in ranks],
                loc="upper right", bbox_to_anchor=(0.97, 1 - 0.28 / fig.get_figheight()),
                ncol=len(ranks), frameon=False)
-    ordered_panels = sorted(panels.items(), key=lambda panel: panel[0][0] == "process window")
+    ordered_panels = sorted(panels.items(), key=lambda panel: panel[0][0] != "decode token") if exp == 'experiment5' else list(panels.items())
     for ax, ((window, unit), entries) in zip(axes.flat, ordered_panels):
         arms = list(dict.fromkeys(arm for arm, _, _ in entries))
         width = 0.6 / len(ranks)
@@ -366,7 +401,8 @@ def plot(rows, exp, source, output, samples=None):
             if samples and unit == "Event time (ms)":
                 for position, (arm, value) in zip(positions, values.items()):
                     observed = [row[4] for row in samples
-                                if row[0] == arm and row[1] == rank]
+                                if row[0] == arm and row[1] == rank and row[2] == window
+                                and row[4] is not None]
                     if observed:
                         ax.errorbar(position, value,
                                     yerr=[[value - min(observed)], [max(observed) - value]],
@@ -378,18 +414,19 @@ def plot(rows, exp, source, output, samples=None):
         ticks = [ARM_LABELS.get(arm, arm.removeprefix("layers-")) for arm in arms]
         ax.set_xticks(range(len(arms)), ticks)
         if all(arm.startswith("layers-") for arm in arms):
-            ax.set_xlabel("Replicated MLP layers")
+            ax.set_xlabel("Replicated MLP configuration")
         title = "HCCL calls per rank" if exp == "experiment2" and unit == "Calls" else (
             "Accumulated event time (ms)" if unit == "Event time (ms)" else unit)
         ax.set_title(title, loc="left", weight="bold", color="#152b45", pad=19)
-        subtitle = WINDOW_LABELS[window]
+        subtitle = WINDOW_LABELS.get(window, window + ' · prefill excluded')
         if samples and unit == "Event time (ms)":
             subtitle += " · whiskers show run min–max"
         ax.text(0, 1.025, subtitle, transform=ax.transAxes,
                 fontsize=8, color="#435773")
         ymax = max(value for _, _, value in entries)
         if samples and unit == "Event time (ms)":
-            ymax = max(ymax, max(row[4] for row in samples))
+            ymax = max(ymax, max(row[4] for row in samples
+                                if row[2] == window and row[4] is not None))
         padding = 1.12 if samples and exp == "experiment2" and unit == "Event time (ms)" else 1.22
         ax.set_ylim(0, ymax * padding or 1)
         ax.yaxis.set_major_locator(MaxNLocator(4, integer=unit == "Calls"))
@@ -399,6 +436,8 @@ def plot(rows, exp, source, output, samples=None):
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.spines["bottom"].set_color("#c5d0de")
         ax.tick_params(length=0, pad=5, labelsize=9, colors="#435773")
+    for ax in list(axes.flat)[len(panels):]:
+        ax.set_visible(False)
     fig.savefig(output, dpi=170)
     plt.close(fig)
 
@@ -437,13 +476,23 @@ def main():
         print_metrics(rows, args.experiment, f"{run} · TP=2", samples=samples)
         if args.experiment == "experiment2":
             print_request_timing(run)
+        elif args.experiment == "experiment5":
+            print_recomputation_timing(run)
         with (tmp / data.name).open("w", newline="") as stream:
             writer = csv.writer(stream)
             writer.writerow(("run", *FIELDS))
             writer.writerows((run.name, *r) for r in rows)
-        plot(rows, args.experiment, f"Run {run.name[len(name)+1:]} · TP=2",
+        if samples:
+            sample_output = data.with_name(data.stem + '-samples.csv')
+            with (tmp / sample_output.name).open('w', newline='') as stream:
+                writer=csv.writer(stream)
+                writer.writerow(('run', *FIELDS, 'pair_id'))
+                writer.writerows((run.name, *sample) for sample in samples)
+        quality_note = ' · OUTPUT CHECK FAILED' if (run/'QUALITY_FAILED').exists() else ''
+        plot(rows, args.experiment, f"Run {run.name[len(name)+1:]} · TP=2{quality_note}",
              tmp / chart.name, samples=samples)
-        for dest in (data, chart):
+        outputs=(data, chart, sample_output) if samples else (data, chart)
+        for dest in outputs:
             dest.parent.mkdir(parents=True, exist_ok=True)
             (tmp / dest.name).replace(dest)
             print(dest)
