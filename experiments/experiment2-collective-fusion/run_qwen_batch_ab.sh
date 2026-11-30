@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Reproduce the real Qwen separate-vs-native-batch communication A/B.
 set -Eeuo pipefail
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+if [[ "${ASCEND_GUARDED_SCRIPT:-}" != "$script_dir/$(basename "${BASH_SOURCE[0]}")" ]]; then
+    exec python3 "$script_dir/../../tools/guard_run.py" "$script_dir/$(basename "${BASH_SOURCE[0]}")" "$@"
+fi
+unset ASCEND_GUARDED_SCRIPT
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 MODEL_DIR=${MODEL_DIR:-$ROOT_DIR/models/Qwen2.5-7B-Instruct}
@@ -33,7 +38,7 @@ if torchrun --standalone --nproc-per-node=2 \
     "$ROOT_DIR/experiments/experiment2-collective-fusion/run_batch_control.py" \
     --model_path "$MODEL_DIR" --tp 2 --pp 1 --max_batch_size 2 \
     --max_input_length 128 --max_output_length "$MAX_OUTPUT_LENGTH" >"$log" 2>&1; then
-    grep 'BATCH_CONTROL' "$log"
+    grep -E 'BATCH_CONTROL|BATCH_COST' "$log"
     echo "Full log: $log"
 else
     tail -80 "$log" >&2

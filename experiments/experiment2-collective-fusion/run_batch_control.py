@@ -1,5 +1,9 @@
 """Compare two real Qwen requests, separately and via native ATB batching."""
 import json
+import time
+
+import torch
+import torch_npu
 import os
 from pathlib import Path
 import sys
@@ -31,6 +35,9 @@ def main():
         raise ValueError("BATCH_CONTROL_ROUNDS must be positive")
     order = ("separate", "batch", "batch", "separate") * rounds
     for turn, arm in enumerate(order):
+        torch.npu.synchronize()
+        torch.npu.reset_peak_memory_stats()
+        started = time.monotonic()
         texts, counts, total = [], [], 0.0
         for group in ([[p] for p in prompts] if arm == "separate" else [prompts]):
             out, sizes, seconds = runner.infer(inputs=group, batch_size=len(group),
@@ -47,6 +54,9 @@ def main():
                     else:
                         counts.append(int(size))
                 total += seconds
+        torch.npu.synchronize()
+        print("BATCH_COST " + json.dumps(dict(turn=turn, arm=arm, rank=ENV.rank,
+              elapsed_s=time.monotonic()-started, peak_allocated_bytes=torch.npu.max_memory_allocated())), flush=True)
         if ENV.rank == 0:
             record = dict(turn=turn, arm=arm, prompt_token_lengths=lengths,
                           seconds=total, generated_counts=counts, texts=texts)

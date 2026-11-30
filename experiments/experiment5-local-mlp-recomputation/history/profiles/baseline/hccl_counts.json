@@ -1,0 +1,24 @@
+[
+  {
+    "profile": "/workspace/tp_selective_replication/results/v2_baseline_profile/prof/PROF_000001_20261120154737217_00137560DHBGQEBC",
+    "device": 1,
+    "request": "r0_p0",
+    "decode_steps": 159,
+    "allreduce_count": 8904,
+    "allreduce_per_decode_token": 56.0,
+    "host_allreduce_total_ms": 2613.87134,
+    "host_allreduce_ms_per_token": 16.439442389937106,
+    "source": "/workspace/tp_selective_replication/results/v2_baseline_profile/prof/PROF_000001_20261120154737217_00137560DHBGQEBC/host/sqlite/hccl.db"
+  },
+  {
+    "profile": "/workspace/tp_selective_replication/results/v2_baseline_profile/prof/PROF_000001_20261120154737242_00137558FGGLKEHB",
+    "device": 0,
+    "request": "r0_p0",
+    "decode_steps": 159,
+    "allreduce_count": 8904,
+    "allreduce_per_decode_token": 56.0,
+    "host_allreduce_total_ms": 2458.10435,
+    "host_allreduce_ms_per_token": 15.459775786163522,
+    "source": "/workspace/tp_selective_replication/results/v2_baseline_profile/prof/PROF_000001_20261120154737242_00137558FGGLKEHB/host/sqlite/hccl.db"
+  }
+]

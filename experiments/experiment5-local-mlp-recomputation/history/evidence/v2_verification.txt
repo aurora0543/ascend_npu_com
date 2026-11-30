@@ -1,0 +1,6 @@
+0 56 51.482 max logprob delta 0.0
+4 52 55.588 max logprob delta 0.0205078125
+8 48 60.742 max logprob delta 0.0234375
+16 40 69.311 max logprob delta 0.01953125
+PASS: 4 variants, two-rank counts/layer traces, complete 128-step device windows, 27 replication-to-baseline output comparisons, 9 baseline records, full weight partition shapes.
+Original installed Python, C++ libraries and service configuration match saved SHA256 hashes.

@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 set -eo pipefail
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+if [[ "${ASCEND_GUARDED_SCRIPT:-}" != "$script_dir/$(basename "${BASH_SOURCE[0]}")" ]]; then
+    exec python3 "$script_dir/../tools/guard_run.py" "$script_dir/$(basename "${BASH_SOURCE[0]}")" "$@"
+fi
+unset ASCEND_GUARDED_SCRIPT
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$here/results"
 src=$(mktemp -d "$here/results/build-XXXXXXXX")

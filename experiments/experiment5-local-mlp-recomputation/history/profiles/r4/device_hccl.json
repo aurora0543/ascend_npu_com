@@ -1,0 +1,16 @@
+[
+  {
+    "profile": "/workspace/tp_selective_replication/results/v2_r4_profile/prof/PROF_000001_20261120160314059_00160836EROKIQLD",
+    "device": 1,
+    "request": "r0_p0",
+    "decode_steps": 128,
+    "allreduce_ops": 6656,
+    "matched_device_ops": 6656,
+    "unmatched_master_tasks": 0,
+    "device_allreduce_total_ms": 265.8672625,
+    "device_allreduce_ms_per_token": 2.07708798828125,
+    "host_allreduce_total_ms": 2264.2215,
+    "host_allreduce_ms_per_token": 17.68923046875,
+    "complete": true
+  }
+]

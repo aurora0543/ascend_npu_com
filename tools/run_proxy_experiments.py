@@ -3,6 +3,7 @@
 
 import argparse
 import os
+import sys
 import shlex
 import subprocess
 from datetime import datetime, timezone
@@ -30,11 +31,13 @@ def main():
     unknown = set(selected) - EXPERIMENTS.keys()
     if unknown:
         parser.error(f"unsupported proxy experiment(s): {','.join(sorted(unknown))}")
-    if not CANN_ENV.is_file() or not ATB_ENV.is_file():
+    if not args.dry_run and not (CANN_ENV.is_file() and ATB_ENV.is_file()):
         parser.error(f"environment setup missing: {CANN_ENV} or {ATB_ENV}")
 
     run_dir = ROOT / "results" / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_proxies")
-    run_dir.mkdir(parents=True, exist_ok=True)
+    if not args.dry_run:
+        run_dir.parent.mkdir(exist_ok=True)
+        run_dir.mkdir()
     for offset, exp_id in enumerate(selected):
         script, *script_args = EXPERIMENTS[exp_id]
         argv = ["torchrun", "--standalone", "--nnodes=1", "--nproc-per-node=2",
@@ -49,11 +52,11 @@ def main():
         env.update({"ASCEND_RT_VISIBLE_DEVICES": args.devices, "BIND_CPU": "0",
                     "RESERVED_MEMORY_GB": "3", "HCCL_BUFFSIZE": "120"})
         with log_path.open("w") as log:
-            proc = subprocess.run(["bash", "-lc", shell_command], cwd=ROOT, env=env,
+            proc = subprocess.run([sys.executable, ROOT / "tools/guard_run.py", "-lc", shell_command], cwd=ROOT, env=env,
                                   stdout=log, stderr=subprocess.STDOUT, check=False)
         if proc.returncode:
             print(f"experiment {exp_id} failed with exit code {proc.returncode}; see {log_path}", flush=True)
-            break
+            raise SystemExit(proc.returncode)
     print(f"run directory: {run_dir}")
 
 

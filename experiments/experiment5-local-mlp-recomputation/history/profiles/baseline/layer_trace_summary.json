@@ -1,0 +1,24 @@
+[
+  {
+    "profile": "/workspace/tp_selective_replication/results/v2_baseline_profile/prof/PROF_000001_20261120154737217_00137560DHBGQEBC",
+    "device": 1,
+    "request": "r0_p0",
+    "decode_steps": 159,
+    "replicated_layers": [],
+    "allreduce_per_token": 56,
+    "attention_allreduce_per_token": 28,
+    "mlp_allreduce_per_token": 28,
+    "each_layer_verified": true
+  },
+  {
+    "profile": "/workspace/tp_selective_replication/results/v2_baseline_profile/prof/PROF_000001_20261120154737242_00137558FGGLKEHB",
+    "device": 0,
+    "request": "r0_p0",
+    "decode_steps": 159,
+    "replicated_layers": [],
+    "allreduce_per_token": 56,
+    "attention_allreduce_per_token": 28,
+    "mlp_allreduce_per_token": 28,
+    "each_layer_verified": true
+  }
+]

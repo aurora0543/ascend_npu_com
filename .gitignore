@@ -32,3 +32,8 @@ core
 .venv/
 venv/
 .env
+
+.DS_Store
+~$*
+/supplementary-parallel-strategy/model-fp16*/
+*.safetensors

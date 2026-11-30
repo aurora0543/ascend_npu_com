@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Build the CANN-provided HCCL test in a temporary directory and run a two-rank AllReduce scan.
 set -Eeuo pipefail
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+if [[ "${ASCEND_GUARDED_SCRIPT:-}" != "$script_dir/$(basename "${BASH_SOURCE[0]}")" ]]; then
+    exec python3 "$script_dir/../tools/guard_run.py" "$script_dir/$(basename "${BASH_SOURCE[0]}")" "$@"
+fi
+unset ASCEND_GUARDED_SCRIPT
 
 CANN_ROOT=${CANN_ROOT:-/usr/local/Ascend/cann-9.0.1}
 MPI_INCLUDE=${MPI_INCLUDE:-/usr/include/mpich-aarch64}

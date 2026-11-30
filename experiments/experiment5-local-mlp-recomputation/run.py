@@ -134,6 +134,7 @@ def main():
         dist.barrier()
         started = time.monotonic()
         inference_seconds = 0.0
+        decode_seconds = 0.0
         for step in range(args.tokens):
             if profiler is not None and step == 1:
                 profiler.start()
@@ -146,12 +147,16 @@ def main():
             token_scores.append(dict(token_index=step,
                                      candidates=top_ids[0].tolist(),
                                      logits=top_values[0].float().tolist()))
-            inference_seconds += time.monotonic() - step_started
+            step_seconds = time.monotonic() - step_started
+            inference_seconds += step_seconds
+            if step:
+                decode_seconds += step_seconds
             if step < 3 or (step + 1) % 16 == 0 or step + 1 == args.tokens:
                 print(f"Rank {rank}: token {step+1}/{args.tokens}; "
                       f"step={time.monotonic()-step_started:.3f}s; "
                       f"elapsed={time.monotonic()-started:.3f}s", flush=True)
             if step == 0:
+                torch.npu.reset_peak_memory_stats()
                 count = size = 0  # First output token belongs to prefill.
             if profiler is not None and step == profile_steps:
                 print(f"Rank {rank}: exporting {profile_steps}-step decode profile", flush=True)
@@ -165,7 +170,9 @@ def main():
         args.output.mkdir(parents=True, exist_ok=True)
         result = dict(rank=rank, replicated_layers=args.layers, decode_steps=args.tokens-1,
                       allreduce_calls=count, logical_input_bytes=size, token_ids=generated,
-                      inference_seconds=inference_seconds, jit_compile=False)
+                      inference_seconds=inference_seconds, jit_compile=False,
+                      decode_step_ms=1000 * decode_seconds / (args.tokens - 1),
+                      peak_decode_allocated_bytes=torch.npu.max_memory_allocated())
         result['top_two_scores'] = token_scores
         result['replicated_mlp_arithmetic'] = 'two local FP16 shards, then local sum'
         if args.profile:

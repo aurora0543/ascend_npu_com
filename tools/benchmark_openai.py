@@ -28,6 +28,7 @@ def request_once(url, model, prompt, max_tokens, api_key, insecure):
     first = None
     times = []
     output_tokens = None
+    finished = False
     with urllib.request.urlopen(req, context=context, timeout=600) as response:
         for raw in response:
             line = raw.decode("utf-8", errors="replace").strip()
@@ -35,21 +36,30 @@ def request_once(url, model, prompt, max_tokens, api_key, insecure):
                 continue
             payload = line[5:].strip()
             if payload == "[DONE]":
-                continue
+                break
             try:
                 chunk = json.loads(payload)
-            except json.JSONDecodeError:
-                continue
+            except json.JSONDecodeError as exc:
+                raise ValueError("Invalid JSON in completion stream") from exc
+            if chunk.get("error"):
+                raise RuntimeError(chunk["error"])
             usage = chunk.get("usage")
             if usage and usage.get("completion_tokens") is not None:
                 output_tokens = usage["completion_tokens"]
             choices = chunk.get("choices") or []
+            if choices and choices[0].get("finish_reason") is not None:
+                finished = True
             if choices and (choices[0].get("delta", {}).get("content") or
                             choices[0].get("delta", {}).get("reasoning_content")):
                 now = time.perf_counter()
                 if first is None:
                     first = now
                 times.append(now)
+        else:
+            if not finished:
+                raise RuntimeError("Completion stream closed before a terminal event")
+    if not times:
+        raise RuntimeError("Completion stream contained no generated content")
     end = time.perf_counter()
     ttft = first - start if first else None
     gaps = [(b - a) * 1000 for a, b in zip(times, times[1:])]

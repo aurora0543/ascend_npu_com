@@ -60,6 +60,12 @@ export MODEL_DIR="$PWD/supplementary-parallel-strategy/model-fp16"
 
 一次只运行一个双卡实验。采集脚本会把原始数据写入 `results/` 下带 UTC 时间码的目录。不要在采集中运行另一个实验。
 
+### 运行保护与额外指标
+
+实验入口默认整项限时 7200 秒，可通过 `RUN_TIMEOUT_SECONDS` 修改。同一工作副本内的实验共享运行锁。结果卷可用空间低于 `MIN_RESULTS_FREE_MIB`（默认 1024 MiB）时停止采集。退出码 124 表示超时，75 表示该工作副本已有任务，73 表示空间不足。实验 1 默认仅清理本轮识别出的后端。独占容器需要清扫历史遗留的 MindIE 共享内存文件时，可设置 `CLEANUP_STALE_MINDIE_SHM=1`。
+
+实验 1 保存设备占用快照。实验 2 记录每轮及每 rank 的 PyTorch 分配器峰值和耗时。实验 5 的 rank JSON 增加解码步平均耗时与解码期分配器峰值。设备占用快照覆盖整卡，分配器峰值只统计 PyTorch 分配。
+
 ## 实验 1 · 前缀缓存
 
 在同一端口按一轮 ABBA 运行 baseline 和 prefix cache 服务配置。每次默认使用 10 条共享前缀请求；设备 1 profiler 窗口覆盖服务启动、预热和请求。

@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Repeatable MindIE prefix-cache A/B for the local 2-NPU Qwen2.5-7B setup.
 set -Eeuo pipefail
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+if [[ "${ASCEND_GUARDED_SCRIPT:-}" != "$script_dir/$(basename "${BASH_SOURCE[0]}")" ]]; then
+    exec python3 "$script_dir/../../tools/guard_run.py" "$script_dir/$(basename "${BASH_SOURCE[0]}")" "$@"
+fi
+unset ASCEND_GUARDED_SCRIPT
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 EXP_DIR="$ROOT_DIR/experiments/experiment1-prefix-cache"
@@ -71,40 +76,28 @@ RESULT_DIR="$ROOT_DIR/results/experiment1-prefix-cache-$RUN_ID"
 mkdir -p "$ROOT_DIR/results"
 mkdir "$RESULT_DIR"
 chmod 750 "$RESULT_DIR"
-python3 "$ROOT_DIR/tools/cleanup_stale_mindie_shm.py"
+if [[ "${CLEANUP_STALE_MINDIE_SHM:-0}" == "1" ]]; then
+    python3 "$ROOT_DIR/tools/cleanup_stale_mindie_shm.py"
+fi
 BASE_CONFIG="$RESULT_DIR/baseline.json"
 PREFIX_CONFIG="$RESULT_DIR/prefix_cache.json"
 cp "$EXP_DIR/configs/baseline.json" "$BASE_CONFIG"
 SERVICE_PID=""
 SERVICE_APP_PID=""
 ACTIVE_CONFIG=""
-INITIAL_BACKEND_PIDS=""
-
-list_backend_pids() {
-    python3 - <<'PY'
-from pathlib import Path
-for proc in Path("/proc").iterdir():
-    if not proc.name.isdigit():
-        continue
-    try:
-        comm = (proc / "comm").read_text().strip()
-        cmd = (proc / "cmdline").read_bytes()
-    except (FileNotFoundError, PermissionError, ProcessLookupError):
-        continue
-    if comm == "mindie_llm_back" and b"/usr/local/bin/mindie_llm_backend" in cmd:
-        print(proc.name)
-PY
-}
-
+ACTIVE_RUN_TAG=""
 list_new_backend_pids() {
-    local pid
-    while IFS= read -r pid; do
-        [[ -n "$pid" ]] || continue
-        case " $INITIAL_BACKEND_PIDS " in
-            *" $pid "*) ;;
-            *) echo "$pid" ;;
-        esac
-    done < <(list_backend_pids)
+    python3 - "$ACTIVE_RUN_TAG" <<'PY_BACK'
+from pathlib import Path
+import sys
+tag = b"MINDIE_EXPERIMENT_RUN=" + sys.argv[1].encode()
+for proc in Path("/proc").glob("[0-9]*"):
+    try:
+        if (proc / "comm").read_text().strip() == "mindie_llm_back" and tag in (proc / "environ").read_bytes().split(b"\0"):
+            print(proc.name)
+    except (OSError, UnicodeError):
+        continue
+PY_BACK
 }
 
 find_service_app_pid() {
@@ -120,7 +113,8 @@ for proc in pathlib.Path("/proc").iterdir():
         cmd = (proc / "cmdline").read_bytes()
     except (FileNotFoundError, PermissionError, ProcessLookupError):
         continue
-    if binary not in cmd or config not in cmd:
+    argv = cmd.split(b"\0")
+    if argv[0] != binary or config not in argv:
         continue
     try:
         ppid = int((proc / "stat").read_text().split()[3])
@@ -174,15 +168,23 @@ cleanup_service() {
             echo "MindIE backend did not stop after SIGTERM; sending SIGKILL to pid=$backend_pid" >&2
             kill -KILL "$backend_pid" 2>/dev/null || true
         done < <(list_new_backend_pids)
-        kill -TERM "$SERVICE_PID" 2>/dev/null || true
+        if kill -0 "$SERVICE_PID" 2>/dev/null; then
+            echo "Launcher exceeded shutdown grace. Profile may be incomplete." >&2
+            kill -KILL "$SERVICE_PID" 2>/dev/null || true
+            wait "$SERVICE_PID" 2>/dev/null || true
+            SERVICE_PID=""
+            return 1
+        fi
         wait "$SERVICE_PID" 2>/dev/null || true
     fi
     SERVICE_PID=""
     SERVICE_APP_PID=""
     ACTIVE_CONFIG=""
-    INITIAL_BACKEND_PIDS=""
+
 }
-trap cleanup_service EXIT INT TERM
+trap cleanup_service EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 [[ -x "$SERVICE_BIN" ]] || { echo "Missing $SERVICE_BIN" >&2; exit 2; }
 
@@ -213,13 +215,13 @@ if [[ "$PROFILE" == "1" && -z "$MSPROF_BIN" ]]; then
     echo "PROFILE=1 but msprof was not found; source the CANN environment or set MSPROF_BIN." >&2
     exit 2
 fi
+command -v timeout >/dev/null || { echo "GNU timeout is required" >&2; exit 2; }
 [[ -d "$MODEL_DIR" ]] || { echo "Model directory missing: $MODEL_DIR" >&2; exit 2; }
 
 # Verify actual checkpoint dtype before setting model metadata. Never relabel BF16 weights as FP16.
 python3 - "$MODEL_DIR" <<'PY'
 import json, sys
 from pathlib import Path
-import torch
 from safetensors import safe_open
 
 p = Path(sys.argv[1])
@@ -230,8 +232,8 @@ for shard in sorted(p.glob("*.safetensors")):
     with safe_open(shard, framework="pt", device="cpu") as f:
         for name in f.keys():
             seen += 1
-            dtype = f.get_tensor(name).dtype
-            if dtype != torch.float16:
+            dtype = f.get_slice(name).get_dtype()
+            if dtype != "F16":
                 wrong.append((shard.name, name, str(dtype)))
 if seen != expected or wrong:
     raise SystemExit(f"Checkpoint is not fully FP16: tensors={seen}/{expected}; first mismatches={wrong[:5]}")
@@ -297,10 +299,12 @@ for path, cfg in ((Path(base_path), base), (Path(prefix_path), prefix)):
     print(f"Wrote {path} mode=640")
 PY
 
-if command -v ss >/dev/null 2>&1 && ss -ltn "sport = :$PORT" | tail -n +2 | grep -q .; then
-    echo "Port $PORT is already in use; stop the existing service or set PORT=..." >&2
-    exit 2
-fi
+python3 - "$PORT" <<'PY_PORT'
+import socket, sys
+for port in range(int(sys.argv[1]), int(sys.argv[1]) + 3):
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", port))
+PY_PORT
 
 wait_ready() {
     local label="$1" log_file="$2" deadline=$((SECONDS + STARTUP_TIMEOUT))
@@ -325,7 +329,7 @@ PY
         then
             # A listening socket alone does not prove that model initialization and
             # inference warm-up completed. Require one successful generated token.
-            if python3 - "$ROOT_DIR/tools" "$PORT" "$MODEL_NAME" <<'PY' >/dev/null 2>&1
+            if timeout --foreground -k 2 "$((deadline - SECONDS > 0 ? deadline - SECONDS : 1))" python3 - "$ROOT_DIR/tools" "$PORT" "$MODEL_NAME" <<'PY' >/dev/null 2>&1
 import sys
 sys.path.insert(0, sys.argv[1])
 from benchmark_openai import request_once
@@ -356,7 +360,8 @@ run_arm() {
     local log_file="$RESULT_DIR/${label}_service.log"
     local csv_file="$RESULT_DIR/${label}.csv"
     local profiler_dir="$RESULT_DIR/${label}_msprof"
-    INITIAL_BACKEND_PIDS=" $(list_backend_pids | tr '\n' ' ') "
+    ACTIVE_RUN_TAG="$RESULT_DIR/$label"
+    export MINDIE_EXPERIMENT_RUN="$ACTIVE_RUN_TAG"
     mkdir -p "$profiler_dir"
     echo "Starting $label with $config"
     ACTIVE_CONFIG="$config"
@@ -368,15 +373,23 @@ run_arm() {
     fi
     SERVICE_PID=$!
     wait_ready "$label" "$log_file"
+    if command -v npu-smi >/dev/null; then
+        timeout --foreground -k 2 10 npu-smi info >"$RESULT_DIR/${label}_ready_npu.txt" 2>&1 || true
+    fi
     python3 "$EXP_DIR/benchmark_prefix.py" \
         --url "http://127.0.0.1:$PORT/v1/chat/completions" \
         --model "$MODEL_NAME" --requests "$N_REQUESTS" \
         --prefix-words "$PREFIX_WORDS" --max-tokens "$MAX_TOKENS" \
         --warmup --label "$label" --output "$csv_file"
+    if command -v npu-smi >/dev/null; then
+        timeout --foreground -k 2 10 npu-smi info >"$RESULT_DIR/${label}_after_npu.txt" 2>&1 || true
+    fi
     echo "Prefix Cache Reporter lines for $label:"
     grep -n 'Prefix Cache Reporter' "$log_file" || echo "(no reporter lines found in service log)"
     cleanup_service
-    python3 "$ROOT_DIR/tools/cleanup_stale_mindie_shm.py"
+    if [[ "${CLEANUP_STALE_MINDIE_SHM:-0}" == "1" ]]; then
+        python3 "$ROOT_DIR/tools/cleanup_stale_mindie_shm.py"
+    fi
     sleep 3
     if [[ "$PROFILE" == "1" ]]; then
         echo "msprof artifacts for $label:"

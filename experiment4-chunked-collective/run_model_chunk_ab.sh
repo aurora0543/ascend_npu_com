@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Run after building the patched MindIE-LLM 3.1.0 model libraries.
 set -eo pipefail
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+if [[ "${ASCEND_GUARDED_SCRIPT:-}" != "$script_dir/$(basename "${BASH_SOURCE[0]}")" ]]; then
+    exec python3 "$script_dir/../tools/guard_run.py" "$script_dir/$(basename "${BASH_SOURCE[0]}")" "$@"
+fi
+unset ASCEND_GUARDED_SCRIPT
 repo=$(cd "$(dirname "$0")/.." && pwd)
 installed=${INSTALLED_ATB_MODELS:-/usr/local/Ascend/atb-models}
 built=${BUILT_ATB_MODELS:?set BUILT_ATB_MODELS to the absolute output/atb_models path}
