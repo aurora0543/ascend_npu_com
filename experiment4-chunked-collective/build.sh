@@ -7,10 +7,31 @@ fi
 unset ASCEND_GUARDED_SCRIPT
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$here/results"
+if [[ -n "${BUILD_SOURCE_DIR:-}" ]]; then
+    src=$(cd "$BUILD_SOURCE_DIR" && pwd -P)
+    test "$(env -u LD_LIBRARY_PATH git -C "$src" rev-parse HEAD)" = 1c18b4b7b907b07025a79f9868c32a0f98c2a8a4
+    # A resumed tree must already contain exactly the applicable patch.
+    env -u LD_LIBRARY_PATH git -C "$src" apply --reverse --check "$here/mindie-3.1.0-attention-chunk2.patch"
+else
 src=$(mktemp -d "$here/results/build-XXXXXXXX")
-git clone "${MINDIE_SOURCE:-https://github.com/Ascend/MindIE-LLM.git}" "$src"
-git -C "$src" checkout --detach 1c18b4b7b907b07025a79f9868c32a0f98c2a8a4
-git -C "$src" apply "$here/mindie-3.1.0-attention-chunk2.patch"
+# Ascend setup adds libraries to LD_LIBRARY_PATH that can conflict with the
+# system OpenSSL used by git-remote-https. Keep Git on the system libraries;
+# the build below loads the Ascend environment separately.
+env -u LD_LIBRARY_PATH git clone "${MINDIE_SOURCE:-https://github.com/Ascend/MindIE-LLM.git}" "$src"
+env -u LD_LIBRARY_PATH git -C "$src" checkout --detach 1c18b4b7b907b07025a79f9868c32a0f98c2a8a4
+env -u LD_LIBRARY_PATH git -C "$src" apply "$here/mindie-3.1.0-attention-chunk2.patch"
+fi
+# CMake also links system curl/LDAP. Prefer system libraries for this tool
+# while retaining Ascend-only libraries needed by configure/build checks.
+export CHUNK2_REAL_CMAKE=$(command -v cmake)
+mkdir -p "$src/build-tools"
+cat > "$src/build-tools/cmake" <<'SH'
+#!/usr/bin/env bash
+export LD_LIBRARY_PATH="/usr/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$CHUNK2_REAL_CMAKE" "$@"
+SH
+chmod 755 "$src/build-tools/cmake"
+export PATH="$src/build-tools:$PATH"
 cd "$src/examples/atb_models"
 export CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-2}
 "$here/../tools/with_ascend_env.sh" bash scripts/build.sh master

@@ -21,6 +21,8 @@ PORT="${PORT:-1025}"
 MODEL_NAME="${MODEL_NAME:-qwen25_7b}"
 STARTUP_TIMEOUT="${STARTUP_TIMEOUT:-600}"
 PROFILE="${PROFILE:-1}"
+SHUTDOWN_TIMEOUT="${SHUTDOWN_TIMEOUT:-60}"
+MSPROF_SHUTDOWN_TIMEOUT="${MSPROF_SHUTDOWN_TIMEOUT:-600}"
 export MSPROF_RUNTIME_API="${MSPROF_RUNTIME_API:-off}"
 MSPROF_BIN="${MSPROF_BIN:-$(command -v msprof || true)}"
 MODEL_DIR_ENV="$MODEL_DIR"
@@ -95,10 +97,20 @@ tag = b"MINDIE_EXPERIMENT_RUN=" + sys.argv[1].encode()
 for proc in Path("/proc").glob("[0-9]*"):
     try:
         if (proc / "comm").read_text().strip() == "mindie_llm_back" and tag in (proc / "environ").read_bytes().split(b"\0"):
+            stat = (proc / "stat").read_text()
+            if stat[stat.rfind(")") + 2] == "Z":
+                continue
             print(proc.name)
     except (OSError, UnicodeError):
         continue
 PY_BACK
+}
+
+process_running() {
+    local pid="$1" state
+    kill -0 "$pid" 2>/dev/null || return 1
+    state=$(awk '{print $3}' "/proc/$pid/stat" 2>/dev/null || true)
+    [[ "$state" != "Z" && -n "$state" ]]
 }
 
 find_service_app_pid() {
@@ -134,6 +146,7 @@ cleanup_service() {
     if [[ -n "$SERVICE_PID" ]]; then
         local backend_pid
         local app_pid="${SERVICE_APP_PID:-}"
+        local deadline
         if [[ -z "$app_pid" ]]; then
             app_pid=$(find_service_app_pid || true)
         fi
@@ -141,20 +154,19 @@ cleanup_service() {
             echo "Stopping MindIE service pid=$app_pid"
             kill -TERM "$app_pid" 2>/dev/null || true
         elif kill -0 "$SERVICE_PID" 2>/dev/null; then
-            echo "Stopping profiler/service launcher pid=$SERVICE_PID"
+            echo "MindIE process was not found; stopping service launcher pid=$SERVICE_PID"
             kill -TERM "$SERVICE_PID" 2>/dev/null || true
         fi
-        while IFS= read -r backend_pid; do
-            [[ -n "$backend_pid" ]] || continue
-            echo "Stopping remaining MindIE backend pid=$backend_pid"
-            kill -TERM "$backend_pid" 2>/dev/null || true
-        done < <(list_new_backend_pids)
-        for _ in $(seq 1 60); do
+        # Let the daemon handle its backends. Signalling them at the same time
+        # as the daemon interrupts shared-memory receives and produces noisy
+        # Invalid message length errors during an otherwise normal shutdown.
+        deadline=$((SECONDS + SHUTDOWN_TIMEOUT))
+        while (( SECONDS < deadline )); do
             local app_alive=""
             local backend_alive=""
             app_alive=$(find_service_app_pid || true)
             backend_alive=$(list_new_backend_pids || true)
-            if [[ -z "$app_alive" && -z "$backend_alive" ]] && ! kill -0 "$SERVICE_PID" 2>/dev/null; then
+            if [[ -z "$app_alive" && -z "$backend_alive" ]]; then
                 break
             fi
             sleep 1
@@ -166,15 +178,23 @@ cleanup_service() {
         fi
         while IFS= read -r backend_pid; do
             [[ -n "$backend_pid" ]] || continue
-            echo "MindIE backend did not stop after SIGTERM; sending SIGKILL to pid=$backend_pid" >&2
+            echo "MindIE backend remained after daemon shutdown; sending SIGKILL to pid=$backend_pid" >&2
             kill -KILL "$backend_pid" 2>/dev/null || true
         done < <(list_new_backend_pids)
-        if kill -0 "$SERVICE_PID" 2>/dev/null; then
-            echo "Launcher exceeded shutdown grace. Profile may be incomplete." >&2
+        # msprof remains alive after MindIE exits while it exports collected
+        # data. Give that independent phase its own, longer grace period.
+        if process_running "$SERVICE_PID"; then
+            echo "MindIE stopped; waiting up to ${MSPROF_SHUTDOWN_TIMEOUT}s for profiler export (pid=$SERVICE_PID)"
+            deadline=$((SECONDS + MSPROF_SHUTDOWN_TIMEOUT))
+            while process_running "$SERVICE_PID" && (( SECONDS < deadline )); do
+                sleep 1
+            done
+        fi
+        if process_running "$SERVICE_PID"; then
+            echo "Profiler did not finish within ${MSPROF_SHUTDOWN_TIMEOUT}s; terminating launcher. Profile may be incomplete." >&2
+            kill -TERM "$SERVICE_PID" 2>/dev/null || true
+            sleep 2
             kill -KILL "$SERVICE_PID" 2>/dev/null || true
-            wait "$SERVICE_PID" 2>/dev/null || true
-            SERVICE_PID=""
-            return 1
         fi
         wait "$SERVICE_PID" 2>/dev/null || true
     fi

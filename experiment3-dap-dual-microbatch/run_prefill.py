@@ -23,6 +23,9 @@ FlashQwen2ForCausalLM.flash_comm_gate = lambda self, weights: False
 
 def main():
     config = json.loads((root / "atb_llm/conf/config.json").read_text())
+    # MindIE 3.1 rejects micro_batch together with MC2. Disable MC2 for both
+    # arms so the standard and DAP runs differ only in the micro_batch switch.
+    config["llm"]["ccl"]["enable_mc2"] = "false"
     config["llm"]["stream_options"]["micro_batch"] = arm == "dap"
     config_path = out / f"config-rank{rank}.json"
     config_path.write_text(json.dumps(config))

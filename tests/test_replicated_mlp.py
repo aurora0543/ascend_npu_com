@@ -10,12 +10,25 @@ import torch
 
 
 class ReplicatedMLPTests(unittest.TestCase):
-    def test_local_shards_match_tp_partial_sum(self):
+    @staticmethod
+    def load_module():
         path=Path(__file__).resolve().parents[1]/'experiments/experiment5-local-mlp-recomputation/run.py'
         spec=importlib.util.spec_from_file_location('recomputation_run',path)
         module=importlib.util.module_from_spec(spec)
         with patch.dict(sys.modules, {'torch_npu':types.ModuleType('torch_npu')}):
             spec.loader.exec_module(module)
+        return module
+
+    def test_fp16_argmax_stabilizes_one_ulp_tie(self):
+        module=self.load_module()
+        scores=torch.tensor([[[25.0,25.015625,0.0]],
+                             [[25.0,25.03125,0.0]]],dtype=torch.float16)
+        # At 25, 25.015625 is one FP16 ULP away and ties by token ID;
+        # 25.03125 is two ULPs away and remains the clear winner.
+        self.assertEqual(module.stable_fp16_argmax(scores).flatten().tolist(),[0,1])
+
+    def test_local_shards_match_tp_partial_sum(self):
+        module=self.load_module()
         torch.manual_seed(7)
         mlp=torch.nn.Module()
         mlp.gate_proj=torch.nn.Linear(8,16,bias=False,dtype=torch.float16)

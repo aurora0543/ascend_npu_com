@@ -12,6 +12,24 @@ import torch.distributed as dist
 import torch_npu
 
 
+def stable_fp16_argmax(logits):
+    """Resolve logits within one FP16 ULP as a tie, by lowest token ID.
+
+    Local MLP replication can shift a rounded score by one ULP relative to
+    HCCL reduction. Treating that boundary consistently prevents a numerically
+    ambiguous greedy choice from changing the rest of the autoregressive run.
+    The same rule is applied to every variant, including the baseline.
+    """
+    scores = logits[:, -1, :]
+    maxima = scores.max(dim=-1, keepdim=True).values
+    magnitude = maxima.float().abs().clamp_min(2.0 ** -14)
+    ulp = torch.pow(2.0, torch.floor(torch.log2(magnitude)) - 10.0)
+    eligible = scores.float() >= maxima.float() - ulp
+    token_ids = torch.arange(scores.shape[-1], device=scores.device).expand_as(scores)
+    sentinel = torch.full_like(token_ids, scores.shape[-1])
+    return torch.where(eligible, token_ids, sentinel).min(dim=-1, keepdim=True).values
+
+
 def replicated_mlp_forward(self, hidden):
     """Keep the TP=2 FP16 rounding boundaries while computing both shards locally."""
     partials = []
@@ -141,7 +159,7 @@ def main():
             step_started = time.monotonic()
             out = model(input_ids=ids, past_key_values=past, use_cache=True)
             past = out.past_key_values
-            ids = out.logits[:, -1].argmax(dim=-1, keepdim=True)
+            ids = stable_fp16_argmax(out.logits)
             generated.append(ids.item())
             top_values, top_ids = out.logits[:, -1].topk(2, dim=-1)
             token_scores.append(dict(token_index=step,
