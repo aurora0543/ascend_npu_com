@@ -27,7 +27,7 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         for db_path in dbs:
-            conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+            conn = sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)
             try:
                 rows = conn.execute(
                     "SELECT op_type, occurrences, total_time, avg, max "

@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from math import isfinite
 
 WIDTH = {"FP16": 2, "FLOAT16": 2, "BF16": 2, "BFLOAT16": 2, "FP32": 4,
          "FLOAT32": 4, "INT32": 4, "INT64": 8, "INT8": 1, "UINT8": 1}
@@ -26,10 +27,18 @@ def main():
             for event in events:
                 if not event.get("name", "").startswith("hcom_") or "dur" not in event:
                     continue
-                fields = event["args"]
-                payload += int(fields["count"]) * WIDTH[str(fields["data_type"]).upper()]
+                try:
+                    fields = event["args"]
+                    count = int(fields["count"])
+                    width = WIDTH[str(fields["data_type"]).upper()]
+                    micros = float(event["dur"])
+                    if count < 0 or not isfinite(micros) or micros < 0:
+                        raise ValueError("invalid count or duration")
+                except (KeyError, TypeError, ValueError) as exc:
+                    parser.error(f"{path}: invalid HCCL event {event['name']}: {exc}")
+                payload += count * width
                 calls += 1
-                duration += float(event["dur"])
+                duration += micros
             if calls == 0:
                 parser.error(f"No HCCL events in {path}")
             rows.append((rank, index, calls, payload, duration / 1000, path.relative_to(args.root)))

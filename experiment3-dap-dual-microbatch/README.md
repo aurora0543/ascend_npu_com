@@ -9,8 +9,12 @@
 ```bash
 export MODEL_DIR=/absolute/path/to/Qwen2.5-7B-Instruct
 bash run_ab.sh
+cd ..
+python3 tools/plot.py experiment3
 ```
 
 脚本为两组生成独立配置，固定关闭 FlashComm，仅切换 micro_batch 开关。每组目录保存配置、run.log、两个 rank 的 trace、trace_metrics.csv 和 rank 0 的 outputs.json。成功退出要求两个 rank 各调用五次 DAP、每组每 rank 有五份有效通信 trace，并且两组的生成文本和长度逐轮一致。出现缺少 dap_forward 或图初始化失败时，核对 ATB-Models 的版本与 Qwen 图支持。
 
 按 rank 分组，取五次 event_ms 的中位数，比较每次的 calls 与 logical_bytes。原双卡实测在 rank 0 上从 58 次增至 116 次，载荷均为 5,974,016 B。[历史逐轮记录](results/recorded_trace_summary.txt)
+
+成功轮次保存到仓库根目录的 `results/`，并写入 `COMPLETE`。绘图时可用 `--run` 选中该目录，并生成汇总 CSV、逐样本 CSV 和 PNG。

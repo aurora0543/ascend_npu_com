@@ -9,7 +9,7 @@
 ```bash
 python3 -m pip install 'transformers==4.46.3' accelerate safetensors
 cd experiments/experiment5-local-mlp-recomputation
-export MODEL_DIR="$PWD/../../models/Qwen2.5-7B-Instruct"
+export MODEL_DIR="${MODEL_DIR:-$PWD/../../models/Qwen2.5-7B-Instruct}"
 export ASCEND_RT_VISIBLE_DEVICES=0,1
 bash run_ab.sh --tokens 160
 cd ../..

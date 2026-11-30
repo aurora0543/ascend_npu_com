@@ -39,5 +39,9 @@ mkdir -p "$result_dir"
         git -C "$ATB_ROOT" rev-parse HEAD 2>/dev/null || echo unavailable
     fi
     printf 'npu_smi_info:\n'
-    npu-smi info 2>&1 || true
+    if command -v timeout >/dev/null && command -v npu-smi >/dev/null; then
+        timeout --foreground -k 2 10 npu-smi info 2>&1 || echo "npu-smi probe failed or timed out"
+    else
+        echo "npu-smi or timeout unavailable"
+    fi
 } > "$result_dir/run_metadata.txt"

@@ -11,9 +11,12 @@ test -f "$MODEL_DIR/config.json"
 export ATB_ROOT=${ATB_ROOT:-/usr/local/Ascend/atb-models}
 export ASCEND_RT_VISIBLE_DEVICES=${ASCEND_RT_VISIBLE_DEVICES:-0,1}
 export ATB_PROFILING_ENABLE=1 PROFILING_LEVEL=Level0
-mkdir -p "$here/results"
-out=$(mktemp -d "$here/results/run-XXXXXXXX")
+repo=$(cd "$here/.." && pwd)
+mkdir -p "$repo/results"
+out="$repo/results/experiment3-dap-dual-microbatch-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir "$out"
 echo "Results: $out"
+bash "$repo/tools/record_run_metadata.sh" "$out" experiment3
 for arm in standard dap; do
     export PREFILL_ARM="$arm" PREFILL_OUTPUT="$out/$arm"
     mkdir "$PREFILL_OUTPUT"
@@ -25,3 +28,4 @@ for arm in standard dap; do
 done
 cmp "$out/standard/outputs.json" "$out/dap/outputs.json"
 echo "Five paired outputs match."
+touch "$out/COMPLETE"

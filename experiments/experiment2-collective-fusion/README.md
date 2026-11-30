@@ -7,8 +7,10 @@
 从本实验目录执行：
 
 ```bash
-export MODEL_DIR="$PWD/../../models/Qwen2.5-7B-Instruct"
+export MODEL_DIR="${MODEL_DIR:-$PWD/../../models/Qwen2.5-7B-Instruct}"
 ATB_PROFILING_ENABLE=1 bash run_qwen_batch_ab.sh
+cd ../..
+python3 tools/plot.py experiment2
 ```
 
 默认输出 16 个 token，执行 5 轮；可分别用 MAX_OUTPUT_LENGTH、BATCH_CONTROL_ROUNDS 调整。关闭采集时使用 ATB_PROFILING_ENABLE=0。脚本校验两条请求的生成文本和长度，失败时显示日志尾部。
@@ -23,6 +25,6 @@ ATB_PROFILING_ENABLE=1 bash run_qwen_batch_ab.sh
 
 较早的同日三轮运行单独保存在[三轮摘要](history/20261130T060238Z/run_summary.md)；2026-11-29 的历史运行保存在[历史逐轮表](history/20261129T141838Z/communication_summary.csv)。各轮单独分析，不跨运行合并均值。
 
-同目录中的 benchmark_fusion.py、benchmark_int8_reduce.py 和 run_qwen_flashcomm.py 是其他测试入口。本实验主表使用 run_qwen_batch_ab.sh。
+同目录中的 benchmark_fusion.py 和 benchmark_int8_reduce.py 是集合通信微基准。请求合批主表使用 run_qwen_batch_ab.sh。Excel 中的“通信与计算融合”见 [FlashComm 实验](../flashcomm/README.md)。
 
 原始结果、提取命令及绘图输出位置见[根目录运行说明](../../README.md)。

@@ -14,12 +14,15 @@ MAX_OUTPUT_LENGTH=${MAX_OUTPUT_LENGTH:-16}
 ROUNDS=${BATCH_CONTROL_ROUNDS:-5}
 PROFILE=${ATB_PROFILING_ENABLE:-1}
 
+[[ "$ROUNDS" =~ ^[1-9][0-9]*$ ]] || { echo "BATCH_CONTROL_ROUNDS must be positive" >&2; exit 2; }
+[[ "$PROFILE" == 0 || "$PROFILE" == 1 ]] || { echo "ATB_PROFILING_ENABLE must be 0 or 1" >&2; exit 2; }
 if [[ ! -f "$MODEL_DIR/config.json" ]]; then
     echo "Missing model config: $MODEL_DIR/config.json (set MODEL_DIR)" >&2
     exit 2
 fi
 mkdir -p "$(dirname "$RESULT_DIR")"
 mkdir "$RESULT_DIR"
+RESULT_DIR=$(cd "$RESULT_DIR" && pwd -P)
 echo "Raw results: $RESULT_DIR"
 export ATB_ROOT=${ATB_ROOT:-/usr/local/Ascend/atb-models}
 export ASCEND_RT_VISIBLE_DEVICES=${ASCEND_RT_VISIBLE_DEVICES:-0,1}

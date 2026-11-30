@@ -16,3 +16,6 @@ export CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-2}
 "$here/../tools/with_ascend_env.sh" bash scripts/build.sh master
 test -f output/atb_models/lib/libatb_speed_torch.so
 printf 'export BUILT_ATB_MODELS=%q\n' "$PWD/output/atb_models" | tee "$src/build.env"
+if [[ -n "${BUILD_PATH_FILE:-}" ]]; then
+    printf '%s\n' "$PWD/output/atb_models" > "$BUILD_PATH_FILE"
+fi

@@ -8,10 +8,20 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import median
-from tempfile import TemporaryDirectory
+from shutil import copyfile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+
+from export_experiment1 import arm_profiles, verify
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPERIMENTS = {p.name.split("-")[0]: p.name for p in (ROOT / "experiments").iterdir() if p.is_dir()}
+EXPERIMENTS = {
+    "experiment1": "experiment1-prefix-cache",
+    "experiment2": "experiment2-collective-fusion",
+    "experiment3": "experiment3-dap-dual-microbatch",
+    "experiment4": "experiment4-chunked-collective",
+    "experiment5": "experiment5-local-mlp-recomputation",
+    "flashcomm": "flashcomm",
+}
 
 
 def read_csv(path):
@@ -29,23 +39,39 @@ def hccl(folder, device, tmp):
     return sum(int(r["count"]) for r in rows), sum(float(r["total_time_ns"]) for r in rows) / 1e6
 
 
+REQUEST_ARMS = {
+    "experiment3": (("standard", "dap"), 5),
+    "experiment4": (("mode-0", "mode-1"), 1),
+    "flashcomm": (("off", "on"), 1),
+}
+
+
+def extract_request_traces(run, exp, tmp, samples):
+    arms, count = REQUEST_ARMS[exp]
+    for arm in arms:
+        table = tmp / f"{arm}.csv"
+        subprocess.run([sys.executable, ROOT / "tools/trace_metrics.py", run / arm,
+                        "--expected", str(count), "--output", table], check=True)
+        rows = read_csv(table)
+        for rank in (0, 1):
+            values = [tuple(float(row[key]) for key in ("calls", "event_ms", "logical_bytes"))
+                      for row in rows if int(row["rank"]) == rank]
+            window = "post-warmup request"
+            if samples is not None:
+                samples.extend((arm, rank, window, *value, index)
+                               for index, value in enumerate(values))
+            yield arm, rank, window, *map(median, zip(*values))
+
+
 def extract(run, exp, tmp, sample_rows=None):
-    if exp == "experiment1":
+    if exp in REQUEST_ARMS:
+        yield from extract_request_traces(run, exp, tmp, sample_rows)
+    elif exp == "experiment1":
         measurements = defaultdict(list)
-        arm_dirs = sorted(run.glob("*_r??_[a-d]_msprof"))
-        if len(arm_dirs) < 4 or len(arm_dirs) % 4:
-            raise ValueError(f"Expected complete ABBA profiler sets under {run}, found {len(arm_dirs)}")
-        for arm_dir in arm_dirs:
-            match = re.fullmatch(r"(baseline|prefix_cache)_r(\d+)_([a-d])_msprof", arm_dir.name)
-            if not match:
-                raise ValueError(f"Unexpected experiment 1 profiler directory: {arm_dir}")
-            arm, round_id, position = match.groups()
-            profiles=sorted(p for p in arm_dir.glob("PROF_*") if p.is_dir())
-            profile=next((p for p in profiles if
-                          (p/"device_1/sqlite/hccl_single_device.db").is_file() and
-                          (p/"device_1/sqlite/hccl_single_device.db").stat().st_size>0),None)
-            if profile is None:
-                raise ValueError(f"No exported device_1 HCCL database under {arm_dir}")
+        for arm_dir, profile in arm_profiles(run):
+            arm, round_id, position = re.fullmatch(
+                r"(baseline|prefix_cache)_r(\d+)_([a-d])_msprof", arm_dir.name).groups()
+            verify(profile)
             calls, ms = hccl(profile, 1, tmp)
             pair = (int(round_id)-1)*2 + (0 if position in ("a", "b") else 1)
             row=(arm, 1, "service window", calls, ms, None, pair)
@@ -80,7 +106,7 @@ def extract(run, exp, tmp, sample_rows=None):
             for arm, values in per_arm.items():
                 yield arm, rank, "two requests (median)", *map(median, zip(*values))
     else:
-        rounds=sorted(p for p in run.glob("round-[0-9][0-9]") if p.is_dir())
+        rounds=sorted(p for p in run.glob("round-*") if p.is_dir() and re.fullmatch(r"round-\d+", p.name))
         if not rounds:
             raise ValueError(f"No complete measured rounds under {run}")
         measurements=defaultdict(list)
@@ -123,9 +149,15 @@ FIELDS = ("arm", "device_or_rank", "window", "calls", "event_ms", "logical_bytes
 TITLES = {
     "experiment1": "Prefix caching",
     "experiment2": "Native request batching",
+    "experiment3": "DAP prefill",
+    "experiment4": "Chunked attention reduction",
     "experiment5": "Local MLP recomputation",
+    "flashcomm": "FlashComm long prefill",
 }
-ARM_LABELS = {"baseline": "Baseline", "prefix_cache": "Prefix cache",
+ARM_LABELS = {"standard": "Standard batch", "dap": "DAP dual microbatch",
+              "mode-0": "Chunking off", "mode-1": "Chunking on",
+              "off": "FlashComm off", "on": "FlashComm on",
+              "baseline": "Baseline", "prefix_cache": "Prefix cache",
               "separate": "Sequential", "batch": "Native batch",
               "layers-0": "Baseline", "layers-2": "V1", "layers-4": "R4",
               "layers-8": "R8", "layers-16": "R16"}
@@ -169,10 +201,11 @@ def print_metrics(rows, exp, source, samples=None):
                   f"time={_fmt(event_ms, 'event_ms')}; "
                   f"payload={_fmt(logical_bytes, 'logical_bytes')}")
 
-        baseline_arm = "baseline" if exp == "experiment1" else (
-            "separate" if exp == "experiment2" else "layers-0")
+        baseline_arm = (REQUEST_ARMS[exp][0][0] if exp in REQUEST_ARMS else
+                        {"experiment1": "baseline", "experiment2": "separate",
+                         "experiment5": "layers-0"}[exp])
         base = arms.get(baseline_arm)
-        if samples and exp in ("experiment1", "experiment2", "experiment5"):
+        if samples:
             paired = defaultdict(dict)
             for sample in samples:
                 if sample[1] == rank and sample[2] == window:
@@ -297,7 +330,7 @@ def print_request_timing(run):
 
 
 def print_recomputation_timing(run):
-    quality_paths=sorted(run.glob('round-??/quality.json'))
+    quality_paths=sorted(run.glob('round-*/quality.json'))
     if not quality_paths:
         raise ValueError(f'Missing output quality checks under {run}')
     print('\nOutput equivalence check:')
@@ -311,7 +344,7 @@ def print_recomputation_timing(run):
         print('  QUALITY FAILED: communication measurements do not establish an equivalent-output optimization.')
     print("\nSum of model forward step times (prefill + decode; excludes loading and trace parsing):")
     values=defaultdict(list)
-    for path in sorted(run.glob("round-??/layers-*/rank?.json")):
+    for path in sorted(run.glob("round-*/layers-*/rank?.json")):
         row=json.loads(path.read_text())
         values[row["replicated_layers"],row["rank"]].append(row["inference_seconds"])
     for (layers,rank),times in values.items():
@@ -336,8 +369,28 @@ def historical_rows(exp, history, sample_rows=None):
                 values = [median(float(row[f"{arm}_{key}"]) for row in rank_rows)
                           for key in ("calls", "event_ms", "payload_bytes")]
                 yield arm, rank, "two requests (median)", *values
-    else:
-        raise ValueError(f"No legacy historical dataset retained for {exp}; plot the latest measured run")
+    elif exp == "experiment1":
+        rows = read_csv(history / "20261130T091135Z/communication_samples.csv")
+        for arm in ("baseline", "prefix_cache"):
+            values = [(float(row["calls"]), float(row["event_ms"]), None)
+                      for row in rows if row["arm"] == arm]
+            if sample_rows is not None:
+                sample_rows.extend((arm, 1, "service window", *value, index)
+                                   for index, value in enumerate(values))
+            calls, ms, _ = zip(*values)
+            yield arm, 1, "service window", median(calls), median(ms), None
+    elif exp == "experiment5":
+        rows = read_csv(history / "20261130T115912Z/communication_samples.csv")
+        grouped = defaultdict(list)
+        for row in rows:
+            key = (row["arm"], int(row["device_or_rank"]), row["window"])
+            values = tuple(float(row[field]) if row[field] else None for field in FIELDS[3:])
+            grouped[key].append(values)
+            if sample_rows is not None:
+                sample_rows.append((*key, *values, int(row["pair_id"])))
+        for key, values in grouped.items():
+            yield *key, *(median(col) if col[0] is not None else None for col in zip(*values))
+
 
 
 def plot(rows, exp, source, output, samples=None):
@@ -454,14 +507,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("experiment", choices=EXPERIMENTS)
     parser.add_argument("--history", action="store_true", help="render the archived measurement")
+    parser.add_argument("--run", type=Path, help="explicit completed run directory")
+    parser.add_argument("--output-dir", type=Path, help="write CSV and PNG into this directory")
     args = parser.parse_args()
     name = EXPERIMENTS[args.experiment]
     if args.history:
-        if args.experiment != "experiment2":
-            parser.error("--history is only available for experiment2; experiments 1 and 5 use refreshed measurements")
-        chart = ROOT / "plots/history" / f"{args.experiment}.png"
+        if args.run:
+            parser.error("--history and --run are mutually exclusive")
+        if args.experiment not in ("experiment1", "experiment2", "experiment5"):
+            parser.error("--history supports experiments 1, 2 and 5")
+        chart = (args.output_dir or ROOT / "plots") / f"{args.experiment}-history.png"
         chart.parent.mkdir(parents=True, exist_ok=True)
-        samples = [] if args.experiment == "experiment2" else None
+        samples = []
         rows = list(historical_rows(args.experiment, ROOT / "experiments" / name / "history",
                                     sample_rows=samples))
         source = "Historical archive · Ascend 310P3 · TP=2"
@@ -469,15 +526,21 @@ def main():
         plot(rows, args.experiment, source, chart, samples=samples)
         print(chart)
         return
-    runs = sorted(p for p in (ROOT / "results").glob(name + "-*")
-                  if re.fullmatch(r"\d{8}T\d{6}Z", p.name[len(name)+1:]) and (p / "COMPLETE").is_file())
-    if not runs:
-        parser.error(f"No completed run for {name} under {ROOT / 'results'}")
-    run = runs[-1]
+    if args.run:
+        run = args.run.resolve()
+    else:
+        runs = sorted(p for p in (ROOT / "results").glob(name + "-*")
+                      if re.fullmatch(r"\d{8}T\d{6}Z", p.name[len(name)+1:])
+                      and (p / "COMPLETE").is_file())
+        if not runs:
+            parser.error(f"No completed run for {name} under {ROOT / 'results'}")
+        run = runs[-1]
+    if not (run / "COMPLETE").is_file():
+        parser.error(f"{run} has no COMPLETE marker; check the launch log and profiler settings")
     print(f"Raw input: {run}", flush=True)
-    data = ROOT / "resource/latest" / (name + ".csv")
-    chart = ROOT / "plots" / (name + ".png")
-    with TemporaryDirectory(dir=ROOT) as temp:
+    data = (args.output_dir or ROOT / "resource/latest") / (name + ".csv")
+    chart = (args.output_dir or ROOT / "plots") / (name + ".png")
+    with TemporaryDirectory() as temp:
         tmp = Path(temp)
         samples = []
         rows = list(extract(run, args.experiment, tmp, sample_rows=samples))
@@ -497,12 +560,18 @@ def main():
                 writer.writerow(('run', *FIELDS, 'pair_id'))
                 writer.writerows((run.name, *sample) for sample in samples)
         quality_note = ' · OUTPUT CHECK FAILED' if (run/'QUALITY_FAILED').exists() else ''
-        plot(rows, args.experiment, f"Run {run.name[len(name)+1:]} · TP=2{quality_note}",
+        plot(rows, args.experiment, f"Run {run.name} · TP=2{quality_note}",
              tmp / chart.name, samples=samples)
         outputs=(data, chart, sample_output) if samples else (data, chart)
         for dest in outputs:
             dest.parent.mkdir(parents=True, exist_ok=True)
-            (tmp / dest.name).replace(dest)
+            with NamedTemporaryFile(dir=dest.parent, delete=False) as staged:
+                staged_path = Path(staged.name)
+            try:
+                copyfile(tmp / dest.name, staged_path)
+                staged_path.replace(dest)
+            finally:
+                staged_path.unlink(missing_ok=True)
             print(dest)
 
 

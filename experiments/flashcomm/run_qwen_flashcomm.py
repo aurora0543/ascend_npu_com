@@ -5,6 +5,10 @@ import os
 import sys
 from pathlib import Path
 
+if os.getenv("ATB_PROFILING_ENABLE") == "1":
+    os.environ["PROFILING_FILEPATH"] = str(
+        Path(os.environ["PROFILING_FILEPATH"]) / ("rank" + os.environ["LOCAL_RANK"]))
+
 ATB_ROOT = Path(os.getenv("ATB_ROOT", "/usr/local/Ascend/atb-models"))
 sys.path.insert(0, str(ATB_ROOT))
 

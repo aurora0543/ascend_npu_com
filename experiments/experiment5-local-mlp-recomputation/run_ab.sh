@@ -8,6 +8,8 @@ unset ASCEND_GUARDED_SCRIPT
 : "${MODEL_DIR:?Set MODEL_DIR to the local FP16 checkpoint directory}"
 root=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$root/../.." && pwd)
+[[ -f "$MODEL_DIR/config.json" ]] || { echo "Missing model config: $MODEL_DIR/config.json" >&2; exit 2; }
+command -v torchrun >/dev/null || { echo "torchrun missing" >&2; exit 2; }
 command -v timeout >/dev/null || { echo "timeout command missing" >&2; exit 2; }
 variant_timeout=${VARIANT_TIMEOUT:-300}
 [[ "$variant_timeout" =~ ^[1-9][0-9]*$ ]] || { echo "VARIANT_TIMEOUT must be positive seconds" >&2; exit 2; }
@@ -38,8 +40,7 @@ for ((round=1; round<=rounds; round++)); do
         mkdir -p "$arm"
         log="$arm/run.log"
         echo "Round $round_id, replicated layers $layers"
-        python3 "$repo/tools/cleanup_stale_mindie_shm.py"
-        timeout --signal=TERM --kill-after=10s "$variant_timeout" \
+        timeout --foreground --signal=TERM --kill-after=10s "$variant_timeout" \
             torchrun --standalone --nproc-per-node=2 "$root/run.py" --model "$MODEL_DIR" \
             --layers "$layers" --output "$arm" --profile "$@" >"$log" 2>&1 || {
                 echo "Variant failed or exceeded ${variant_timeout}s: $arm" >&2

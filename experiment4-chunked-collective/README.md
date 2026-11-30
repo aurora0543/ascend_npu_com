@@ -12,6 +12,8 @@ bash build.sh
 # 将下面的路径替换为构建结束时打印的 export 值
 export BUILT_ATB_MODELS=/absolute/build/path/examples/atb_models/output/atb_models
 bash run_model_chunk_ab.sh
+cd ..
+python3 tools/plot.py experiment4
 ```
 
 build.sh 在 results 下新建源码目录，检出固定提交 1c18b4b 并应用随附补丁。构建结果也记录在该目录的 build.env，可用 source 加载。已有相同补丁及版本的构建产物时，直接从设置 BUILT_ATB_MODELS 开始。
@@ -19,3 +21,5 @@ build.sh 在 results 下新建源码目录，检出固定提交 1c18b4b 并应�
 运行脚本在新目录组合本机 Python 包与重编译库，在两组均关闭 FlashComm 以进入补丁适用的常规 TP 路径，预热后采集一次长预填充及 16 个输出 token。两组日志为 mode-0.log、mode-1.log，各组的 trace_metrics.csv 按 rank 给出次数、事件累计时间和逻辑载荷。mode 1 须在两个 rank 打印分块图标记，且两组生成 ID 完全一致。若缺少标记，优先核对补丁版本和实际加载库。
 
 历史 rank 0 两组均为 985 次、662,229,504 B；累计时间由 922.215 增至 1,130.221 ms。[历史 trace 摘要](results/recorded_trace_summary.txt) · [生成校验](results/recorded_generation_summary.txt)
+
+成功轮次保存到仓库根目录的 `results/`，并写入 `COMPLETE`。绘图时可用 `--run` 选中该目录，并生成汇总 CSV、逐样本 CSV 和 PNG。

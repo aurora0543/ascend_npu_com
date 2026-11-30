@@ -13,8 +13,11 @@ model=${MODEL_DIR:-$repo/models/Qwen2.5-7B-Instruct}
 test -f "$built/lib/libatb_speed_torch.so"
 test -d "$installed/atb_llm"
 test -f "$model/config.json"
-mkdir -p "$repo/experiment4-chunked-collective/results"
-run=$(mktemp -d "$repo/experiment4-chunked-collective/results/chunk2.XXXXXX")
+installed=$(cd "$installed" && pwd -P)
+built=$(cd "$built" && pwd -P)
+mkdir -p "$repo/results"
+run="$repo/results/experiment4-chunked-collective-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir "$run"
 echo "Results: $run"
 # Keep installed Python, config and kernels available alongside the new libraries.
 overlay="$run/atb_models"
@@ -34,6 +37,8 @@ source "$overlay/set_env.sh"
 export ATB_ROOT="$overlay" FLASH_COMM_FORCE=0 ATB_LLM_LCOC_ENABLE=0
 export MINDIE_LOG_LEVEL=INFO MINDIE_LOG_TO_STDOUT=1
 export ASCEND_RT_VISIBLE_DEVICES=${ASCEND_RT_VISIBLE_DEVICES:-0,1}
+bash "$repo/tools/record_run_metadata.sh" "$run" experiment4
+printf 'BUILT_ATB_MODELS=%s\n' "$built" >> "$run/run_metadata.txt"
 for mode in 0 1; do
     export QWEN_TP_CHUNK2=$mode
     log="$run/mode-$mode.log"
@@ -76,3 +81,4 @@ if outputs[0] != outputs[1]:
     sys.exit("Output text or generated token count differs")
 print("Both ranks built chunk2; smoke prompt text and token count match.")
 PY
+touch "$run/COMPLETE"

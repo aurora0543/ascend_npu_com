@@ -7,15 +7,16 @@
 从本实验目录执行：
 
 ```bash
-export MODEL_DIR="$PWD/../../models/Qwen2.5-7B-Instruct"
+export MODEL_DIR="${MODEL_DIR:-$PWD/../../models/Qwen2.5-7B-Instruct}"
 source ../../tools/setup_env.sh
 bash run_prefix_cache_ab.sh
 cd ../..
-bash tools/export_experiment1.sh results/实验1结果目录名
-python3 tools/plot.py experiment1
+run="results/实验1结果目录名"
+bash tools/export_experiment1.sh "$run"
+python3 tools/plot.py experiment1 --run "$run"
 ```
 
-`PREFIX_CACHE_ROUNDS` 可增加 ABBA 重复次数；默认单轮结果用于链路验收，不能支持稳定性结论；`PROFILE=0` 只保留请求性能，不会产生通信图表。将 `results/实验1结果目录名` 换成脚本实际打印的本轮结果目录。导出脚本会处理每轮 baseline/prefix_cache 的所有 `PROF_*`。
+`PREFIX_CACHE_ROUNDS` 可增加 ABBA 重复次数；默认单轮结果用于链路验收，不能支持稳定性结论；`PROFILE=0` 只保留请求性能，不会产生通信图表。将 `results/实验1结果目录名` 换成脚本实际打印的本轮结果目录。导出脚本逐组检查并导出 device 1 的 HCCL 数据库。
 
 每轮保存独立服务日志、请求 CSV 和 profiler。`plot.py` 输出 HCCL 调用数、事件累计时长、成对变化与样本范围。HCCL 窗口包含启动、就绪探测、预热和请求；事件可能重叠，累计时长不是请求墙钟延迟。请求 CSV 中的 TTFT/TPOT 与通信事件时间分开解释。
 

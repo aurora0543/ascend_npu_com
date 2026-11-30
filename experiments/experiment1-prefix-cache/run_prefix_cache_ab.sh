@@ -436,6 +436,9 @@ for label in ("baseline", "prefix_cache"):
     print(f"\n{label}: {len(rows)} measured requests across {rounds * 2} service runs")
     for col in ("ttft_ms", "tpot_ms", "elapsed_ms"):
         xs=[float(r[col]) for r in rows if r[col]]
+        if not xs:
+            print(f"  {col}: unavailable")
+            continue
         print(f"  {col} median={statistics.median(xs):.3f} ms mean={statistics.mean(xs):.3f} ms")
 PY
 echo "Finished. Compare the CSV files and inspect the service logs under $RESULT_DIR."
