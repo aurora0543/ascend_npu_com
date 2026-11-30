@@ -31,9 +31,24 @@ def hccl(folder, device, tmp):
 
 def extract(run, exp, tmp, sample_rows=None):
     if exp == "experiment1":
-        for arm in ("baseline", "prefix_cache"):
-            calls, ms = hccl(run / f"{arm}_msprof", 1, tmp)
-            yield arm, 1, "service window", calls, ms, None
+        measurements = defaultdict(list)
+        profiles = sorted(run.glob("*_r??_[a-d]_msprof"))
+        if len(profiles) < 4 or len(profiles) % 4:
+            raise ValueError(f"Expected complete ABBA profiler sets under {run}, found {len(profiles)}")
+        for profile in profiles:
+            match = re.fullmatch(r"(baseline|prefix_cache)_r(\d+)_([a-d])_msprof", profile.name)
+            if not match:
+                raise ValueError(f"Unexpected experiment 1 profile directory: {profile}")
+            arm, round_id, position = match.groups()
+            calls, ms = hccl(profile, 1, tmp)
+            pair = (int(round_id)-1)*2 + (0 if position in ("a", "b") else 1)
+            row=(arm, 1, "service window", calls, ms, None, pair)
+            measurements[arm].append(row)
+            if sample_rows is not None:
+                sample_rows.append(row)
+        for arm, values in measurements.items():
+            yield arm, 1, "service window", *(median(row[i] for row in values)
+                                              for i in (3,4,5))
     elif exp == "experiment2":
         logs = [json.loads(line.split("BATCH_CONTROL ", 1)[1]) for line in
                 (run / "run.log").read_text().splitlines() if "BATCH_CONTROL {" in line]
@@ -59,17 +74,32 @@ def extract(run, exp, tmp, sample_rows=None):
             for arm, values in per_arm.items():
                 yield arm, rank, "two requests (median)", *map(median, zip(*values))
     else:
-        for layers in (0, 2, 4, 8, 16):
-            arm = f"layers-{layers}"
-            for rank in (0, 1):
-                record = json.loads((run / arm / f"rank{rank}.json").read_text())
-                steps = record["decode_steps"]
-                if steps <= 0 or record["rank"] != rank or record["replicated_layers"] != layers:
-                    raise ValueError(f"Invalid decode record: {arm}, rank {rank}")
-                yield (arm, rank, "decode token", record["allreduce_calls"] / steps,
-                       None, record["logical_input_bytes"] / steps)
-                calls, ms = hccl(run / arm / "msprof", rank, tmp)
-                yield arm, rank, "process window", calls, ms, None
+        rounds=sorted(p for p in run.glob("round-[0-9][0-9]") if p.is_dir())
+        if len(rounds) < 3:
+            raise ValueError(f"Expected at least three measured rounds under {run}")
+        measurements=defaultdict(list)
+        for round_path in rounds:
+            round_id=int(round_path.name.split("-")[1])
+            for layers in (0, 2, 4, 8, 16):
+                arm=f"layers-{layers}"; folder=round_path/arm
+                for rank in (0,1):
+                    record=json.loads((folder/f"rank{rank}.json").read_text())
+                    steps=record["decode_steps"]
+                    if steps <= 0 or record["rank"] != rank or record["replicated_layers"] != layers:
+                        raise ValueError(f"Invalid decode record: {folder}, rank {rank}")
+                    pair=(round_id-1)
+                    sample=(arm,rank,"decode token",record["allreduce_calls"]/steps,
+                            None,record["logical_input_bytes"]/steps,pair)
+                    measurements[arm,rank,"decode token"].append(sample)
+                    if sample_rows is not None: sample_rows.append(sample)
+                    calls,ms=hccl(folder/"msprof",rank,tmp)
+                    sample=(arm,rank,"process window",calls,ms,None,pair)
+                    measurements[arm,rank,"process window"].append(sample)
+                    if sample_rows is not None: sample_rows.append(sample)
+        for (arm,rank,window),values in measurements.items():
+            yield arm,rank,window,*(None if all(v[i] is None for v in values)
+                                    else median(v[i] for v in values if v[i] is not None)
+                                    for i in (3,4,5))
 
 
 FIELDS = ("arm", "device_or_rank", "window", "calls", "event_ms", "logical_bytes")
@@ -126,7 +156,7 @@ def print_metrics(rows, exp, source, samples=None):
         baseline_arm = "baseline" if exp == "experiment1" else (
             "separate" if exp == "experiment2" else "layers-0")
         base = arms.get(baseline_arm)
-        if exp == "experiment2" and samples:
+        if samples and exp in ("experiment1", "experiment2", "experiment5"):
             paired = defaultdict(dict)
             for sample in samples:
                 if sample[1] == rank and sample[2] == window:
@@ -180,14 +210,18 @@ def print_metrics(rows, exp, source, samples=None):
                   f"{sums['separate']:,.0f} → {sums['batch']:,.0f} ({pct:+.1f}%).")
         print("Event durations are summed profiler event times; events may overlap. "
               "They are not wall-clock latency or physical link bytes.")
-        if samples:
+        if samples and exp == "experiment2":
             by_rank_arm = defaultdict(list)
             for sample in samples:
                 arm, rank, event_ms = sample[0], sample[1], sample[4]
                 by_rank_arm[rank, arm].append(event_ms)
             print("Accumulated event-time range across matched pairs:")
-            for rank in (0, 1):
-                for arm in ("separate", "batch"):
+            ranks=sorted({sample[1] for sample in samples})
+            arms=("separate","batch") if exp=="experiment2" else (
+                ("baseline","prefix_cache") if exp=="experiment1" else
+                tuple(dict.fromkeys(sample[0] for sample in samples)))
+            for rank in ranks:
+                for arm in arms:
                     values = by_rank_arm[rank, arm]
                     if values:
                         print(f"  Rank {rank} {ARM_LABELS[arm]} (n={len(values)}): "
@@ -232,13 +266,7 @@ def print_request_timing(run):
 
 
 def historical_rows(exp, history, sample_rows=None):
-    if exp == "experiment1":
-        rows = read_csv(history / "20261128T110929Z/communication_summary.csv")
-        for arm in ("baseline", "prefix_cache"):
-            calls = sum(int(row[f"{arm}_occurrences"]) for row in rows)
-            event_ms = sum(float(row[f"{arm}_total_ms"]) for row in rows)
-            yield arm, 1, "service window", calls, event_ms, None
-    elif exp == "experiment2":
+    if exp == "experiment2":
         rows = read_csv(history / "20261129T141838Z/communication_summary.csv")
         for rank in (0, 1):
             rank_rows = [row for row in rows if int(row["rank"]) == rank]
@@ -254,14 +282,7 @@ def historical_rows(exp, history, sample_rows=None):
                           for key in ("calls", "event_ms", "payload_bytes")]
                 yield arm, rank, "two requests (median)", *values
     else:
-        for layers, label in [(0, "baseline"), (4, "r4"), (8, "r8"), (16, "r16")]:
-            rows = json.loads((history / "profiles" / label / "device_hccl.json").read_text())
-            for row in rows:
-                if not row["complete"]:
-                    raise ValueError(f"Incomplete archived profile for {label}")
-                calls = row["allreduce_ops"] / row["decode_steps"]
-                yield (f"layers-{layers}", row["device"], "MindIE decode token (128 steps)",
-                       calls, row["device_allreduce_ms_per_token"], None)
+        raise ValueError(f"No legacy historical dataset retained for {exp}; plot the latest measured run")
 
 
 def plot(rows, exp, source, output, samples=None):
@@ -322,7 +343,7 @@ def plot(rows, exp, source, output, samples=None):
             positions = [arms.index(arm) + width * (index - (len(ranks) - 1) / 2)
                          for arm in values]
             bars = ax.bar(positions, list(values.values()), width * 0.9, color=colors[rank])
-            if samples and exp == "experiment2" and unit == "Event time (ms)":
+            if samples and unit == "Event time (ms)":
                 for position, (arm, value) in zip(positions, values.items()):
                     observed = [row[4] for row in samples
                                 if row[0] == arm and row[1] == rank]
@@ -348,7 +369,7 @@ def plot(rows, exp, source, output, samples=None):
         ax.text(0, 1.025, subtitle, transform=ax.transAxes,
                 fontsize=8, color="#435773")
         ymax = max(value for _, _, value in entries)
-        if samples and exp == "experiment2" and unit == "Event time (ms)":
+        if samples and unit == "Event time (ms)":
             ymax = max(ymax, max(row[4] for row in samples))
         padding = 1.12 if samples and exp == "experiment2" and unit == "Event time (ms)" else 1.22
         ax.set_ylim(0, ymax * padding or 1)
@@ -370,6 +391,8 @@ def main():
     args = parser.parse_args()
     name = EXPERIMENTS[args.experiment]
     if args.history:
+        if args.experiment != "experiment2":
+            parser.error("--history is only available for experiment2; experiments 1 and 5 use refreshed measurements")
         chart = ROOT / "plots/history" / f"{args.experiment}.png"
         chart.parent.mkdir(parents=True, exist_ok=True)
         samples = [] if args.experiment == "experiment2" else None

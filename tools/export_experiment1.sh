@@ -18,19 +18,24 @@ if [[ ! -d "$run" ]]; then
 fi
 
 for arm in baseline prefix_cache; do
-    arm_dir="$run/${arm}_msprof"
-    if [[ ! -d "$arm_dir" ]]; then
-        echo "Missing profiler directory: $arm_dir" >&2
-        exit 1
-    fi
-    found=0
-    for prof in "$arm_dir"/PROF_*; do
-        [[ -d "$prof" ]] || continue
-        found=1
-        msprof --export=on --output="$(realpath "$prof")"
+    arm_profiles=("$run"/"${arm}"_r??_[a-d]_msprof)
+    arm_count=0
+    for arm_dir in "${arm_profiles[@]}"; do
+        [[ -d "$arm_dir" ]] || continue
+        arm_count=$((arm_count + 1))
+        found=0
+        for prof in "$arm_dir"/PROF_*; do
+            [[ -d "$prof" ]] || continue
+            found=1
+            msprof --export=on --output="$(realpath "$prof")"
+        done
+        if [[ $found -eq 0 ]]; then
+            echo "No PROF_* directories found in: $arm_dir" >&2
+            exit 1
+        fi
     done
-    if [[ $found -eq 0 ]]; then
-        echo "No PROF_* directories found in: $arm_dir" >&2
+    if [[ $arm_count -lt 2 ]]; then
+        echo "Expected repeated $arm profiler directories under: $run" >&2
         exit 1
     fi
 done

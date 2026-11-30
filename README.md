@@ -6,7 +6,7 @@
 
 ### 实验 1：前缀缓存
 
-已归档的 MindIE Service A/B 确认 10 个测量请求中有 9 个命中 256 个共享前缀 token。设备 1 的整段 profiler 窗口覆盖服务启动、预热和请求：AllReduce 调用数从 8,169 增至 8,320（+1.8%），AllReduce 事件累计时间从 2,780.039 ms 降至 1,973.172 ms（−29.0%）；四类 collective 事件时长之和约从 3,272.49 ms 降至 2,604.65 ms（−20.4%）。请求侧 TPOT 代理值基本持平（+0.4%）。这份证据支持“该窗口观测到事件累计时间下降”，不支持“通信次数减少”或“请求明显加速”。[实验记录与口径](experiments/experiment1-prefix-cache/history/20261128T110929Z/analysis.md)
+旧测量归档已清除，正在按五轮 ABBA 重新采集。每轮服务启动、预热和请求数据都会保留；报告会区分完整服务窗口 HCCL 事件时间与请求 CSV 的延迟指标。
 
 ### 实验 2：原生请求合批
 
@@ -24,7 +24,7 @@
 
 ### 实验 5：局部 MLP 重计算
 
-归档的 MindIE 实测确认 R16 每 rank 每 decode token 的 AllReduce 从 56 次降至 40 次（−28.57%）。两个 rank 的设备侧累计区间都下降，host HCCL 调用区间反而上升；R16 TPOT 也增加。当前仓库的运行入口是 PyTorch/HCCL 重建实现，不能把它与归档的 MindIE profiler 时间混为同一次运行。[完整测量口径和代价](experiments/experiment5-local-mlp-recomputation/history/recorded_report_v2.md)
+旧 MindIE 历史数据已清除，正在对当前 PyTorch/HCCL 重建入口做五轮平衡顺序采集。每轮保存 decode 计数和 rank profiler；报告会分开列 decode-token 结构指标与完整进程 HCCL 事件时长。
 
 ## 运行环境
 
@@ -62,7 +62,7 @@ export MODEL_DIR="$PWD/supplementary-parallel-strategy/model-fp16"
 
 ## 实验 1 · 前缀缓存
 
-在同一端口先后运行 baseline 和 prefix cache 服务配置。默认使用 10 条共享前缀请求，设备 1 profiler 窗口覆盖服务启动、预热和请求。
+在同一端口按五轮 ABBA 运行 baseline 和 prefix cache 服务配置。每次默认使用 10 条共享前缀请求；设备 1 profiler 窗口覆盖服务启动、预热和请求。
 
 ```bash
 cd experiments/experiment1-prefix-cache
@@ -81,7 +81,7 @@ python3 tools/plot.py experiment1
 
 ## 实验 2 · 原生请求合批
 
-默认三轮 ABBA，每次比较两条请求分别执行与原生 batch=2；脚本核对生成文本和长度。profiler trace 按请求和 rank 配对。
+默认五轮 ABBA，每次比较两条请求分别执行与原生 batch=2；脚本核对生成文本和长度。profiler trace 按请求和 rank 配对。
 
 ```bash
 cd experiments/experiment2-collective-fusion
@@ -94,12 +94,12 @@ python3 tools/plot.py experiment2
 
 ## 实验 5 · 局部 MLP 重计算
 
-该入口用 PyTorch/HCCL 重建 Baseline、V1、R4、R8、R16 五种配置，不等同于归档报告中的 MindIE Service 测量。需要 Transformers 4.46.3：
+该入口用 PyTorch/HCCL 重建 Baseline、V1、R4、R8、R16 五种配置，每个配置按五轮平衡顺序重复。需要 Transformers 4.46.3：
 
 ```bash
 python3 -m pip install 'transformers==4.46.3' accelerate safetensors
 cd experiments/experiment5-local-mlp-recomputation
-bash run_ab.sh --tokens 160
+RECOMPUTATION_ROUNDS=5 bash run_ab.sh --tokens 160
 cd ../..
 python3 tools/plot.py experiment5
 ```
@@ -113,7 +113,7 @@ results/<experiment>-<UTC时间码>/   本机原始采集，默认不纳入版�
   run_metadata.txt                  软件包版本、ATB/仓库提交及采集参数
 resource/latest/<experiment>.csv   最近一次提取的逐配置指标
 plots/<experiment>.png             最近一次提取的图
-plots/history/                      随仓库提供的历史结果预览
+plots/history/                      仅保留实验 2 的历史预览
 ```
 
 每个采集入口在成功且启用 profiler 后写入 `COMPLETE`。`tools/plot.py` 只选择带 `COMPLETE` 的最新时间码目录；历史归档可显式重绘：
@@ -128,6 +128,6 @@ python3 tools/plot.py experiment2 --history
 
 - [实验 1：脚本与结果细节](experiments/experiment1-prefix-cache/README.md)
 - [实验 2：脚本与逐轮结果](experiments/experiment2-collective-fusion/README.md)
-- [实验 5：重建入口与 MindIE 归档报告](experiments/experiment5-local-mlp-recomputation/README.md)
+- [实验 5：重建入口与重新采集结果](experiments/experiment5-local-mlp-recomputation/README.md)
 - [实验 3](experiment3-dap-dual-microbatch/README.md) · [实验 4](experiment4-chunked-collective/README.md)
 - [补充测试与适用边界](appendix/README.md)

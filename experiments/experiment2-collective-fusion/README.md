@@ -11,7 +11,7 @@ export MODEL_DIR="$PWD/../../models/Qwen2.5-7B-Instruct"
 ATB_PROFILING_ENABLE=1 bash run_qwen_batch_ab.sh
 ```
 
-默认输出 16 个 token，执行 3 轮；可分别用 MAX_OUTPUT_LENGTH、BATCH_CONTROL_ROUNDS 调整。关闭采集时使用 ATB_PROFILING_ENABLE=0。脚本校验两条请求的生成文本和长度，失败时显示日志尾部。
+默认输出 16 个 token，执行 5 轮；可分别用 MAX_OUTPUT_LENGTH、BATCH_CONTROL_ROUNDS 调整。关闭采集时使用 ATB_PROFILING_ENABLE=0。脚本校验两条请求的生成文本和长度，失败时显示日志尾部。
 
 结果目录含 `run.log` 和 `profiler/` 下各 rank 的原始逐请求 trace。每轮顺序为 separate、batch、batch、separate；separate 的两条单请求 trace 配成一个工作量，batch 使用一条 trace。脚本逐 rank 汇总 HCCL 调用、trace 事件累计时长与按元素 dtype 推导的逻辑载荷。事件时长可能重叠，不是物理链路流量或端到端墙钟时间。
 

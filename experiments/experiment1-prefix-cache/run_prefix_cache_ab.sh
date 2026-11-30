@@ -9,6 +9,7 @@ MODEL_DIR="${MODEL_DIR:-}"
 SERVICE_ROOT="${MINDIE_SERVICE_ROOT:-/usr/local/Ascend/mindie/3.1.0/mindie-service}"
 SERVICE_BIN="$SERVICE_ROOT/bin/mindieservice_daemon"
 N_REQUESTS="${N_REQUESTS:-10}"
+ROUNDS="${PREFIX_CACHE_ROUNDS:-5}"
 PREFIX_WORDS="${PREFIX_WORDS:-256}"
 MAX_TOKENS="${MAX_TOKENS:-16}"
 PORT="${PORT:-1025}"
@@ -396,16 +397,28 @@ if [[ -n "${ASCEND_RT_VISIBLE_DEVICES:-}" ]]; then
 else
     echo "ASCEND_RT_VISIBLE_DEVICES is unset; MindIE config selects NPU IDs 0,1 using the container's default device mapping."
 fi
-run_arm baseline "$BASE_CONFIG"
-run_arm prefix_cache "$PREFIX_CONFIG"
+if [[ ! "$ROUNDS" =~ ^[1-9][0-9]*$ ]]; then
+    echo "PREFIX_CACHE_ROUNDS must be a positive integer" >&2
+    exit 2
+fi
+printf 'resolved_parameters=ROUNDS=%s ABBA=true\n' "$ROUNDS" >> "$RESULT_DIR/run_metadata.txt"
+for ((round=1; round<=ROUNDS; round++)); do
+    printf -v suffix '%02d' "$round"
+    run_arm "baseline_r${suffix}_a" "$BASE_CONFIG"
+    run_arm "prefix_cache_r${suffix}_b" "$PREFIX_CONFIG"
+    run_arm "prefix_cache_r${suffix}_c" "$PREFIX_CONFIG"
+    run_arm "baseline_r${suffix}_d" "$BASE_CONFIG"
+done
 
-python3 - "$RESULT_DIR" <<'PY'
+python3 - "$RESULT_DIR" "$ROUNDS" <<'PY'
 import csv, statistics, sys
 from pathlib import Path
-p=Path(sys.argv[1])
+p=Path(sys.argv[1]); rounds=int(sys.argv[2])
 for label in ("baseline", "prefix_cache"):
-    rows=list(csv.DictReader((p/f"{label}.csv").open()))
-    print(f"\n{label}: {len(rows)} measured requests")
+    rows=[]
+    for path in sorted(p.glob(f"{label}_r*_*.csv")):
+        rows.extend(csv.DictReader(path.open()))
+    print(f"\n{label}: {len(rows)} measured requests across {rounds * 2} service runs")
     for col in ("ttft_ms", "tpot_ms", "elapsed_ms"):
         xs=[float(r[col]) for r in rows if r[col]]
         print(f"  {col} median={statistics.median(xs):.3f} ms mean={statistics.mean(xs):.3f} ms")
