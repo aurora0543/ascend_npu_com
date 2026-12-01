@@ -4,9 +4,9 @@ repo=$(cd "$(dirname "$0")/.." && pwd -P)
 cd "$repo"
 usage() {
     echo "Usage: bash tools/run_all.sh [--only ID[,ID...]] (IDs: 1,2,3,4,5,flashcomm)"
-    echo "Example: bash tools/run_all.sh --only 1,2,3,5"
+    echo "Example: bash tools/run_all.sh --only 1,2,5"
 }
-selected="1,2,3,4,5,flashcomm"
+selected="1,2,5"
 while (($#)); do
     case "$1" in
         --only) (($# >= 2)) || { usage >&2; exit 2; }; selected=$2; shift 2 ;;
