@@ -37,7 +37,12 @@ def hccl(folder, device, tmp):
     rows = [r for r in read_csv(table) if r["collective"].startswith("hcom_")]
     if not rows or len({r["profile_db"] for r in rows}) != 1:
         raise ValueError(f"Expected one device report with collective events: {folder}, device {device}")
-    return sum(int(r["count"]) for r in rows), sum(float(r["total_time_ns"]) for r in rows) / 1e6
+    logical_bytes = sum(int(r["logical_bytes"]) for r in rows if r["logical_bytes"] != "")
+    if any(r["logical_bytes"] == "" for r in rows):
+        logical_bytes = None
+    return (sum(int(r["count"]) for r in rows),
+            sum(float(r["total_time_ns"]) for r in rows) / 1e6,
+            logical_bytes)
 
 
 REQUEST_ARMS = {
@@ -73,14 +78,15 @@ def extract(run, exp, tmp, sample_rows=None):
             arm, round_id, position = re.fullmatch(
                 r"(baseline|prefix_cache)_r(\d+)_([a-d])_msprof", arm_dir.name).groups()
             verify(profile)
-            calls, ms = hccl(profile, 1, tmp)
+            calls, ms, logical_bytes = hccl(profile, 1, tmp)
             pair = (int(round_id)-1)*2 + (0 if position in ("a", "b") else 1)
-            row=(arm, 1, "service window", calls, ms, None, pair)
+            row=(arm, 1, "service window", calls, ms, logical_bytes, pair)
             measurements[arm].append(row)
             if sample_rows is not None:
                 sample_rows.append(row)
         for arm, values in measurements.items():
-            yield arm, 1, "service window", *(None if i == 5 else median(row[i] for row in values)
+            yield arm, 1, "service window", *(None if i == 5 and any(row[i] is None for row in values)
+                                              else median(row[i] for row in values)
                                               for i in (3,4,5))
     elif exp == "experiment2":
         logs = [json.loads(line.split("BATCH_CONTROL ", 1)[1]) for line in
@@ -341,8 +347,19 @@ def print_recomputation_timing(run):
             difference=record['first_difference_token']
             detail='' if difference is None else f'; first different output token {difference+1}'
             print(f"  {path.parent.name} {ARM_LABELS['layers-'+str(record['layers'])]}: {status}{detail}")
-    if (run/'QUALITY_FAILED').exists():
-        print('  QUALITY FAILED: communication measurements do not establish an equivalent-output optimization.')
+    if (run/'PRECISION_DIVERGENCE').exists():
+        print('  Token sequence differs from Baseline; see metrics.csv for shared-prefix top-k logit error and winner margins.')
+    elif (run/'QUALITY_FAILED').exists():
+        print('  Rank output or collection integrity check failed.')
+    for path in quality_paths:
+        for record in json.loads(path.read_text()):
+            print(f"  FP16 {ARM_LABELS['layers-'+str(record['layers'])]}: "
+                  f"agreement={record.get('output_token_agreement_pct',''):.2f}% ; "
+                  f"first differing token={record.get('first_differing_output_token')} ; "
+                  f"shared-prefix compared positions={record.get('compared_common_prefix_logits_positions')} ; "
+                  f"common candidate logit abs error max/mean="
+                  f"{record.get('common_prefix_candidate_logit_abs_error_max')} / "
+                  f"{record.get('common_prefix_candidate_logit_abs_error_mean')}")
     print("\nSum of model forward step times (prefill + decode; excludes loading and trace parsing):")
     values=defaultdict(list)
     for path in sorted(run.glob("round-*/layers-*/rank?.json")):
@@ -563,7 +580,8 @@ def main():
                 writer=csv.writer(stream)
                 writer.writerow(('run', *FIELDS, 'pair_id'))
                 writer.writerows((run.name, *sample) for sample in samples)
-        quality_note = ' · OUTPUT CHECK FAILED' if (run/'QUALITY_FAILED').exists() else ''
+        quality_note = (' · FP16 TOKEN DIVERGENCE MEASURED' if (run/'PRECISION_DIVERGENCE').exists()
+                        else (' · OUTPUT CHECK FAILED' if (run/'QUALITY_FAILED').exists() else ''))
         plot(rows, args.experiment, f"Run {run.name} · TP=2{quality_note}",
              tmp / chart.name, samples=samples)
         outputs = (data, chart, sample_output, comparison) if samples else (data, chart, comparison)

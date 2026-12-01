@@ -16,9 +16,9 @@ export ASCEND_RT_VISIBLE_DEVICES=0,1
 bash run_ab.sh --tokens 160
 ```
 
-启用 profiler 的单次运行结束后，本轮 `analysis/experiment5-comparison.csv` 提供优化前后对照。同目录还有逐配置 CSV、逐样本 CSV 和 PNG。成功后写入 `analysis/COMPLETE`。
+启用 profiler 的单次运行结束后，本轮 `analysis/experiment5-comparison.csv` 提供优化前后对照；`analysis/metrics.csv` 保存通信、推理时延、显存代价和 FP16 精度诊断。同目录还有逐配置 CSV、逐样本 CSV 和 PNG。原始采集与分析完成后写入 `COMPLETE`；输出完全一致时额外写入 `ACCEPTED`。输出序列发生分歧时，写入 `PRECISION_DIVERGENCE` 并继续保留完整测量表，不把分歧标成等价输出。
 
-采集按一轮平衡变换顺序运行 Baseline、V1、R4、R8、R16，每个配置每轮一次。每轮内验证同配置两个 rank 的输出一致，并分别记录相对 Baseline 的序列质量检查；后者失败写入 `QUALITY_FAILED`，终端记录失败原因。AllReduce 计数和逻辑输入字节必须通过核验。每次运行写入独立的 JSON、逐 rank 的 torch_npu profiler 原始数据与自动导出的 trace。模型加载完成后才启动采集，不再用外层 msprof 包裹 torchrun。
+采集按一轮平衡变换顺序运行 Baseline、V1、R4、R8、R16，每个配置每轮一次。每轮内验证同配置两个 rank 的输出一致，并分别检查相对 Baseline 的序列。每步保存 top-8 logits；在生成序列分歧之前的相同上下文中计算候选交集上的最大/平均绝对 logit 差、top-1/top-2 间隔、候选交集大小和 token 一致率。分歧写入 `PRECISION_DIVERGENCE`，仍保存完整通信和代价表。AllReduce 计数和逻辑输入字节必须通过核验。每次运行写入独立的 JSON、逐 rank 的 torch_npu profiler 原始数据与自动导出的 trace。模型加载完成后才启动采集，不再用外层 msprof 包裹 torchrun。
 
 `plot.py` 同时打印全部 decode 步的结构计数和 profiler 采样窗口的 HCCL 次数、累计事件时长、逻辑载荷。默认采样前 16 个 decode 步，排除 prefill 和模型加载；完整生成仍为 160 token。`--profile-steps` 可调整采样长度，实际窗口长度保存到 rank JSON 并显示在终端和图上。HCCL event 时长可能重叠，逻辑载荷不是物理链路流量。新运行写入 `results/experiment5-local-mlp-recomputation-<UTC时间码>/`，汇总表写入本轮的 `analysis/`。
 
@@ -28,7 +28,7 @@ bash run_ab.sh --tokens 160
 
 ## 编译与超时
 
-入口显式设置 `torch.npu.set_compile_mode(jit_compile=False)`，避免递增 KV 长度导致逐形状静态编译。运行日志记录模型加载完成和 token 进度、每步耗时。采样导出会在第 16 个 decode 步后同步发生；`inference_seconds` 只累计前向步骤耗时，排除离线解析等待。`VARIANT_TIMEOUT` 默认为 300 秒，覆盖单配置加载、160-token 推理、采样窗口解析；超时写 `FAILED` 并停止后续配置。只有所有配置完成、进程正常退出、同配置两个 rank 一致且 profiler 事件数核验通过才进入最终验收；相对 Baseline 的输出等价检查也必须通过；失败不写 `COMPLETE`。通过后另写 `ACCEPTED`。
+入口显式设置 `torch.npu.set_compile_mode(jit_compile=False)`，避免递增 KV 长度导致逐形状静态编译。运行日志记录模型加载完成和 token 进度、每步耗时。采样导出会在第 16 个 decode 步后同步发生；`inference_seconds` 只累计前向步骤耗时，排除离线解析等待。`VARIANT_TIMEOUT` 默认为 300 秒，覆盖单配置加载、160-token 推理、采样窗口解析；超时写 `FAILED` 并停止后续配置。所有配置采集完成、进程正常退出、同配置两个 rank 一致且 profiler 事件数核验通过后写 `COMPLETE`；相对 Baseline 的输出不一致保留 `QUALITY_FAILED` 且不写 `ACCEPTED`。完全一致时才额外写入 `ACCEPTED`。
 
 ## 最终验收结果
 

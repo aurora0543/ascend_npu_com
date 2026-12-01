@@ -70,7 +70,7 @@ PY
     done
 done
 python3 - "$out" "$rounds" <<'PY'
-import json, sys
+import json, math, statistics, sys
 from pathlib import Path
 root=Path(sys.argv[1]); rounds=int(sys.argv[2])
 for round_id in range(1,rounds+1):
@@ -88,16 +88,48 @@ for round_id in range(1,rounds+1):
             raise SystemExit(f"Rank output mismatch: round {round_id}, layers {layers}")
         ids=rank_records[0]['token_ids']
         first=next((i for i,(before,after) in enumerate(zip(baseline,ids)) if before != after),None)
+        base_record=json.loads((root/f"round-{round_id:02d}/layers-0/rank0.json").read_text())
+        variant_record=rank_records[0]
+        base_scores=base_record.get('top_k_scores',base_record.get('top_two_scores',[]))
+        variant_scores=variant_record.get('top_k_scores',variant_record.get('top_two_scores',[]))
+        compared=min(len(base_scores),len(variant_scores),len(baseline) if first is None else first+1)
+        logit_deltas=[]
+        overlap_counts=[]
+        first_base_margin=first_variant_margin=None
+        first_common_candidates=0
+        if first is not None and first < len(base_scores) and first < len(variant_scores):
+            b=base_scores[first]; v=variant_scores[first]
+            first_base_margin=float(b['logits'][0])-float(b['logits'][1])
+            first_variant_margin=float(v['logits'][0])-float(v['logits'][1])
+            first_common_candidates=len(set(b['candidates']) & set(v['candidates']))
+        for step in range(compared):
+            b=base_scores[step]; v=variant_scores[step]
+            bm={int(token):float(score) for token,score in zip(b['candidates'],b['logits'])}
+            vm={int(token):float(score) for token,score in zip(v['candidates'],v['logits'])}
+            common=set(bm) & set(vm)
+            overlap_counts.append(len(common))
+            logit_deltas.extend(abs(bm[token]-vm[token]) for token in common)
+        precision=dict(
+            compared_common_prefix_logits_positions=compared,
+            common_prefix_topk_overlap_mean=(statistics.mean(overlap_counts) if overlap_counts else None),
+            common_prefix_candidate_logit_abs_error_max=(max(logit_deltas) if logit_deltas else None),
+            common_prefix_candidate_logit_abs_error_mean=(statistics.mean(logit_deltas) if logit_deltas else None),
+            first_divergence_baseline_top1_margin=first_base_margin,
+            first_divergence_variant_top1_margin=first_variant_margin,
+            first_divergence_topk_candidate_overlap=first_common_candidates if first is not None else None)
         quality.append(dict(layers=layers,rank_outputs_equal=True,
-                            baseline_tokens_equal=ids==baseline,first_difference_token=first))
+                            baseline_tokens_equal=ids==baseline,first_difference_token=first,
+                            first_differing_output_token=(first+1 if first is not None else None),
+                            output_token_agreement_pct=100*sum(a==b for a,b in zip(ids,baseline))/max(1,len(baseline)),
+                            **precision))
     quality_path=root/f"round-{round_id:02d}/quality.json"
     quality_path.write_text(json.dumps(quality,indent=2)+"\n")
     if any(not item['baseline_tokens_equal'] for item in quality):
-        (root/'QUALITY_FAILED').touch()
-        raise SystemExit(f"QUALITY FAILED: see {quality_path}; run is not accepted")
+        (root/'PRECISION_DIVERGENCE').touch()
+        print(f"Token sequence divergence recorded with shared-prefix FP16 logit diagnostics: {quality_path}")
 
 PY
 touch "$out/COMPLETE"
 bash "$repo/tools/analyze_run.sh" experiment5 "$out"
-touch "$out/ACCEPTED"
+if [[ ! -f "$out/PRECISION_DIVERGENCE" ]]; then touch "$out/ACCEPTED"; fi
 echo "Raw results: $out"

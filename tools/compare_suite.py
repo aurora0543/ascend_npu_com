@@ -52,7 +52,12 @@ def workload(experiment, run):
         for path in sorted(run.glob("round-*/layers-*/rank*.json")):
             row = json.loads(path.read_text())
             timings[path.parent.name, row["rank"]].append(1000 * row["inference_seconds"])
-        return timings, "sum_of_prefill_and_decode_step_wall_time", "token_ids_equal"
+        quality = "token_ids_equal"
+        for path in sorted(run.glob("round-*/quality.json")):
+            if any(not row.get("baseline_tokens_equal", False) for row in json.loads(path.read_text())):
+                quality = "token_ids_diverge_with_shared_prefix_precision_metrics"
+                break
+        return timings, "sum_of_prefill_and_decode_step_wall_time", quality
     else:
         quality = "token_ids_equal" if experiment == "experiment4" else "output_text_and_counts_equal"
         for arm in (("mode-0", "mode-1") if experiment == "experiment4" else ("off", "on")):

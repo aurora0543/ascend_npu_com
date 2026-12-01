@@ -55,10 +55,11 @@ collect() {
     shift
     EXPERIMENT_RESULT_FILE="$suite/$id.source" bash "$@" 2>&1 | tee "$suite/$id.log"
     IFS= read -r analysis < "$suite/$id.source"
-    if [[ ! -f "$analysis/COMPLETE" || ! -f "$analysis/$id-comparison.csv" ]]; then
+    if [[ ! -f "$analysis/COMPLETE" || ! -f "$analysis/$id-comparison.csv" || ! -s "$analysis/metrics.csv" ]]; then
         echo "$id: missing completed analysis in $analysis" >&2
         return 1
     fi
+    python3 tools/validate_cost_metrics.py "$id" "$analysis/metrics.csv"
     cp -R "$analysis" "$suite/$id"
 }
 if [[ -n "${run_selected[experiment1]:-}" ]]; then collect experiment1 experiments/experiment1-prefix-cache/run_prefix_cache_ab.sh; fi

@@ -37,6 +37,7 @@ def main():
     for turn, arm in enumerate(order):
         torch.npu.synchronize()
         torch.npu.reset_peak_memory_stats()
+        baseline_allocated = torch.npu.memory_allocated()
         started = time.monotonic()
         texts, counts, total = [], [], 0.0
         for group in ([[p] for p in prompts] if arm == "separate" else [prompts]):
@@ -56,7 +57,9 @@ def main():
                 total += seconds
         torch.npu.synchronize()
         print("BATCH_COST " + json.dumps(dict(turn=turn, arm=arm, rank=ENV.rank,
-              elapsed_s=time.monotonic()-started, peak_allocated_bytes=torch.npu.max_memory_allocated())), flush=True)
+              elapsed_s=time.monotonic()-started, baseline_allocated_bytes=baseline_allocated,
+              peak_allocated_bytes=torch.npu.max_memory_allocated(),
+              peak_over_baseline_bytes=max(0, torch.npu.max_memory_allocated()-baseline_allocated))), flush=True)
         if ENV.rank == 0:
             record = dict(turn=turn, arm=arm, prompt_token_lengths=lengths,
                           seconds=total, generated_counts=counts, texts=texts)

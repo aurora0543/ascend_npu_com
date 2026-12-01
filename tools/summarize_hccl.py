@@ -6,6 +6,10 @@ import csv
 import sqlite3
 from pathlib import Path
 
+WIDTH = {"FP16": 2, "FLOAT16": 2, "BF16": 2, "BFLOAT16": 2,
+         "FP32": 4, "FLOAT32": 4, "INT32": 4, "INT64": 8,
+         "INT8": 1, "UINT8": 1}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -21,7 +25,7 @@ def main():
         parser.error(f"no hccl_single_device.db found for {args.device} under {args.profile_dir}")
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    fields = ["label", "device", "profile_db", "collective", "count", "total_time_ns",
+    fields = ["label", "device", "profile_db", "collective", "count", "total_time_ns", "logical_bytes",
               "avg_time_ns", "max_time_ns"]
     with args.output.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
@@ -33,6 +37,17 @@ def main():
                     "SELECT op_type, occurrences, total_time, avg, max "
                     "FROM HcclOpReport ORDER BY op_type"
                 )
+                payload = {}
+                try:
+                    for op, dtype, elements in conn.execute(
+                            "SELECT op_type, data_type, SUM(count) "
+                            "FROM HCCLOpSingleDevice GROUP BY op_type, data_type"):
+                        dtype = str(dtype).upper()
+                        if dtype not in WIDTH:
+                            raise ValueError(f"Unsupported HCCL data type {dtype!r} in {db_path}")
+                        payload[op] = payload.get(op, 0) + int(elements or 0) * WIDTH[dtype]
+                except sqlite3.OperationalError as exc:
+                    raise ValueError(f"Missing HCCLOpSingleDevice payload records in {db_path}: {exc}") from exc
                 for op, count, total, average, maximum in rows:
                     writer.writerow({
                         "label": args.label or args.profile_dir.name,
@@ -41,6 +56,7 @@ def main():
                         "collective": op,
                         "count": count,
                         "total_time_ns": total,
+                        "logical_bytes": payload.get(op, ""),
                         "avg_time_ns": average,
                         "max_time_ns": maximum,
                     })

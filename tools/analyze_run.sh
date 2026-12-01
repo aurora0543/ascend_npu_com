@@ -15,6 +15,7 @@ fi
 
 analysis="$run/analysis"
 python3 "$repo/tools/plot.py" "$experiment" --run "$run" --output-dir "$analysis"
+python3 "$repo/tools/export_cost_metrics.py" "$experiment" "$run" --output "$analysis/metrics.csv"
 touch "$analysis/COMPLETE"
 if [[ -n "${EXPERIMENT_RESULT_FILE:-}" ]]; then
     printf '%s\n' "$analysis" > "$EXPERIMENT_RESULT_FILE"

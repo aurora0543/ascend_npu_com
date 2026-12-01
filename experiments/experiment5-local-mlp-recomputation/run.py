@@ -131,6 +131,12 @@ def main():
             args.model, torch_dtype=torch.float16, low_cpu_mem_usage=True,
             attn_implementation="eager", local_files_only=True).eval()
         partition(model, rank, args.layers, reduce_output)
+        # The local_shards modules hold both TP shards (full-layer weight).
+        # Baseline already owns one shard, so added weight is half this total.
+        replicated_weight_bytes = sum(
+            parameter.numel() * parameter.element_size()
+            for layer in model.model.layers[:args.layers]
+            for parameter in getattr(layer.mlp, "local_shards", torch.nn.ModuleList()).parameters()) // 2
         model.to(device)
         print(f"Rank {rank}: model ready; jit_compile=False", flush=True)
         tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
@@ -153,6 +159,11 @@ def main():
         started = time.monotonic()
         inference_seconds = 0.0
         decode_seconds = 0.0
+        first_token_step_ms = None
+        peak_prefill_allocated_bytes = None
+        prefill_baseline_allocated_bytes = torch.npu.memory_allocated()
+        decode_baseline_allocated_bytes = None
+        torch.npu.reset_peak_memory_stats()
         for step in range(args.tokens):
             if profiler is not None and step == 1:
                 profiler.start()
@@ -161,12 +172,15 @@ def main():
             past = out.past_key_values
             ids = stable_fp16_argmax(out.logits)
             generated.append(ids.item())
-            top_values, top_ids = out.logits[:, -1].topk(2, dim=-1)
+            top_values, top_ids = out.logits[:, -1].topk(8, dim=-1)
             token_scores.append(dict(token_index=step,
                                      candidates=top_ids[0].tolist(),
                                      logits=top_values[0].float().tolist()))
             step_seconds = time.monotonic() - step_started
             inference_seconds += step_seconds
+            if step == 0:
+                first_token_step_ms = step_seconds * 1000
+                peak_prefill_allocated_bytes = torch.npu.max_memory_allocated()
             if step:
                 decode_seconds += step_seconds
             if step < 3 or (step + 1) % 16 == 0 or step + 1 == args.tokens:
@@ -175,6 +189,7 @@ def main():
                       f"elapsed={time.monotonic()-started:.3f}s", flush=True)
             if step == 0:
                 torch.npu.reset_peak_memory_stats()
+                decode_baseline_allocated_bytes = torch.npu.memory_allocated()
                 count = size = 0  # First output token belongs to prefill.
             if profiler is not None and step == profile_steps:
                 print(f"Rank {rank}: exporting {profile_steps}-step decode profile", flush=True)
@@ -190,8 +205,15 @@ def main():
                       allreduce_calls=count, logical_input_bytes=size, token_ids=generated,
                       inference_seconds=inference_seconds, jit_compile=False,
                       decode_step_ms=1000 * decode_seconds / (args.tokens - 1),
-                      peak_decode_allocated_bytes=torch.npu.max_memory_allocated())
-        result['top_two_scores'] = token_scores
+                      peak_decode_allocated_bytes=torch.npu.max_memory_allocated(),
+                      prefill_baseline_allocated_bytes=prefill_baseline_allocated_bytes,
+                      prefill_peak_over_baseline_bytes=max(0, peak_prefill_allocated_bytes-prefill_baseline_allocated_bytes),
+                      decode_baseline_allocated_bytes=decode_baseline_allocated_bytes,
+                      decode_peak_over_baseline_bytes=max(0, torch.npu.max_memory_allocated()-decode_baseline_allocated_bytes),
+                      peak_prefill_allocated_bytes=peak_prefill_allocated_bytes,
+                      first_token_step_ms=first_token_step_ms,
+                      replicated_weight_mib=replicated_weight_bytes / (1024 ** 2))
+        result['top_k_scores'] = token_scores
         result['replicated_mlp_arithmetic'] = 'two local FP16 shards, then local sum'
         if args.profile:
             result['profile_steps'] = profile_steps
