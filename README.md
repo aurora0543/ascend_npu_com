@@ -108,11 +108,11 @@ bash tools/run_all.sh
 
 ### 实验 3：DAP 双微批预填充
 
-历史 rank 0 的 collective 次数从 58 增至 116，逻辑载荷不变（5,974,016 B）；当前记录不支持通信开销下降。[逐轮数据](experiment3-dap-dual-microbatch/results/recorded_trace_summary.txt)
+历史 rank 0 的 collective 次数从 58 增至 116，逻辑载荷不变（5,974,016 B）；当前记录不支持通信开销下降。[逐轮数据](experiments/experiment3-dap-dual-microbatch/results/recorded_trace_summary.txt)
 
 ### 实验 4：分块归约图
 
-历史 rank 0 两种模式均为 985 次、662,229,504 B，事件累计时长从 922.215 增至 1,130.221 ms；该运行没有观测到通信收益。[trace 摘要](experiment4-chunked-collective/results/recorded_trace_summary.txt)
+历史 rank 0 两种模式均为 985 次、662,229,504 B，事件累计时长从 922.215 增至 1,130.221 ms；该运行没有观测到通信收益。[trace 摘要](experiments/experiment4-chunked-collective/results/recorded_trace_summary.txt)
 
 ### 实验 5：局部 MLP 重计算
 
@@ -184,20 +184,20 @@ ATB_PROFILING_ENABLE=1 bash experiments/experiment2-collective-fusion/run_qwen_b
 ## 实验 3 · DAP 双微批
 
 ```bash
-bash experiment3-dap-dual-microbatch/run_ab.sh
+bash experiments/experiment3-dap-dual-microbatch/run_ab.sh
 ```
 
-每组保存五份逐 rank 请求 trace、逐请求 `trace_metrics.csv` 和生成结果。绘图按 rank 取五次样本中位数。[配置与验收条件](experiment3-dap-dual-microbatch/README.md)
+每组保存五份逐 rank 请求 trace、逐请求 `trace_metrics.csv` 和生成结果。绘图按 rank 取五次样本中位数。[配置与验收条件](experiments/experiment3-dap-dual-microbatch/README.md)
 
 ## 实验 4 · 分块归约
 
 ```bash
-bash experiment4-chunked-collective/build.sh
+bash experiments/experiment4-chunked-collective/build.sh
 # 使用构建结束打印的 export BUILT_ATB_MODELS=... 命令
-bash experiment4-chunked-collective/run_model_chunk_ab.sh
+bash experiments/experiment4-chunked-collective/run_model_chunk_ab.sh
 ```
 
-两种配置各采集一次逐 rank trace。脚本核对建图标记和生成 token 后写入 `COMPLETE`。[构建依赖与故障排查](experiment4-chunked-collective/README.md)
+两种配置各采集一次逐 rank trace。脚本核对建图标记和生成 token 后写入 `COMPLETE`。[构建依赖与故障排查](experiments/experiment4-chunked-collective/README.md)
 
 ## 实验 5 · 局部 MLP 重计算
 
@@ -262,5 +262,5 @@ python3 tools/plot.py experiment5 --history
 - [实验 1：脚本与结果细节](experiments/experiment1-prefix-cache/README.md)
 - [实验 2：脚本与逐轮结果](experiments/experiment2-collective-fusion/README.md)
 - [实验 5：重建入口与重新采集结果](experiments/experiment5-local-mlp-recomputation/README.md)
-- [实验 3](experiment3-dap-dual-microbatch/README.md) · [实验 4](experiment4-chunked-collective/README.md)
+- [实验 3](experiments/experiment3-dap-dual-microbatch/README.md) · [实验 4](experiments/experiment4-chunked-collective/README.md)
 - [补充测试与适用边界](appendix/README.md)

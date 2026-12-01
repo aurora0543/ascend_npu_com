@@ -3,10 +3,10 @@
 set -eo pipefail
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 if [[ "${ASCEND_GUARDED_SCRIPT:-}" != "$script_dir/$(basename "${BASH_SOURCE[0]}")" ]]; then
-    exec python3 "$script_dir/../tools/guard_run.py" "$script_dir/$(basename "${BASH_SOURCE[0]}")" "$@"
+    exec python3 "$script_dir/../../tools/guard_run.py" "$script_dir/$(basename "${BASH_SOURCE[0]}")" "$@"
 fi
 unset ASCEND_GUARDED_SCRIPT
-repo=$(cd "$(dirname "$0")/.." && pwd)
+repo=$(cd "$(dirname "$0")/../.." && pwd)
 installed=${INSTALLED_ATB_MODELS:-/usr/local/Ascend/atb-models}
 built=${BUILT_ATB_MODELS:?set BUILT_ATB_MODELS to the absolute output/atb_models path}
 model=${MODEL_DIR:-$repo/models/Qwen2.5-7B-Instruct}
@@ -44,7 +44,7 @@ for mode in 0 1; do
     log="$run/mode-$mode.log"
     export ATB_PROFILING_ENABLE=1 PROFILING_LEVEL=Level0 PROFILING_FILEPATH="$run/mode-$mode"
     torchrun --standalone --nnodes=1 --nproc-per-node=2 \
-        "$repo/experiment4-chunked-collective/run_profiled_request.py" \
+        "$repo/experiments/experiment4-chunked-collective/run_profiled_request.py" \
         --model_path "$model" --tp 2 --pp 1 --max_batch_size 1 \
         --max_input_length 2048 --max_output_length 16 >"$log" 2>&1 || {
             tail -40 "$log" >&2

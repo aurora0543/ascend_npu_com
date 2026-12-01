@@ -64,13 +64,13 @@ collect() {
 }
 if [[ -n "${run_selected[experiment1]:-}" ]]; then collect experiment1 experiments/experiment1-prefix-cache/run_prefix_cache_ab.sh; fi
 if [[ -n "${run_selected[experiment2]:-}" ]]; then collect experiment2 experiments/experiment2-collective-fusion/run_qwen_batch_ab.sh; fi
-if [[ -n "${run_selected[experiment3]:-}" ]]; then collect experiment3 experiment3-dap-dual-microbatch/run_ab.sh; fi
+if [[ -n "${run_selected[experiment3]:-}" ]]; then collect experiment3 experiments/experiment3-dap-dual-microbatch/run_ab.sh; fi
 if [[ -n "${run_selected[experiment4]:-}" && -z "${BUILT_ATB_MODELS:-}" ]]; then
-    BUILD_PATH_FILE="$suite/build.log.path" bash experiment4-chunked-collective/build.sh | tee "$suite/build.log"
+    BUILD_PATH_FILE="$suite/build.log.path" bash experiments/experiment4-chunked-collective/build.sh | tee "$suite/build.log"
     BUILT_ATB_MODELS=$(tail -1 "$suite/build.log.path")
     export BUILT_ATB_MODELS
 fi
-if [[ -n "${run_selected[experiment4]:-}" ]]; then collect experiment4 experiment4-chunked-collective/run_model_chunk_ab.sh; fi
+if [[ -n "${run_selected[experiment4]:-}" ]]; then collect experiment4 experiments/experiment4-chunked-collective/run_model_chunk_ab.sh; fi
 if [[ -n "${run_selected[experiment5]:-}" ]]; then collect experiment5 experiments/experiment5-local-mlp-recomputation/run_ab.sh --tokens 160; fi
 if [[ -n "${run_selected[flashcomm]:-}" ]]; then collect flashcomm experiments/flashcomm/run_ab.sh; fi
 python3 tools/compare_suite.py "$suite" --only "$(IFS=,; echo "${!run_selected[*]}")"
