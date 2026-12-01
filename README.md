@@ -112,7 +112,7 @@ bash tools/run_all.sh
 
 ### 实验 4：分块归约图
 
-历史 rank 0 两种模式均为 985 次、662,229,504 B，事件累计时长从 922.215 增至 1,130.221 ms；该运行没有观测到通信收益。[trace 摘要](experiments/experiment4-chunked-collective/results/recorded_trace_summary.txt)
+历史 rank 0 两种模式均为 985 次、662,229,504 B，事件累计时长从 922.215 增至 1,130.221 ms（+22.56%）；16-token 请求的 TTFT 从 459.036 增至 574.035 ms（+25.05%）。两组 token ID 一致。这次单轮运行没有观测到通信或首 token 收益。[trace 摘要](experiments/experiment4-chunked-collective/results/recorded_trace_summary.txt) · [实验 4 测量记录](experiments/experiment4-chunked-collective/measurement.md)
 
 ### 实验 5：局部 MLP 重计算
 
@@ -121,6 +121,10 @@ bash tools/run_all.sh
 ### 补充实验 FlashComm
 
 Excel 中的“通信与计算融合”对应 [FlashComm 长输入预填充对照](experiments/flashcomm/README.md)。实验 2 的主表对应请求合批。
+
+### 实验 6：异步写入与双缓冲
+
+历史 `ASYNC_WRITE` 对照中 AllReduce 均为 224 次、AllGather 均为 8 次，HCCS 数据量从 4.658 增至 4.665 MB；单独的双缓冲对照耗时增加约 4.5%。两项测试均未得到可用收益。[实验记录与证据边界](experiments/experiment6-async-write-double-buffer/README.md)
 
 ## 运行环境
 
@@ -263,4 +267,5 @@ python3 tools/plot.py experiment5 --history
 - [实验 2：脚本与逐轮结果](experiments/experiment2-collective-fusion/README.md)
 - [实验 5：重建入口与重新采集结果](experiments/experiment5-local-mlp-recomputation/README.md)
 - [实验 3](experiments/experiment3-dap-dual-microbatch/README.md) · [实验 4](experiments/experiment4-chunked-collective/README.md)
+- [实验 6：异步写入与双缓冲](experiments/experiment6-async-write-double-buffer/README.md) · [实验 4 测量记录](experiments/experiment4-chunked-collective/measurement.md)
 - [补充测试与适用边界](appendix/README.md)
