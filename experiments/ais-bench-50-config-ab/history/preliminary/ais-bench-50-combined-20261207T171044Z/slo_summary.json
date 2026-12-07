@@ -1,0 +1,12 @@
+{
+  "requests": 50,
+  "success": 0,
+  "ttft_limit_ms": 2000,
+  "tpot_limit_ms": 100,
+  "denominator": "all submitted requests, including failed/invalid requests",
+  "ttft_ms": null,
+  "tpot_ms": null,
+  "ttft_pass_rate": 0.0,
+  "tpot_pass_rate": 0.0,
+  "both_pass_rate": 0.0
+}

@@ -1,0 +1,46 @@
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+12/08 01:04:36 - AISBench - INFO - Current exp folder: /workspace/communication_optimization/results/ais-bench-50-experiment6-dual-stream-20261207T170250Z/ais_bench/20261208_010436
+12/08 01:04:36 - AISBench - INFO - Starting performance evaluation tasks...
+12/08 01:04:36 - AISBench - INFO - Partitioned into 1 tasks.
+12/08 01:04:36 - AISBench - INFO - Continuous batch enable! All the logs and processes for each task should be checked in each infer/.out file.
+Processing tasks:   0%|          | 0/1 [00:00<?, ?it/s]                                                       Processing tasks:   0%|          | 0/1 [00:00<?, ?it/s][2026-12-08 01:04:37,425] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Use model defined 'max_out_len' to control model max_out_tokens.
+[2026-12-08 01:04:37,425] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] The number of prompts to evaluate is 50
+[2026-12-08 01:04:37,425] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Starting performance inference process...
+Launch OpenICLPerf[mindie-qwen25-7b-tp2/fixed-50-stream-requests] on CPU 
+[2026-12-08 01:05:00,728] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Start extracting pref datas ...
+[2026-12-08 01:05:00,728] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Finish extracting pref datas!
+[2026-12-08 01:05:00,728] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Dumping detail perf data ...
+[2026-12-08 01:05:00,761] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Dump detail perf data cost: 0.03319129999727011(s)
+[2026-12-08 01:05:00,761] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Performance task finished, results saved in /workspace/communication_optimization/results/ais-bench-50-experiment6-dual-stream-20261207T170250Z/ais_bench/20261208_010436/performances/mindie-qwen25-7b-tp2
+Processing tasks: 100%|██████████| 1/1 [00:23<00:00, 23.95s/it]Processing tasks: 100%|██████████| 1/1 [00:23<00:00, 23.95s/it]
+Launch OpenICLPerf[mindie-qwen25-7b-tp2/fixed-50-stream-requests] on CPU 
+12/08 01:05:00 - AISBench - INFO - Performance evaluation tasks completed.
+12/08 01:05:00 - AISBench - INFO - Loading detail perf data of model='mindie-qwen25-7b-tp2' dataset='customdataset' ...
+12/08 01:05:00 - AISBench - INFO - Starting request timeline processing...
+12/08 01:05:00 - AISBench - WARNING - No requests to plot!
+12/08 01:05:00 - AISBench - ERROR - /usr/local/lib/python3.11/site-packages/ais_bench/benchmark/calculators/default_perf_metric_calculator.py - _init_datas - 21 - All requests failed, can't calculate performance results. Please check the ERROR log from every responses!
+Traceback (most recent call last):
+  File "/usr/local/bin/ais_bench", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ais_bench/benchmark/cli/main.py", line 321, in main
+    summarizer = build_from_cfg(summarizer_cfg)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ais_bench/benchmark/registry.py", line 87, in build_from_cfg
+    return PARTITIONERS.build(cfg)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mmengine/registry/registry.py", line 570, in build
+    return self.build_func(cfg, *args, **kwargs, registry=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mmengine/registry/build_functions.py", line 121, in build_from_cfg
+    obj = obj_cls(**args)  # type: ignore
+          ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ais_bench/benchmark/summarizers/default_perf.py", line 69, in __init__
+    self._load_details_perf_data(calculator)
+  File "/usr/local/lib/python3.11/site-packages/ais_bench/benchmark/summarizers/default_perf.py", line 112, in _load_details_perf_data
+    calculators_per_model[dataset]._init_datas(details_data)
+  File "/usr/local/lib/python3.11/site-packages/ais_bench/benchmark/calculators/default_perf_metric_calculator.py", line 22, in _init_datas
+    raise ValueError("All requests failed!")
+ValueError: All requests failed!
+[ERROR] 2026-12-08-01:05:00 (PID:155723, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception

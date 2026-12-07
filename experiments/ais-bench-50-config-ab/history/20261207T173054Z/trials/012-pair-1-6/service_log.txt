@@ -1,0 +1,65 @@
+g_mainPid = 271252
+LogLevelDynamicHandler start
+ConfigManager: Load Config from /workspace/communication_optimization/results/ais-bench-50-longrun-20261207T173054Z/trials/012-pair-1-6/mindie.json.
+The configName speculationGamma is not found, use default value.
+[ConfigManager::ExecuteConfigInteractions] Configuration interactions completed successfully
+[ConfigManager::InitConfigManager] Successfully init config manager
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+LogLevelDynamicHandler start
+LogLevelDynamicHandler start
+Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   0%|          | Completed | 0/173 [00:00<?, ?module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   2%|▏         | Completed | 3/173 [00:00<00:19,  8.70module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   8%|▊         | Completed | 13/173 [00:00<00:04, 32.43module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  14%|█▍        | Completed | 25/173 [00:00<00:02, 51.73module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  21%|██▏       | Completed | 37/173 [00:00<00:02, 63.52module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  28%|██▊       | Completed | 49/173 [00:00<00:01, 71.50module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  35%|███▌      | Completed | 61/173 [00:01<00:01, 77.73module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  42%|████▏     | Completed | 73/173 [00:01<00:01, 82.70module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  49%|████▉     | Completed | 85/173 [00:01<00:01, 83.86module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  55%|█████▌    | Completed | 96/173 [00:01<00:00, 89.27module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  61%|██████▏   | Completed | 106/173 [00:01<00:00, 88.92module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  67%|██████▋   | Completed | 116/173 [00:01<00:00, 82.97module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  73%|███████▎  | Completed | 126/173 [00:01<00:00, 86.24module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  78%|███████▊  | Completed | 135/173 [00:01<00:00, 84.03module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  83%|████████▎ | Completed | 144/173 [00:01<00:00, 85.08module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  88%|████████▊ | Completed | 153/173 [00:02<00:00, 78.58module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  94%|█████████▎| Completed | 162/173 [00:02<00:00, 76.11module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  98%|█████████▊| Completed | 170/173 [00:02<00:00, 74.30module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode: 100%|██████████| Completed | 173/173 [00:02<00:00, 72.04module/s]
+LogLevelDynamicHandler start
+LogLevelDynamicHandler start
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+Daemon start success!
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/status.py", line 23, in run
+    super().run()
+  File "/usr/lib64/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_listener/shared_mem_communication.py", line 353, in _process_incoming_requests
+    request = channel.receive_message(ExecuteRequest)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_listener/shared_mem_communication.py", line 125, in receive_message
+    mem = self.shared_memory.buf
+          ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'buf'
+Daemon is killing, please wait about 15 seconds...
+/usr/lib64/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 30 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/usr/lib64/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 9 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+Waiting for subprocess exits for 1/15 seconds.
+Waiting for subprocess exits for 2/15 seconds.
+Waiting for subprocess exits for 3/15 seconds.
+Waiting for subprocess exits for 4/15 seconds.
+Waiting for subprocess exits for 5/15 seconds.
+Waiting for subprocess exits for 6/15 seconds.
+Waiting for subprocess exits for 7/15 seconds.
+Waiting for subprocess exits for 8/15 seconds.
+Waiting for subprocess exits for 9/15 seconds.
+Waiting for subprocess exits for 10/15 seconds.
+Waiting for subprocess exits for 11/15 seconds.
+Waiting for subprocess exits for 12/15 seconds.
+Waiting for subprocess exits for 13/15 seconds.
+Waiting for subprocess exits for 14/15 seconds.
+Waiting for subprocess exits for 15/15 seconds.
+Timeout reached, some subprocesses still alive. Force to kill them.

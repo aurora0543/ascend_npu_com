@@ -1,0 +1,13 @@
+{
+  "profile": "3",
+  "factors": [
+    "3"
+  ],
+  "changes": [
+    "异步流水线：MINDIE_ASYNC_SCHEDULING_ENABLE=1（替代旧 DAP）"
+  ],
+  "environment": {
+    "MINDIE_ASYNC_SCHEDULING_ENABLE": "1",
+    "ATB_USE_TILING_COPY_STREAM": "0"
+  }
+}

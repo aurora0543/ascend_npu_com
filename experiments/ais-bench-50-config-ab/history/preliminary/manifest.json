@@ -1,0 +1,104 @@
+[
+  {
+    "run": "ais-bench-50-baseline-20261207T162410Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-baseline-20261207T162410Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-baseline-20261207T163211Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-baseline-20261207T163211Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-baseline-20261207T171831Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-baseline-20261207T171831Z",
+    "has_ais_details": false,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-baseline-20261207T172009Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-baseline-20261207T172009Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-combined-20261207T164632Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-combined-20261207T164632Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-combined-20261207T171044Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-combined-20261207T171044Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-combined-20261207T172254Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-combined-20261207T172254Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-experiment1-prefix-cache-20261207T162727Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-experiment1-prefix-cache-20261207T162727Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-experiment1-prefix-cache-20261207T163533Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-experiment1-prefix-cache-20261207T163533Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-experiment2-batching-20261207T164347Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-experiment2-batching-20261207T164347Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-experiment3-async-scheduling-20261207T164918Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-experiment3-async-scheduling-20261207T164918Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-experiment4-prefill-budget-20261207T165227Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-experiment4-prefill-budget-20261207T165227Z",
+    "has_ais_details": false,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-experiment4-prefill-budget-20261207T165409Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-experiment4-prefill-budget-20261207T165409Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-experiment5-dp2-20261207T165748Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-experiment5-dp2-20261207T165748Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-experiment6-async-batching-20261207T170643Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-experiment6-async-batching-20261207T170643Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-experiment6-dual-stream-20261207T170250Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-experiment6-dual-stream-20261207T170250Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  },
+  {
+    "run": "ais-bench-50-experiment6-dual-stream-20261207T171537Z",
+    "source": "/workspace/communication_optimization/results/ais-bench-50-experiment6-dual-stream-20261207T171537Z",
+    "has_ais_details": true,
+    "note": "Preliminary exploration; workload/protocol may differ. Do not pool with the clean longrun matrix."
+  }
+]

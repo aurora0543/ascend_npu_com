@@ -1,0 +1,20 @@
+{
+  "requests": 50,
+  "success": 50,
+  "ttft_limit_ms": 2000,
+  "tpot_limit_ms": 100,
+  "denominator": "all submitted requests, including failed/invalid requests",
+  "ttft_ms": {
+    "mean": 1451.592248,
+    "p50": 1602.89925,
+    "p95": 2334.36949
+  },
+  "tpot_ms": {
+    "mean": 316.87538110253774,
+    "p50": 317.647380515136,
+    "p95": 321.4811304075727
+  },
+  "ttft_pass_rate": 0.8,
+  "tpot_pass_rate": 0.0,
+  "both_pass_rate": 0.0
+}

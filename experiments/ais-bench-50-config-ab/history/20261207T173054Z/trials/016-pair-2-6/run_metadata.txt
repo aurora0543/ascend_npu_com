@@ -1,0 +1,8 @@
+profile=2+6
+factors=2+6
+concurrency=50
+output_token_cap=128
+exported_metrics=TTFT,TPOT,SLO
+HCCL settings=MindIE defaults
+MINDIE_ASYNC_SCHEDULING_ENABLE=0
+ATB_USE_TILING_COPY_STREAM=1

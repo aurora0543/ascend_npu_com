@@ -1,0 +1,15 @@
+{
+  "profile": "2+3",
+  "factors": [
+    "2",
+    "3"
+  ],
+  "changes": [
+    "服务合批：maxBatchSize=50",
+    "异步流水线：MINDIE_ASYNC_SCHEDULING_ENABLE=1（替代旧 DAP）"
+  ],
+  "environment": {
+    "MINDIE_ASYNC_SCHEDULING_ENABLE": "1",
+    "ATB_USE_TILING_COPY_STREAM": "0"
+  }
+}

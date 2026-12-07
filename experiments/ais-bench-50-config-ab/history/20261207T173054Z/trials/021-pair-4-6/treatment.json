@@ -1,0 +1,15 @@
+{
+  "profile": "4+6",
+  "factors": [
+    "4",
+    "6"
+  ],
+  "changes": [
+    "预填充预算：batch=2、tokens=2048（替代旧分块 collective）",
+    "ATB 双 stream：ATB_USE_TILING_COPY_STREAM=1（不等同于通信双缓冲）"
+  ],
+  "environment": {
+    "MINDIE_ASYNC_SCHEDULING_ENABLE": "0",
+    "ATB_USE_TILING_COPY_STREAM": "1"
+  }
+}

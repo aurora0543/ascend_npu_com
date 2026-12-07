@@ -1,0 +1,5 @@
+# CSVs are derived tables; normalize their line endings for source review.
+*.csv text eol=lf
+# Preserve native command output, including progress-bar carriage returns/spaces.
+history/**/benchmark_log.txt -text -whitespace
+history/**/service_log.txt -text -whitespace

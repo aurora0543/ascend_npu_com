@@ -1,0 +1,41 @@
+{
+  "id": "027-best-pair-repeat",
+  "profile": "1+2",
+  "factors": [
+    "1",
+    "2"
+  ],
+  "phase": "validation",
+  "status": "complete",
+  "started_utc": "2026-12-07T18:43:18+00:00",
+  "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261207T173054Z/trials/027-best-pair-repeat",
+  "exit_code": 0,
+  "finished_utc": "2026-12-07T18:45:33+00:00",
+  "elapsed_s": 135.24,
+  "metrics": {
+    "requests": 50,
+    "success": 50,
+    "output_tokens_min": 128,
+    "output_tokens_max": 128,
+    "ttft_limit_ms": 2000,
+    "tpot_limit_ms": 100,
+    "denominator": "all submitted requests, including failed/invalid requests",
+    "ttft_ms": {
+      "mean": 770.077508,
+      "p50": 820.4915,
+      "p95": 1042.56276
+    },
+    "tpot_ms": {
+      "mean": 76.35019826679823,
+      "p50": 75.99770582472817,
+      "p95": 79.12471863033745
+    },
+    "ttft_pass_rate": 1.0,
+    "tpot_pass_rate": 1.0,
+    "both_pass_rate": 1.0
+  },
+  "oom_delta": 0,
+  "measured_max_concurrency": 50,
+  "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+  "archive": "experiments/ais-bench-50-config-ab/history/20261207T173054Z/trials/027-best-pair-repeat"
+}

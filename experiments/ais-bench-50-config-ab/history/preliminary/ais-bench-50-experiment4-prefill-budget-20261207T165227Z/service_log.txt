@@ -1,0 +1,8 @@
+g_mainPid = 136010
+LogLevelDynamicHandler start
+ConfigManager: Load Config from /workspace/communication_optimization/results/ais-bench-50-experiment4-prefill-budget-20261207T165227Z/mindie.json.
+The configName speculationGamma is not found, use default value.
+[ConfigManager::ExecuteConfigInteractions] Configuration interactions completed successfully
+[ConfigManager::InitConfigManager] Successfully init config manager
+The value of maxPrefillTokens should not be less than maxInputTokenLen.
+ConfigManager init exception: [ConfigManager] Checking Config Failed

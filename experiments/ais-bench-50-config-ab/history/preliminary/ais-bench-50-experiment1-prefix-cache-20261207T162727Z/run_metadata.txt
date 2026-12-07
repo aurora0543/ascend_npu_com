@@ -1,0 +1,5 @@
+profile=experiment1-prefix-cache
+concurrency=50
+output_token_cap=128
+exported_metrics=TTFT,TPOT
+HCCL settings=MindIE defaults

@@ -1,0 +1,42 @@
+{
+  "id": "028-triple-1-2-3",
+  "profile": "1+2+3",
+  "factors": [
+    "1",
+    "2",
+    "3"
+  ],
+  "phase": "combination",
+  "status": "complete",
+  "started_utc": "2026-12-07T18:45:33+00:00",
+  "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261207T173054Z/trials/028-triple-1-2-3",
+  "exit_code": 0,
+  "finished_utc": "2026-12-07T18:47:44+00:00",
+  "elapsed_s": 130.82,
+  "metrics": {
+    "requests": 50,
+    "success": 50,
+    "output_tokens_min": 128,
+    "output_tokens_max": 128,
+    "ttft_limit_ms": 2000,
+    "tpot_limit_ms": 100,
+    "denominator": "all submitted requests, including failed/invalid requests",
+    "ttft_ms": {
+      "mean": 780.211234,
+      "p50": 833.54075,
+      "p95": 1041.639735
+    },
+    "tpot_ms": {
+      "mean": 72.89448448801157,
+      "p50": 72.56064121806637,
+      "p95": 75.65343885020185
+    },
+    "ttft_pass_rate": 1.0,
+    "tpot_pass_rate": 1.0,
+    "both_pass_rate": 1.0
+  },
+  "oom_delta": 0,
+  "measured_max_concurrency": 50,
+  "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+  "archive": "experiments/ais-bench-50-config-ab/history/20261207T173054Z/trials/028-triple-1-2-3"
+}

@@ -1,0 +1,7 @@
+profile=experiment3-async-scheduling
+concurrency=50
+output_token_cap=128
+exported_metrics=TTFT,TPOT
+HCCL settings=MindIE defaults
+MINDIE_ASYNC_SCHEDULING_ENABLE=1
+ATB_USE_TILING_COPY_STREAM=0

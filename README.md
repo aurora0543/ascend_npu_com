@@ -2,6 +2,8 @@
 
 本项目在双卡 Ascend 310P3、CANN 9.0.1、MindIE 3.1.0 和 Qwen2.5-7B-Instruct FP16 环境中记录大模型推理通信优化实验。正式编号实验共六项，主要报告实验 1、2、5；实验 3、6、4 的测量指标没有显示可用收益，或缺少足够的记录支持有效比较，因此只保留测试入口供复核。
 
+新增独立的 **AIS-Bench 50 并发服务配置实验**：只验收首 token 时延（TTFT）、每 token 时延（TPOT）及联合达成率，包含单项、两两组合和正向组合复测。最新表格见根目录 [AIS_BENCH_50_REPORT.md](AIS_BENCH_50_REPORT.md)，复现入口及与旧实验的区别见[实验目录](experiments/ais-bench-50-config-ab/README.md)。
+
 ## 主要实验
 
 ### 实验 1：前缀缓存

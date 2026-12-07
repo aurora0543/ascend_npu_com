@@ -1,0 +1,13 @@
+{
+  "profile": "6",
+  "factors": [
+    "6"
+  ],
+  "changes": [
+    "ATB 双 stream：ATB_USE_TILING_COPY_STREAM=1（不等同于通信双缓冲）"
+  ],
+  "environment": {
+    "MINDIE_ASYNC_SCHEDULING_ENABLE": "0",
+    "ATB_USE_TILING_COPY_STREAM": "1"
+  }
+}

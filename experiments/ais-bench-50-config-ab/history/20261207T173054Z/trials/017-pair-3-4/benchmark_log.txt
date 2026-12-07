@@ -1,0 +1,86 @@
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+12/08 02:16:03 - AISBench - INFO - Current exp folder: /workspace/communication_optimization/results/ais-bench-50-longrun-20261207T173054Z/trials/017-pair-3-4/ais_bench/20261208_021603
+12/08 02:16:04 - AISBench - INFO - Starting performance evaluation tasks...
+12/08 02:16:04 - AISBench - INFO - Partitioned into 1 tasks.
+12/08 02:16:04 - AISBench - INFO - Continuous batch enable! All the logs and processes for each task should be checked in each infer/.out file.
+Processing tasks:   0%|          | 0/1 [00:00<?, ?it/s]                                                       Processing tasks:   0%|          | 0/1 [00:00<?, ?it/s][2026-12-08 02:16:04,472] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Use model defined 'max_out_len' to control model max_out_tokens.
+[2026-12-08 02:16:04,472] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] The number of prompts to evaluate is 50
+[2026-12-08 02:16:04,472] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Starting performance inference process...
+Launch OpenICLPerf[mindie-qwen25-7b-tp2/fixed-50-stream-requests] on CPU 
+[2026-12-08 02:16:49,481] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Start extracting pref datas ...
+[2026-12-08 02:16:49,481] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Finish extracting pref datas!
+[2026-12-08 02:16:49,481] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Dumping detail perf data ...
+[2026-12-08 02:16:49,498] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Dump detail perf data cost: 0.01691362075507641(s)
+[2026-12-08 02:16:49,498] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_perf_inferencer] [INFO] Performance task finished, results saved in /workspace/communication_optimization/results/ais-bench-50-longrun-20261207T173054Z/trials/017-pair-3-4/ais_bench/20261208_021603/performances/mindie-qwen25-7b-tp2
+Processing tasks: 100%|██████████| 1/1 [00:45<00:00, 45.49s/it]Processing tasks: 100%|██████████| 1/1 [00:45<00:00, 45.49s/it]
+Launch OpenICLPerf[mindie-qwen25-7b-tp2/fixed-50-stream-requests] on CPU 
+12/08 02:16:49 - AISBench - INFO - Performance evaluation tasks completed.
+12/08 02:16:49 - AISBench - INFO - Loading detail perf data of model='mindie-qwen25-7b-tp2' dataset='customdataset' ...
+12/08 02:16:49 - AISBench - INFO - Starting request timeline processing...
+12/08 02:16:49 - AISBench - INFO - Data preprocessing completed in 0.0004s
+12/08 02:16:49 - AISBench - INFO - Generating timeline traces for 50 requests...
+12/08 02:16:49 - AISBench - INFO - Generated timeline trace chunks in 0.0034s
+12/08 02:16:49 - AISBench - INFO - Generating concurrency traces...
+12/08 02:16:49 - AISBench - INFO - Generated concurrency trace chunks in 0.0016s
+12/08 02:16:49 - AISBench - INFO - Creating figure layout...
+12/08 02:16:49 - AISBench - INFO - Figure layout created in 0.0804s
+12/08 02:16:49 - AISBench - INFO - Writing to /workspace/communication_optimization/results/ais-bench-50-longrun-20261207T173054Z/trials/017-pair-3-4/ais_bench/20261208_021603/performances/mindie-qwen25-7b-tp2/customdataset_plot.html...
+12/08 02:16:49 - AISBench - INFO - HTML written in 0.0281s
+12/08 02:16:49 - AISBench - INFO - Completed! Total execution time: 0.1147s
+12/08 02:16:49 - AISBench - INFO - The customdataset_plot has been saved in /workspace/communication_optimization/results/ais-bench-50-longrun-20261207T173054Z/trials/017-pair-3-4/ais_bench/20261208_021603/performances/mindie-qwen25-7b-tp2/customdataset_plot.html
+12/08 02:16:49 - AISBench - INFO - Converting perf results of stage ...
+12/08 02:16:49 - AISBench - INFO - Finish Converting!
+12/08 02:16:49 - AISBench - INFO - Start calculating metrics ...
+12/08 02:16:49 - AISBench - INFO - Start calculating common metrics ...
+12/08 02:16:49 - AISBench - INFO - Start calculating add units ...
+12/08 02:16:49 - AISBench - INFO - Finish calculating perf data!
+12/08 02:16:49 - AISBench - INFO - Summarizing performance results...
+12/08 02:16:49 - AISBench - INFO - Performance Results of task: mindie-qwen25-7b-tp2/customdataset: 
+╒══════════════════════════╤═════════╤═══════════════╤════════════════╤════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average       │ Median         │ P95            │  N  │
+╞══════════════════════════╪═════════╪═══════════════╪════════════════╪════════════════╪═════╡
+│ E2EL                     │ total   │ 41899.1977 ms │ 41482.7627 ms  │ 43335.3206 ms  │ 50  │
+├──────────────────────────┼─────────┼───────────────┼────────────────┼────────────────┼─────┤
+│ TTFT                     │ total   │ 1490.9584 ms  │ 1493.2676 ms   │ 2644.7416 ms   │ 50  │
+├──────────────────────────┼─────────┼───────────────┼────────────────┼────────────────┼─────┤
+│ TPOT                     │ total   │ 318.1751 ms   │ 319.25 ms      │ 322.7314 ms    │ 50  │
+├──────────────────────────┼─────────┼───────────────┼────────────────┼────────────────┼─────┤
+│ ITL                      │ total   │ 315.663 ms    │ 304.6968 ms    │ 356.3581 ms    │ 50  │
+├──────────────────────────┼─────────┼───────────────┼────────────────┼────────────────┼─────┤
+│ InputTokens              │ total   │ 176.82        │ 177.0          │ 177.0          │ 50  │
+├──────────────────────────┼─────────┼───────────────┼────────────────┼────────────────┼─────┤
+│ OutputTokens             │ total   │ 128.0         │ 128.0          │ 128.0          │ 50  │
+├──────────────────────────┼─────────┼───────────────┼────────────────┼────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 3.056 token/s │ 3.0856 token/s │ 3.0985 token/s │ 50  │
+╘══════════════════════════╧═════════╧═══════════════╧════════════════╧════════════════╧═════╛
+╒══════════════════════════╤═════════╤══════════════════╕
+│ Common Metric            │ Stage   │ Value            │
+╞══════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration       │ total   │ 43398.7066 ms    │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Total Requests           │ total   │ 50               │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests          │ total   │ 0                │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Success Requests         │ total   │ 50               │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Concurrency              │ total   │ 48.2724          │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency          │ total   │ 50               │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput       │ total   │ 1.1521 req/s     │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens       │ total   │ 8841             │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Prefill Token Throughput │ total   │ 118.5949 token/s │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Total generated tokens   │ total   │ 6400             │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput   │ total   │ 203.7157 token/s │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput  │ total   │ 147.4698 token/s │
+├──────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput   │ total   │ 351.1856 token/s │
+╘══════════════════════════╧═════════╧══════════════════╛
+12/08 02:16:49 - AISBench - INFO - Performance Result files locate in /workspace/communication_optimization/results/ais-bench-50-longrun-20261207T173054Z/trials/017-pair-3-4/ais_bench/20261208_021603/performances/mindie-qwen25-7b-tp2.
