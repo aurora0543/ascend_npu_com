@@ -1,0 +1,19 @@
+{
+  "runtime": "MindIE 3.1.0 / ATB-Models",
+  "model": "DeepSeek-R1-Distill-Qwen-14B-FP16",
+  "metrics": ["request_success_rate", "TTFT_ms", "TPOT_ms", "TTFT_TPOT_joint_SLO_rate", "NPU_peak_memory_MB"],
+  "profiles": [
+    {"id": "baseline-tp2", "devices": [0, 1], "world_size": 2, "status": "available"},
+    {"id": "baseline-single", "devices": [0], "world_size": 1, "status": "measured", "archive": "history/20261208T064614Z/baseline-single"},
+    {"id": "prefix-cache-tp2", "devices": [0, 1], "world_size": 2, "status": "measured", "archive": "history/20261208T065309Z/prefix-cache-tp2"},
+    {"id": "dynamic-batch-tp2", "devices": [0, 1], "world_size": 2, "status": "measured", "archive": "history/20261208T065756Z/dynamic-batch-tp2"},
+    {"id": "kv-cache-int8", "status": "prerequisite", "requires": "Convert and validate a Qwen2-compatible checkpoint with quantization_config.kv_quant_type=C8"},
+    {"id": "weight-int8", "status": "prerequisite", "requires": "Run supported Qwen2 W8A8 conversion, verify checkpoint loading, then measure quality and service metrics"},
+    {"id": "paged-attention-ab", "status": "no_runtime_toggle", "requires": "Find a supported non-paged backend/control; cacheBlockSize only changes block size"},
+    {"id": "cpu-npu-offload", "status": "unverified", "requires": "Confirm a supported weight offload implementation; cpuMemSize/npuMemSize alone are memory budgets"}
+  ],
+  "quality": {
+    "required_before_reporting_quantized_result": ["labeled_task_accuracy_if_available", "fixed_greedy_prompt_token_agreement", "generation_failure_rate"],
+    "status": "not_measured_no_quantized_checkpoint"
+  }
+}

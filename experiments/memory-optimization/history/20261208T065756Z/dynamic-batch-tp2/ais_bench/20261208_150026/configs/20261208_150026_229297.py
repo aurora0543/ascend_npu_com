@@ -1,0 +1,55 @@
+data_path='/workspace/communication_optimization/results/memory-dynamic-batch-tp2-20261208T065756Z/prompts.jsonl'
+datasets=[
+    dict(abbr='fixed-50-stream-requests',
+        eval_cfg=dict(
+            ),
+        infer_cfg=dict(
+            inferencer=dict(
+                type='ais_bench.benchmark.openicl.icl_inferencer.GenInferencer'),
+            prompt_template=dict(
+                template='{question}',
+                type='ais_bench.benchmark.openicl.icl_prompt_template.PromptTemplate'),
+            retriever=dict(
+                type='ais_bench.benchmark.openicl.icl_retriever.ZeroRetriever')),
+        path='/workspace/communication_optimization/results/memory-dynamic-batch-tp2-20261208T065756Z/prompts.jsonl',
+        reader_cfg=dict(
+            input_columns=[
+                'question',
+                ],
+            output_column=None),
+        type='ais_bench.benchmark.datasets.custom.CustomDataset'),
+    ]
+model_dir='/workspace/communication_optimization/models/DeepSeek-R1-Distill-Qwen-14B-FP16'
+models=[
+    dict(abbr='mindie-deepseek_r1_distill_qwen_14b-tp2',
+        attr='service',
+        batch_size=50,
+        custom_client=dict(
+            type='ais_bench.benchmark.clients.OpenAIChatStreamClient'),
+        generation_kwargs=dict(
+            seed=1234,
+            temperature=0.0,
+            top_p=1.0),
+        host_ip='127.0.0.1',
+        host_port=1025,
+        max_out_len=128,
+        max_seq_len=2048,
+        model='deepseek_r1_distill_qwen_14b',
+        path='/workspace/communication_optimization/models/DeepSeek-R1-Distill-Qwen-14B-FP16',
+        request_rate=0,
+        retry=0,
+        trust_remote_code=False,
+        type='ais_bench.benchmark.models.VLLMCustomAPIChatStream'),
+    ]
+output_tokens=128
+port=1025
+summarizer=dict(
+    calculator=dict(
+        stats_list=[
+            'Average',
+            'Median',
+            'P95',
+            ],
+        type='ais_bench.benchmark.calculators.DefaultPerfMetricCalculator'),
+    type='ais_bench.benchmark.summarizers.DefaultPerfSummarizer')
+work_dir='/workspace/communication_optimization/results/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench/20261208_150026'

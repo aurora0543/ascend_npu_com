@@ -4,6 +4,8 @@
 
 新增独立的 **AIS-Bench 50 并发服务配置实验**：只验收首 token 时延（TTFT）、每 token 时延（TPOT）及联合达成率，包含单项、两两组合和正向组合复测。最新表格见根目录 [AIS_BENCH_50_REPORT.md](AIS_BENCH_50_REPORT.md)，复现入口及与旧实验的区别见[实验目录](experiments/ais-bench-50-config-ab/README.md)。
 
+新增独立的 [显存优化实验](experiments/memory-optimization/README.md)：覆盖单卡 14B 容量验证、前缀缓存与调度 batch 实测，并记录 MindIE 3.1.0 下 KV 量化、PagedAttention、卸载和权重量化的真实配置边界及首轮结果。
+
 ## 主要实验
 
 ### 实验 1：前缀缓存

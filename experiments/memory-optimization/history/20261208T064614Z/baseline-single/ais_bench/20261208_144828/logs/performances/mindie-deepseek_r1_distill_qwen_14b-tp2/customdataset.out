@@ -1,0 +1,43 @@
+12/08 14:48:28 - AISBench - INFO - Task [mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests]
+
+Map:   0%|          | 0/50 [00:00<?, ? examples/s][AMap: 100%|██████████| 50/50 [00:00<00:00, 5696.62 examples/s]
+
+Map:   0%|          | 0/50 [00:00<?, ? examples/s][AMap: 100%|██████████| 50/50 [00:00<00:00, 6710.46 examples/s]
+12/08 14:48:29 - AISBench - INFO - Start load data of [mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests]
+[2026-12-08 14:48:29,416] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Concurrency is set to 50, infer with total 1 process
+12/08 14:48:29 - AISBench - WARNING - Parameter 'burstiness' is None. Using default: 0.0
+12/08 14:48:29 - AISBench - WARNING - Parameter 'ramp_up_strategy' is None. Using default: None
+12/08 14:48:29 - AISBench - WARNING - Parameter 'ramp_up_start_rps' is None. Using default: None
+12/08 14:48:29 - AISBench - WARNING - Parameter 'ramp_up_end_rps' is None. Using default: None
+[2026-12-08 14:48:29,458] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_inferencer] [INFO] The ramp-up strategy will not be adopted.
+[2026-12-08 14:48:29,459] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Request rate (0), sending all requests simultaneously
+[2026-12-08 14:48:29,459] [ais_bench.benchmark.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Calculate global interval offsets time: 0.0010 s
+
+[AProcess-0 pid:212022:   0%|          | 0/50 [00:00<?, ?it/s]
+Pid:      212022 | Post:         50 | Received:      0 | Failed:        0 | Post Time:1.03s | Receive Time:0.00s: [AProcess-0 pid:212022:  12%|█▏        | 6/50 [02:21<17:15, 23.53s/it]
+Pid:      212022 | Post:         50 | Received:      6 | Failed:        0 | Post Time:1.03s | Receive Time:142.11s: [AProcess-0 pid:212022:  24%|██▍       | 12/50 [02:21<06:08,  9.71s/it]
+Pid:      212022 | Post:         50 | Received:     12 | Failed:        0 | Post Time:1.03s | Receive Time:142.31s: [AProcess-0 pid:212022:  36%|███▌      | 18/50 [02:21<02:49,  5.29s/it]
+Pid:      212022 | Post:         50 | Received:     18 | Failed:        0 | Post Time:1.03s | Receive Time:142.51s: [AProcess-0 pid:212022:  48%|████▊     | 24/50 [02:21<01:23,  3.22s/it]
+Pid:      212022 | Post:         50 | Received:     24 | Failed:        0 | Post Time:1.03s | Receive Time:142.71s: [AProcess-0 pid:212022:  60%|██████    | 30/50 [02:21<00:41,  2.07s/it]
+Pid:      212022 | Post:         50 | Received:     30 | Failed:        0 | Post Time:1.03s | Receive Time:142.91s: [AProcess-0 pid:212022:  72%|███████▏  | 36/50 [02:22<00:19,  1.37s/it]
+Pid:      212022 | Post:         50 | Received:     36 | Failed:        0 | Post Time:1.03s | Receive Time:143.01s: [A
+Pid:      212022 | Post:         50 | Received:     38 | Failed:        0 | Post Time:1.03s | Receive Time:146.22s: [AProcess-0 pid:212022:  84%|████████▍ | 42/50 [02:26<00:09,  1.18s/it]
+Pid:      212022 | Post:         50 | Received:     42 | Failed:        0 | Post Time:1.03s | Receive Time:147.82s: [A
+Pid:      212022 | Post:         50 | Received:     44 | Failed:        0 | Post Time:1.03s | Receive Time:148.62s: [AProcess-0 pid:212022: 100%|██████████| 50/50 [02:27<00:00,  1.29it/s]
+Pid:      212022 | Post:         50 | Received:     50 | Failed:        0 | Post Time:1.03s | Receive Time:148.72s: [A
+Pid:      212022 | Post:         50 | Received:     50 | Failed:        0 | Post Time:1.03s | Receive Time:148.72s: [AProcess-0 pid:212022: 100%|██████████| 50/50 [02:27<00:00,  2.96s/it]
+Pid:      212022 | Post:         50 | Received:     50 | Failed:        0 | Post Time:1.03s | Receive Time:148.72s: 
+
+
+Encoding output text...:   0%|          | 0/50 [00:00<?, ?it/s][A[A
+
+Encoding output text...:  54%|█████▍    | 27/50 [00:00<00:00, 263.79it/s][A[AEncoding output text...: 100%|██████████| 50/50 [00:00<00:00, 311.37it/s]
+12/08 14:50:58 - AISBench - INFO - Start converting origin data to detailed data ...
+12/08 14:50:58 - AISBench - INFO - Finish converting origin data to detailed data
+12/08 14:50:59 - AISBench - INFO - Destination chart loading failed: Chart json file is not found in the same dir: /workspace/communication_optimization/results/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.
+12/08 14:50:59 - AISBench - WARNING - Falling back to source chart only due to destination chart loading failure.
+12/08 14:50:59 - AISBench - INFO - RPS distribution charts saved to /workspace/communication_optimization/results/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html
+12/08 14:50:59 - AISBench - INFO - Updated chart with actual RPS saved to /workspace/communication_optimization/results/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html
+
+Dumping data to h5:   0%|          | 0/1 [00:00<?, ?it/s][ADumping data to h5: 100%|██████████| 1/1 [00:00<00:00, 75.76it/s]
+12/08 14:50:59 - AISBench - INFO - time elapsed: 150.74s

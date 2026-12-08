@@ -1,5 +1,6 @@
 """Real service treatments for the independent AIS-Bench 50 experiment."""
 import json
+import os
 from pathlib import Path
 
 FACTORS = {
@@ -21,6 +22,12 @@ DESCRIPTIONS = {
 
 
 def parse_factors(profile):
+    profile = {
+        "prefix-cache-tp2": "1",
+        "dynamic-batch-tp2": "2",
+        "baseline-tp2": "baseline",
+        "baseline-single": "baseline",
+    }.get(profile, profile)
     if profile == "baseline":
         return ()
     if profile == "combined":
@@ -44,11 +51,12 @@ def prepare(profile, result, model_dir, port, root, output_tokens):
     cfg["ServerConfig"].update(port=int(port), managementPort=int(port)+1,
                               metricsPort=int(port)+2, httpsEnabled=False)
     backend = cfg["BackendConfig"]
-    backend["npuDeviceIds"] = [[0, 1]]
+    devices = [int(item) for item in os.environ.get("AIS_BENCH_DEVICE_IDS", "0,1").split(",")]
+    backend["npuDeviceIds"] = [devices]
     model = backend["ModelDeployConfig"]["ModelConfig"][0]
     model_name = "deepseek_r1_distill_qwen_14b" if "DeepSeek-R1-Distill-Qwen-14B" in str(model_dir) else "qwen25_7b"
     model.update(modelName=model_name, modelWeightPath=str(Path(model_dir).resolve()),
-                 worldSize=2, backendType="atb", trustRemoteCode=False)
+                 worldSize=len(devices), backendType="atb", trustRemoteCode=False)
     if "1" in factors:
         model["plugin_params"] = json.dumps({"plugin_type": "prefix_cache"}, separators=(",", ":"))
     schedule = backend["ScheduleConfig"]
@@ -69,7 +77,7 @@ def prepare(profile, result, model_dir, port, root, output_tokens):
             stream.write(json.dumps({"question": prompt}, ensure_ascii=False) + "\n")
     template = (root / "experiments/ais-bench-50-config-ab/ais_bench_50.py").read_text()
     template = template.replace('abbr="mindie-qwen25-7b-tp2", path=model_dir, model="qwen25_7b"',
-                                f'abbr="mindie-{model_name}-tp2", path=model_dir, model="{model_name}"')
+                                f'abbr="mindie-{model_name}-tp{len(devices)}", path=model_dir, model="{model_name}"')
     for marker, value in (("\"__MODEL_DIR__\"", json.dumps(str(Path(model_dir).resolve()))),
                           ("\"__DATA_PATH__\"", json.dumps(str((result / "prompts.jsonl").resolve()))),
                           ("__PORT__", str(port)), ("__OUTPUT_TOKENS__", str(output_tokens))):
