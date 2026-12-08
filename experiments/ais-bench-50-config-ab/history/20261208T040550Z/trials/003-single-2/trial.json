@@ -1,0 +1,40 @@
+{
+  "id": "003-single-2",
+  "profile": "2",
+  "factors": [
+    "2"
+  ],
+  "phase": "single",
+  "status": "complete",
+  "started_utc": "2026-12-08T04:14:06+00:00",
+  "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/003-single-2",
+  "exit_code": 0,
+  "finished_utc": "2026-12-08T04:17:24+00:00",
+  "elapsed_s": 198.51,
+  "metrics": {
+    "requests": 50,
+    "success": 50,
+    "output_tokens_min": 128,
+    "output_tokens_max": 128,
+    "ttft_limit_ms": 2000,
+    "tpot_limit_ms": 100,
+    "denominator": "all submitted requests, including failed/invalid requests",
+    "ttft_ms": {
+      "mean": 2467.5296480000006,
+      "p50": 2577.28015,
+      "p95": 4208.27412
+    },
+    "tpot_ms": {
+      "mean": 142.00196714868227,
+      "p50": 141.1551320885671,
+      "p95": 156.64336033542432
+    },
+    "ttft_pass_rate": 0.44,
+    "tpot_pass_rate": 0.0,
+    "both_pass_rate": 0.0
+  },
+  "oom_delta": 0,
+  "measured_max_concurrency": 50,
+  "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+  "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/003-single-2"
+}

@@ -1,0 +1,13 @@
+{
+  "profile": "1",
+  "factors": [
+    "1"
+  ],
+  "changes": [
+    "前缀缓存：plugin_type=prefix_cache"
+  ],
+  "environment": {
+    "MINDIE_ASYNC_SCHEDULING_ENABLE": "0",
+    "ATB_USE_TILING_COPY_STREAM": "0"
+  }
+}

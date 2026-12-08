@@ -125,6 +125,7 @@ def main():
         atomic_json(history / "platform.json", dict(
             platform=platform.platform(), python=platform.python_version(), packages=packages,
             npu_mapping=subprocess.check_output(["npu-smi", "info", "-m"], text=True),
+            model_name=os.environ.get("MODEL_NAME", model_path.name),
             model_config=json.loads((model_path / "config.json").read_text()),
             service_path=os.environ.get("MINDIE_SERVICE_ROOT", "/usr/local/Ascend/mindie/3.1.0/mindie-service"),
             raw_directory=str(run_dir), scope="real streaming inference; no communication profiler"))
@@ -135,7 +136,12 @@ def main():
         manifest["updated_utc"] = utc_now()
         atomic_json(checkpoint, manifest)
         atomic_json(history / "manifest.json", manifest)
-        subprocess.run([sys.executable, str(HERE / "longrun_report.py"), str(checkpoint)],
+        report_args = [sys.executable, str(HERE / "longrun_report.py"), str(checkpoint)]
+        if os.environ.get("AIS_BENCH_REPORT_PATH"):
+            report_args.extend(["--report", os.environ["AIS_BENCH_REPORT_PATH"]])
+        if os.environ.get("AIS_BENCH_COMPARISON_PATH"):
+            report_args.extend(["--comparison", os.environ["AIS_BENCH_COMPARISON_PATH"]])
+        subprocess.run(report_args,
                        cwd=REPO, check=True)
 
     def heartbeat():
@@ -254,7 +260,8 @@ def main():
         atomic_json(run_dir / "heartbeat.json", dict(utc=utc_now(), status="complete",
                     driver_pid=os.getpid(), current_trial=None,
                     completed=len(manifest["trials"]), planned=len(manifest["trials"])))
-        print(f"Finished matrix. Report: {REPO / 'AIS_BENCH_50_REPORT.md'}", flush=True)
+        report_path = os.environ.get("AIS_BENCH_REPORT_PATH", str(REPO / "AIS_BENCH_50_REPORT.md"))
+        print(f"Finished matrix. Report: {report_path}", flush=True)
     finally:
         stop_heartbeat.set()
 

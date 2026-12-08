@@ -1,6 +1,7 @@
 """Render the root report after each checkpoint without choosing best samples."""
 import csv
 import json
+import argparse
 import statistics
 import sys
 from pathlib import Path
@@ -25,7 +26,7 @@ def trial_row(trial):
             f"{fmt(tpot.get('mean'))} | {fmt(tpot.get('p95'))} | {joint} | {count} | {status} | {source} |")
 
 
-def main(manifest_path):
+def main(manifest_path, report_path=None, comparison_path=None):
     manifest = json.loads(Path(manifest_path).read_text())
     trials = manifest["trials"]
     completed = [t for t in trials if t["status"] == "complete"]
@@ -40,7 +41,7 @@ def main(manifest_path):
              f"已执行 {sum(t['status'] in {'complete','failed'} for t in trials)}/{len(trials)} 轮；有效 {len(completed)} 轮。",
              "",
              "| 测试口径 | 设置 |", "|---|---|",
-             "| 模型/设备 | Qwen2.5-7B-Instruct FP16；2 个 Ascend 310P3 芯片（板卡 0、chip 0/1）；MindIE 3.1.0 |",
+             f"| 模型/设备 | {json.loads((Path(manifest['history']) / 'platform.json').read_text()).get('model_name', 'Qwen2.5-7B-Instruct').removesuffix(' FP16')} FP16；2 个 Ascend 310P3 芯片（板卡 0、chip 0/1）；MindIE 3.1.0 |",
              "| 请求 | AIS-Bench 流式接口；客户端并发 50；每轮 50 请求；相同共享前缀输入；输出上限 128 token |",
              "| TTFT / TPOT | 首 token 时延 / 请求平均每输出 token 时延，单位 ms；展示均值和 p95 |",
              "| 联合达成率 | 所有提交请求中 TTFT ≤ 2000 ms 且 TPOT ≤ 100 ms 的比例；失败和无效请求不计达标 |",
@@ -102,7 +103,7 @@ def main(manifest_path):
                   "- 每轮原始记录包含服务配置、实际环境开关、逐请求 TTFT/TPOT/达成标记、AIS-Bench 原始请求数据及日志。",
                   "- 统计范围为本次固定共享前缀负载；单轮候选需结合复测轮次理解。失败配置保留，不作为正向结果。",
                   "- 早期探索的共享内存堆积/OOM 及初步结果单独归档，不与本矩阵合并计算。", ""])
-    (REPO / "AIS_BENCH_50_REPORT.md").write_text("\n".join(lines))
+    (Path(report_path) if report_path else REPO / "AIS_BENCH_50_REPORT.md").write_text("\n".join(lines))
     flat = []
     for t in trials:
         m = t.get("metrics", {})
@@ -116,7 +117,7 @@ def main(manifest_path):
                          measured_max_concurrency=t.get("measured_max_concurrency"),
                          output_tokens_min=m.get("output_tokens_min"), output_tokens_max=m.get("output_tokens_max"),
                          archive=t.get("archive"), failure_reason=t.get("failure_reason", "")))
-    with (HERE / "comparison.csv").open("w", newline="") as f:
+    with (Path(comparison_path) if comparison_path else HERE / "comparison.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=flat[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(flat)
@@ -124,4 +125,9 @@ def main(manifest_path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("manifest")
+    parser.add_argument("--report")
+    parser.add_argument("--comparison")
+    args = parser.parse_args()
+    main(args.manifest, args.report, args.comparison)

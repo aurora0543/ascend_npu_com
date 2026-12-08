@@ -1,0 +1,15 @@
+{
+  "profile": "1+5",
+  "factors": [
+    "1",
+    "5"
+  ],
+  "changes": [
+    "前缀缓存：plugin_type=prefix_cache",
+    "双单卡副本：2 实例、worldSize=1（替代旧局部 MLP 复制）"
+  ],
+  "environment": {
+    "MINDIE_ASYNC_SCHEDULING_ENABLE": "0",
+    "ATB_USE_TILING_COPY_STREAM": "0"
+  }
+}

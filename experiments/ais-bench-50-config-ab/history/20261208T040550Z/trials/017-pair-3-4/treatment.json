@@ -1,0 +1,15 @@
+{
+  "profile": "3+4",
+  "factors": [
+    "3",
+    "4"
+  ],
+  "changes": [
+    "异步流水线：MINDIE_ASYNC_SCHEDULING_ENABLE=1（替代旧 DAP）",
+    "预填充预算：batch=2、tokens=2048（替代旧分块 collective）"
+  ],
+  "environment": {
+    "MINDIE_ASYNC_SCHEDULING_ENABLE": "1",
+    "ATB_USE_TILING_COPY_STREAM": "0"
+  }
+}

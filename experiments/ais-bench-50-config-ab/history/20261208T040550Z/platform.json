@@ -1,0 +1,47 @@
+{
+  "platform": "Linux-5.10.0-136.12.0.86.oe2203sp1.aarch64-aarch64-with-glibc2.38",
+  "python": "3.11.6",
+  "packages": {
+    "mindie-llm": "3.1.0",
+    "ais-bench-benchmark": "3.0.20251103",
+    "mmengine-lite": "0.10.7",
+    "torch_atb": "0.0.1",
+    "transformers": "4.46.3",
+    "mindiesd": "3.1.0",
+    "torch": "2.9.0",
+    "torch_npu": "2.9.0.post4",
+    "torchvision": "0.16.0"
+  },
+  "npu_mapping": "\tNPU ID                         Chip ID                        Chip Logic ID                  Chip Name                     \n\t32                             0                              0                              Ascend 310P3\n\t32                             1                              1                              Ascend 310P3\n\t32                             2                              -                              Mcu                           \n",
+  "model_name": "DeepSeek-R1-Distill-Qwen-14B FP16",
+  "model_config": {
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "eos_token_id": 151643,
+    "hidden_act": "silu",
+    "hidden_size": 5120,
+    "initializer_range": 0.02,
+    "intermediate_size": 13824,
+    "max_position_embeddings": 131072,
+    "max_window_layers": 48,
+    "model_type": "qwen2",
+    "num_attention_heads": 40,
+    "num_hidden_layers": 48,
+    "num_key_value_heads": 8,
+    "rms_norm_eps": 1e-05,
+    "rope_theta": 1000000.0,
+    "sliding_window": 131072,
+    "tie_word_embeddings": false,
+    "torch_dtype": "float16",
+    "transformers_version": "4.43.1",
+    "use_cache": true,
+    "use_sliding_window": false,
+    "vocab_size": 152064
+  },
+  "service_path": "/usr/local/Ascend/mindie/3.1.0/mindie-service",
+  "raw_directory": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z",
+  "scope": "real streaming inference; no communication profiler"
+}

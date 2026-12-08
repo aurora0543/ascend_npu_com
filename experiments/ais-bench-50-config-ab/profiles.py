@@ -46,7 +46,8 @@ def prepare(profile, result, model_dir, port, root, output_tokens):
     backend = cfg["BackendConfig"]
     backend["npuDeviceIds"] = [[0, 1]]
     model = backend["ModelDeployConfig"]["ModelConfig"][0]
-    model.update(modelName="qwen25_7b", modelWeightPath=str(Path(model_dir).resolve()),
+    model_name = "deepseek_r1_distill_qwen_14b" if "DeepSeek-R1-Distill-Qwen-14B" in str(model_dir) else "qwen25_7b"
+    model.update(modelName=model_name, modelWeightPath=str(Path(model_dir).resolve()),
                  worldSize=2, backendType="atb", trustRemoteCode=False)
     if "1" in factors:
         model["plugin_params"] = json.dumps({"plugin_type": "prefix_cache"}, separators=(",", ":"))
@@ -67,6 +68,8 @@ def prepare(profile, result, model_dir, port, root, output_tokens):
             prompt = f"Context: {prefix}. Request {i+1}: Repeat network 100 times, separated by spaces."
             stream.write(json.dumps({"question": prompt}, ensure_ascii=False) + "\n")
     template = (root / "experiments/ais-bench-50-config-ab/ais_bench_50.py").read_text()
+    template = template.replace('abbr="mindie-qwen25-7b-tp2", path=model_dir, model="qwen25_7b"',
+                                f'abbr="mindie-{model_name}-tp2", path=model_dir, model="{model_name}"')
     for marker, value in (("\"__MODEL_DIR__\"", json.dumps(str(Path(model_dir).resolve()))),
                           ("\"__DATA_PATH__\"", json.dumps(str((result / "prompts.jsonl").resolve()))),
                           ("__PORT__", str(port)), ("__OUTPUT_TOKENS__", str(output_tokens))):

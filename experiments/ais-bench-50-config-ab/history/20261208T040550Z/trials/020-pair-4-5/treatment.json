@@ -1,0 +1,15 @@
+{
+  "profile": "4+5",
+  "factors": [
+    "4",
+    "5"
+  ],
+  "changes": [
+    "预填充预算：batch=2、tokens=2048（替代旧分块 collective）",
+    "双单卡副本：2 实例、worldSize=1（替代旧局部 MLP 复制）"
+  ],
+  "environment": {
+    "MINDIE_ASYNC_SCHEDULING_ENABLE": "0",
+    "ATB_USE_TILING_COPY_STREAM": "0"
+  }
+}

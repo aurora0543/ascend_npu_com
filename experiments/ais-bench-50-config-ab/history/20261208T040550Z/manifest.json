@@ -1,0 +1,1034 @@
+{
+  "started_utc": "2026-12-08T04:05:50+00:00",
+  "status": "complete",
+  "run_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z",
+  "history": "/workspace/communication_optimization/experiments/ais-bench-50-config-ab/history/20261208T040550Z",
+  "treatments": {
+    "1": "前缀缓存：plugin_type=prefix_cache",
+    "2": "服务合批：maxBatchSize=50",
+    "3": "异步流水线：MINDIE_ASYNC_SCHEDULING_ENABLE=1（替代旧 DAP）",
+    "4": "预填充预算：batch=2、tokens=2048（替代旧分块 collective）",
+    "5": "双单卡副本：2 实例、worldSize=1（替代旧局部 MLP 复制）",
+    "6": "ATB 双 stream：ATB_USE_TILING_COPY_STREAM=1（不等同于通信双缓冲）"
+  },
+  "trials": [
+    {
+      "id": "001-baseline-start",
+      "profile": "baseline",
+      "factors": [],
+      "phase": "baseline",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:05:51+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/001-baseline-start",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:09:59+00:00",
+      "elapsed_s": 247.75,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2418.4639039999993,
+          "p50": 2630.9081,
+          "p95": 3963.65376
+        },
+        "tpot_ms": {
+          "mean": 618.8804694488122,
+          "p50": 620.0046892154419,
+          "p95": 631.441936365006
+        },
+        "ttft_pass_rate": 0.34,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/001-baseline-start"
+    },
+    {
+      "id": "002-single-1",
+      "profile": "1",
+      "factors": [
+        "1"
+      ],
+      "phase": "single",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:09:59+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/002-single-1",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:14:05+00:00",
+      "elapsed_s": 246.27,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 1671.5032160000003,
+          "p50": 1754.8173,
+          "p95": 2187.07426
+        },
+        "tpot_ms": {
+          "mean": 622.8225655841304,
+          "p50": 616.8439180683142,
+          "p95": 639.5219976681288
+        },
+        "ttft_pass_rate": 0.76,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/002-single-1"
+    },
+    {
+      "id": "003-single-2",
+      "profile": "2",
+      "factors": [
+        "2"
+      ],
+      "phase": "single",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:14:06+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/003-single-2",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:17:24+00:00",
+      "elapsed_s": 198.51,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2467.5296480000006,
+          "p50": 2577.28015,
+          "p95": 4208.27412
+        },
+        "tpot_ms": {
+          "mean": 142.00196714868227,
+          "p50": 141.1551320885671,
+          "p95": 156.64336033542432
+        },
+        "ttft_pass_rate": 0.44,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/003-single-2"
+    },
+    {
+      "id": "004-single-3",
+      "profile": "3",
+      "factors": [
+        "3"
+      ],
+      "phase": "single",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:17:24+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/004-single-3",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:21:34+00:00",
+      "elapsed_s": 249.43,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2873.587162,
+          "p50": 2652.25235,
+          "p95": 4558.546565
+        },
+        "tpot_ms": {
+          "mean": 605.020432560163,
+          "p50": 604.363593620961,
+          "p95": 613.3302625591688
+        },
+        "ttft_pass_rate": 0.28,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/004-single-3"
+    },
+    {
+      "id": "005-single-4",
+      "profile": "4",
+      "factors": [
+        "4"
+      ],
+      "phase": "single",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:21:34+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/005-single-4",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:25:48+00:00",
+      "elapsed_s": 253.94,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2890.018566,
+          "p50": 2884.08005,
+          "p95": 4975.382225
+        },
+        "tpot_ms": {
+          "mean": 620.4259895372675,
+          "p50": 622.3233587762472,
+          "p95": 628.3595867127743
+        },
+        "ttft_pass_rate": 0.32,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/005-single-4"
+    },
+    {
+      "id": "006-single-5",
+      "profile": "5",
+      "factors": [
+        "5"
+      ],
+      "phase": "single",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:25:48+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/006-single-5",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:32:03+00:00",
+      "elapsed_s": 374.75,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 3936.454096,
+          "p50": 3851.9609,
+          "p95": 6730.131935
+        },
+        "tpot_ms": {
+          "mean": 1100.428411968879,
+          "p50": 1101.0279308243407,
+          "p95": 1114.6708503259874
+        },
+        "ttft_pass_rate": 0.24,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/006-single-5"
+    },
+    {
+      "id": "007-single-6",
+      "profile": "6",
+      "factors": [
+        "6"
+      ],
+      "phase": "single",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:32:03+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/007-single-6",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:36:24+00:00",
+      "elapsed_s": 261.14,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2478.949837999999,
+          "p50": 2569.16305,
+          "p95": 4207.853095
+        },
+        "tpot_ms": {
+          "mean": 615.8424624253723,
+          "p50": 617.2661804345507,
+          "p95": 624.3401795696416
+        },
+        "ttft_pass_rate": 0.44,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/007-single-6"
+    },
+    {
+      "id": "008-pair-1-2",
+      "profile": "1+2",
+      "factors": [
+        "1",
+        "2"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:36:24+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/008-pair-1-2",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:39:30+00:00",
+      "elapsed_s": 185.87,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 1387.9040639999998,
+          "p50": 1412.2138,
+          "p95": 1828.19239
+        },
+        "tpot_ms": {
+          "mean": 129.9953655668573,
+          "p50": 129.8697109868308,
+          "p95": 136.55274199809207
+        },
+        "ttft_pass_rate": 1.0,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/008-pair-1-2"
+    },
+    {
+      "id": "009-pair-1-3",
+      "profile": "1+3",
+      "factors": [
+        "1",
+        "3"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:39:30+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/009-pair-1-3",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:43:49+00:00",
+      "elapsed_s": 258.44,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 1445.2567579999993,
+          "p50": 1419.13595,
+          "p95": 1854.7092049999999
+        },
+        "tpot_ms": {
+          "mean": 580.1620632643011,
+          "p50": 574.4815887805821,
+          "p95": 597.8264112008205
+        },
+        "ttft_pass_rate": 1.0,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/009-pair-1-3"
+    },
+    {
+      "id": "010-pair-1-4",
+      "profile": "1+4",
+      "factors": [
+        "1",
+        "4"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:43:49+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/010-pair-1-4",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:48:06+00:00",
+      "elapsed_s": 256.73,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2376.490474,
+          "p50": 2403.66125,
+          "p95": 3598.15226
+        },
+        "tpot_ms": {
+          "mean": 620.0234908169755,
+          "p50": 617.9706662572136,
+          "p95": 631.632050573076
+        },
+        "ttft_pass_rate": 0.36,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/010-pair-1-4"
+    },
+    {
+      "id": "011-pair-1-5",
+      "profile": "1+5",
+      "factors": [
+        "1",
+        "5"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:48:06+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/011-pair-1-5",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:54:18+00:00",
+      "elapsed_s": 371.87,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 1736.1586059999995,
+          "p50": 1792.98135,
+          "p95": 2478.046525
+        },
+        "tpot_ms": {
+          "mean": 1075.8829246550877,
+          "p50": 1066.017465629895,
+          "p95": 1106.2003744040167
+        },
+        "ttft_pass_rate": 0.6,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/011-pair-1-5"
+    },
+    {
+      "id": "012-pair-1-6",
+      "profile": "1+6",
+      "factors": [
+        "1",
+        "6"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:54:18+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/012-pair-1-6",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T04:58:31+00:00",
+      "elapsed_s": 252.96,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 1611.0651079999998,
+          "p50": 1703.07855,
+          "p95": 2124.21507
+        },
+        "tpot_ms": {
+          "mean": 617.5798517086705,
+          "p50": 611.6880376785316,
+          "p95": 634.1957105907511
+        },
+        "ttft_pass_rate": 0.78,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/012-pair-1-6"
+    },
+    {
+      "id": "013-pair-2-3",
+      "profile": "2+3",
+      "factors": [
+        "2",
+        "3"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T04:58:31+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/013-pair-2-3",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:01:38+00:00",
+      "elapsed_s": 187.46,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 3232.4947340000003,
+          "p50": 3254.7309,
+          "p95": 5025.98997
+        },
+        "tpot_ms": {
+          "mean": 139.13948729417544,
+          "p50": 138.92421747734355,
+          "p95": 154.41465632317025
+        },
+        "ttft_pass_rate": 0.26,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/013-pair-2-3"
+    },
+    {
+      "id": "014-pair-2-4",
+      "profile": "2+4",
+      "factors": [
+        "2",
+        "4"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:01:39+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/014-pair-2-4",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:04:47+00:00",
+      "elapsed_s": 188.73,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 3088.8444000000004,
+          "p50": 3096.7538999999997,
+          "p95": 5188.592525
+        },
+        "tpot_ms": {
+          "mean": 148.07334237982653,
+          "p50": 148.05055586720079,
+          "p95": 164.83863902610534
+        },
+        "ttft_pass_rate": 0.28,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/014-pair-2-4"
+    },
+    {
+      "id": "015-pair-2-5",
+      "profile": "2+5",
+      "factors": [
+        "2",
+        "5"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:04:47+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/015-pair-2-5",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:09:13+00:00",
+      "elapsed_s": 265.85,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 3330.4716940000003,
+          "p50": 3510.0192500000003,
+          "p95": 5883.598839999999
+        },
+        "tpot_ms": {
+          "mean": 220.87569538609534,
+          "p50": 220.3346959028974,
+          "p95": 245.81207810545183
+        },
+        "ttft_pass_rate": 0.3,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/015-pair-2-5"
+    },
+    {
+      "id": "016-pair-2-6",
+      "profile": "2+6",
+      "factors": [
+        "2",
+        "6"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:09:14+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/016-pair-2-6",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:12:20+00:00",
+      "elapsed_s": 186.32,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2589.9676780000004,
+          "p50": 2539.56955,
+          "p95": 4302.0776049999995
+        },
+        "tpot_ms": {
+          "mean": 142.279142131686,
+          "p50": 142.67704838335356,
+          "p95": 158.00868846150743
+        },
+        "ttft_pass_rate": 0.4,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/016-pair-2-6"
+    },
+    {
+      "id": "017-pair-3-4",
+      "profile": "3+4",
+      "factors": [
+        "3",
+        "4"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:12:20+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/017-pair-3-4",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:16:32+00:00",
+      "elapsed_s": 252.18,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2996.6077339999993,
+          "p50": 3011.9699499999997,
+          "p95": 5055.3419699999995
+        },
+        "tpot_ms": {
+          "mean": 597.9261008378904,
+          "p50": 599.5326496862667,
+          "p95": 605.4777085614992
+        },
+        "ttft_pass_rate": 0.28,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/017-pair-3-4"
+    },
+    {
+      "id": "018-pair-3-5",
+      "profile": "3+5",
+      "factors": [
+        "3",
+        "5"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:16:32+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/018-pair-3-5",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:22:44+00:00",
+      "elapsed_s": 371.38,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 3977.710412000001,
+          "p50": 3889.978,
+          "p95": 6761.370885
+        },
+        "tpot_ms": {
+          "mean": 1079.5444250185667,
+          "p50": 1080.2420491747328,
+          "p95": 1095.263313548507
+        },
+        "ttft_pass_rate": 0.24,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/018-pair-3-5"
+    },
+    {
+      "id": "019-pair-3-6",
+      "profile": "3+6",
+      "factors": [
+        "3",
+        "6"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:22:44+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/019-pair-3-6",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:27:05+00:00",
+      "elapsed_s": 260.61,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2580.155198000001,
+          "p50": 2676.5821,
+          "p95": 4310.52613
+        },
+        "tpot_ms": {
+          "mean": 594.4147942961465,
+          "p50": 595.7001493333909,
+          "p95": 603.6791817622458
+        },
+        "ttft_pass_rate": 0.28,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/019-pair-3-6"
+    },
+    {
+      "id": "020-pair-4-5",
+      "profile": "4+5",
+      "factors": [
+        "4",
+        "5"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:27:05+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/020-pair-4-5",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:33:20+00:00",
+      "elapsed_s": 375.56,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 4019.6647300000004,
+          "p50": 4014.6501,
+          "p95": 7297.079035
+        },
+        "tpot_ms": {
+          "mean": 1105.7225463573193,
+          "p50": 1107.8597943307354,
+          "p95": 1118.6881364132155
+        },
+        "ttft_pass_rate": 0.24,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/020-pair-4-5"
+    },
+    {
+      "id": "021-pair-4-6",
+      "profile": "4+6",
+      "factors": [
+        "4",
+        "6"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:33:20+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/021-pair-4-6",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:37:32+00:00",
+      "elapsed_s": 251.28,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2828.1385619999996,
+          "p50": 2823.2952999999998,
+          "p95": 4903.11855
+        },
+        "tpot_ms": {
+          "mean": 618.7108064766518,
+          "p50": 620.5564097631006,
+          "p95": 626.5422031427895
+        },
+        "ttft_pass_rate": 0.32,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/021-pair-4-6"
+    },
+    {
+      "id": "022-pair-5-6",
+      "profile": "5+6",
+      "factors": [
+        "5",
+        "6"
+      ],
+      "phase": "pair",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:37:32+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/022-pair-5-6",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:43:46+00:00",
+      "elapsed_s": 373.69,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 3877.101864000001,
+          "p50": 4046.01665,
+          "p95": 6735.31518
+        },
+        "tpot_ms": {
+          "mean": 1098.4483280494483,
+          "p50": 1099.6583170894912,
+          "p95": 1115.298452930308
+        },
+        "ttft_pass_rate": 0.28,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/022-pair-5-6"
+    },
+    {
+      "id": "023-baseline-end",
+      "profile": "baseline",
+      "factors": [],
+      "phase": "baseline",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:43:46+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/023-baseline-end",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:47:56+00:00",
+      "elapsed_s": 250.01,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2817.4507160000003,
+          "p50": 2595.54405,
+          "p95": 4525.38893
+        },
+        "tpot_ms": {
+          "mean": 615.2507583149604,
+          "p50": 614.9902225179147,
+          "p95": 623.2359174694886
+        },
+        "ttft_pass_rate": 0.36,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/023-baseline-end"
+    },
+    {
+      "id": "024-all-six",
+      "profile": "1+2+3+4+5+6",
+      "factors": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "phase": "combination",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:47:56+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/024-all-six",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:52:19+00:00",
+      "elapsed_s": 263.19,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2843.2102660000005,
+          "p50": 2843.59935,
+          "p95": 4912.2591999999995
+        },
+        "tpot_ms": {
+          "mean": 226.72015634526443,
+          "p50": 226.72533220212426,
+          "p95": 243.01400090455215
+        },
+        "ttft_pass_rate": 0.32,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/024-all-six"
+    },
+    {
+      "id": "025-baseline-final",
+      "profile": "baseline",
+      "factors": [],
+      "phase": "baseline",
+      "status": "complete",
+      "started_utc": "2026-12-08T05:52:19+00:00",
+      "result_dir": "/workspace/communication_optimization/results/ais-bench-50-longrun-20261208T040550Z/trials/025-baseline-final",
+      "exit_code": 0,
+      "finished_utc": "2026-12-08T05:56:30+00:00",
+      "elapsed_s": 250.65,
+      "metrics": {
+        "requests": 50,
+        "success": 50,
+        "output_tokens_min": 128,
+        "output_tokens_max": 128,
+        "ttft_limit_ms": 2000,
+        "tpot_limit_ms": 100,
+        "denominator": "all submitted requests, including failed/invalid requests",
+        "ttft_ms": {
+          "mean": 2828.592731999999,
+          "p50": 2607.66965,
+          "p95": 4530.036195000001
+        },
+        "tpot_ms": {
+          "mean": 615.4859234101455,
+          "p50": 615.2659905506009,
+          "p95": 623.4924763350498
+        },
+        "ttft_pass_rate": 0.36,
+        "tpot_pass_rate": 0.0,
+        "both_pass_rate": 0.0
+      },
+      "oom_delta": 0,
+      "measured_max_concurrency": 50,
+      "prompt_sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+      "archive": "experiments/ais-bench-50-config-ab/history/20261208T040550Z/trials/025-baseline-final"
+    }
+  ],
+  "extension_planned": true,
+  "updated_utc": "2026-12-08T05:56:30+00:00",
+  "current_trial": null,
+  "finished_utc": "2026-12-08T05:56:30+00:00"
+}
