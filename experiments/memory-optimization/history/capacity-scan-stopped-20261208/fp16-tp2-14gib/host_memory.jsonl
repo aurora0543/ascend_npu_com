@@ -1,0 +1,11 @@
+{"unix": 1796727433.3394136, "memory.usage_in_bytes": "14196744192", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796727450.26024, "memory.usage_in_bytes": "20371791872", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796727451.1838055, "memory.usage_in_bytes": "21166198784", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796727454.0019512, "memory.usage_in_bytes": "22635208704", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796727456.8196385, "memory.usage_in_bytes": "22772305920", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796727459.7371678, "memory.usage_in_bytes": "22929625088", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796727462.7049139, "memory.usage_in_bytes": "24167608320", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796727465.5726516, "memory.usage_in_bytes": "26122969088", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796727468.6409526, "memory.usage_in_bytes": "33712709632", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796727471.4588091, "memory.usage_in_bytes": "33924141056", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796727492.9657276, "memory.usage_in_bytes": "21072412672", "memory.failcnt": "68693933", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}

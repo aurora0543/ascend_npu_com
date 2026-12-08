@@ -1,0 +1,27 @@
+{
+  "updated_unix": 1796727424.8237429,
+  "primary_scenario": "fixed two NPUs; weight-loading physical OOM baseline; optimization must load and perform real inference",
+  "device_ids": [
+    0,
+    1
+  ],
+  "baseline": "FP16 TP2",
+  "primary_candidate": "mixed W8A8 TP2",
+  "secondary_candidate": "Transformers/Accelerate multi-NPU device map with partial CPU weight offload",
+  "single_card": "preliminary evidence only; first three completed stability rounds retained, no expansion",
+  "cancelled": [
+    "KV Cache Swap",
+    "C8 Python repair"
+  ],
+  "quality": "paired FP16/quantized held-out pilot may continue; reported separately from capacity",
+  "capacity_targets_gib": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+  ],
+  "communication": "HCCL_BUFFSIZE=120 for both FP16 and W8A8",
+  "priority": "capacity boundaries; do not force 13 GiB; no unnecessary low-level modifications"
+}

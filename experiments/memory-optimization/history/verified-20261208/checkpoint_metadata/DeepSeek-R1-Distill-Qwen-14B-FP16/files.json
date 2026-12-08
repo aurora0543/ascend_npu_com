@@ -1,0 +1,15 @@
+{
+  "README.md": 15994,
+  ".gitattributes": 1519,
+  "configuration.json": 73,
+  "generation_config.json": 181,
+  "config.json": 663,
+  "LICENSE": 1064,
+  "model.safetensors.index.json": 48050,
+  "tokenizer.json": 7031660,
+  "tokenizer_config.json": 3071,
+  "model-00001-of-000004.safetensors": 8714116312,
+  "model-00002-of-000004.safetensors": 8667059504,
+  "model-00003-of-000004.safetensors": 8667059528,
+  "model-00004-of-000004.safetensors": 3491898040
+}

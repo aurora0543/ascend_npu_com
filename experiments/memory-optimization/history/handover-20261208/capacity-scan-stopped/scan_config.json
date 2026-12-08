@@ -1,0 +1,23 @@
+{
+  "devices": [
+    0,
+    1
+  ],
+  "tp": 2,
+  "capacities_gib": [
+    14.0,
+    16.0,
+    18.0,
+    20.0,
+    22.0,
+    24.0
+  ],
+  "HCCL_BUFFSIZE": "120",
+  "kv_gib": 1,
+  "batch": 4,
+  "input_tokens": 256,
+  "output_tokens": 64,
+  "requests": 8,
+  "concurrency": 4,
+  "note": "identical configuration; capacities are reservation targets, actual per-card free bytes recorded"
+}

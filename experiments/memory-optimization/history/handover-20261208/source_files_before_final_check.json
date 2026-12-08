@@ -1,0 +1,1526 @@
+{
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload16.log": [
+    4660,
+    1796724735890921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/quant_plan.json": [
+    495,
+    1796726194250921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/fp16_quality_plan.json": [
+    273,
+    1796724634158921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload18-short.log": [
+    3934,
+    1796724943986921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/capacity_proof.json": [
+    2395,
+    1796724842510921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/checkpoint_tensor_inventory.json": [
+    855,
+    1796724942982921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/confirmation_sequence.log": [
+    53,
+    1796724990762921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8.driver.log": [
+    551,
+    1796726410694921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/progress.json": [
+    1877,
+    1796725893930921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/stable8_partial_evaluation.json": [
+    2243,
+    1796725999246921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/quant-quality-driver.log": [
+    616,
+    1796726331038921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/research_scope.json": [
+    895,
+    1796727424818921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/stable8_evaluation.json": [
+    3257,
+    1796726462290921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-smoke/arguments.json": [
+    402,
+    1796723020394921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-smoke/mindie.json": [
+    4194,
+    1796723020394921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-smoke/status.json": [
+    346,
+    1796723036214921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-smoke/npu_memory.log": [
+    3696,
+    1796723037058921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-smoke/host_memory.jsonl": [
+    369,
+    1796723037078921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-smoke/reservation.log": [
+    3022,
+    1796723038006921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-smoke/reservation_ready.json": [
+    177,
+    1796723035750921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v2/arguments.json": [
+    523,
+    1796723258694921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v2/mindie.json": [
+    4194,
+    1796723258694921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v2/status.json": [
+    413,
+    1796723281222921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v2/npu_memory.log": [
+    9240,
+    1796723282050921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v2/host_memory.jsonl": [
+    928,
+    1796723282086921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v2/reservation.log": [
+    3022,
+    1796723283038921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v2/reservation_ready.json": [
+    177,
+    1796723274170921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v2/mindie.log": [
+    48,
+    1796723275906921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/arguments.json": [
+    523,
+    1796723410378921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/mindie.json": [
+    4194,
+    1796723410382921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/status.json": [
+    413,
+    1796723636542921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/npu_memory.log": [
+    120445,
+    1796723656166921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/host_memory.jsonl": [
+    11515,
+    1796723656198921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/reservation.log": [
+    3022,
+    1796723657098921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/reservation_ready.json": [
+    177,
+    1796723425754921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/mindie.log": [
+    27325,
+    1796723652102921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/client.log": [
+    616,
+    1796723633802921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/performance_workload.json": [
+    32695,
+    1796723506838921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/performance_warmup.jsonl": [
+    6436,
+    1796723511186921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/performance_r01_requests.jsonl": [
+    85224,
+    1796723633798921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-kv1-v3/performance_r01_summary.json": [
+    698,
+    1796723633802921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/datasets/arithmetic32.jsonl": [
+    3753,
+    1796723694482921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/datasets/gsm8k-test.jsonl": [
+    749738,
+    1796723837354921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/datasets/gsm8k-first24.jsonl": [
+    7895,
+    1796723837354921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/datasets/gsm8k-first16.jsonl": [
+    5600,
+    1796724207418921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/datasets/manifest.json": [
+    472,
+    1796724207422921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-fp16-kv1-control/arguments.json": [
+    528,
+    1796723731446921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-fp16-kv1-control/mindie.json": [
+    4194,
+    1796723731446921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-fp16-kv1-control/status.json": [
+    412,
+    1796723975034921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-fp16-kv1-control/npu_memory.log": [
+    159316,
+    1796723975854921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-fp16-kv1-control/host_memory.jsonl": [
+    15232,
+    1796723975902921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-fp16-kv1-control/reservation.log": [
+    3022,
+    1796723977130921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-fp16-kv1-control/reservation_ready.json": [
+    177,
+    1796723746502921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-fp16-kv1-control/mindie.log": [
+    1438,
+    1796723970182921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-fp16-kv1-control/operator_note.json": [
+    258,
+    1796723993414921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload16/arguments.json": [
+    241,
+    1796724056514921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload16/npu_memory.log": [
+    338708,
+    1796724732054921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload16/status.json": [
+    2039,
+    1796724732258921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload16/reservation.log": [
+    3022,
+    1796724733270921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload16/reservation_ready.json": [
+    177,
+    1796724084858921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload16/outputs.jsonl": [
+    0,
+    1796724202750921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload18-short/arguments.json": [
+    246,
+    1796724769046921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload18-short/npu_memory.log": [
+    90836,
+    1796724950078921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload18-short/status.json": [
+    1854,
+    1796724943986921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload18-short/reservation.log": [
+    25,
+    1796724792134921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload18-short/reservation_ready.json": [
+    177,
+    1796724792134921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload18-short/outputs.jsonl": [
+    344,
+    1796724943986921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/transformers-offload18-short/sampled_process_peaks.json": [
+    232,
+    1796725486146921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/arguments.json": [
+    500,
+    1796725028038921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/mindie.json": [
+    4195,
+    1796725028038921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/status.json": [
+    674,
+    1796726573658921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/npu_memory.log": [
+    691112,
+    1796726401054921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/host_memory.jsonl": [
+    65754,
+    1796726401078921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/reservation.log": [
+    3022,
+    1796726402526921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/reservation_ready.json": [
+    177,
+    1796725043482921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/mindie.log": [
+    31577,
+    1796726396830921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/client.log": [
+    2942,
+    1796726378982921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/stable256_workload.json": [
+    32715,
+    1796725138082921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/stable256_warmup.jsonl": [
+    6429,
+    1796725142290921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/stable256_r01_requests.jsonl": [
+    1447916,
+    1796725451282921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/memory_summary.json": [
+    314,
+    1796725407642921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/stable256_r01_summary.json": [
+    696,
+    1796725451286921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/stable256_r02_requests.jsonl": [
+    1405595,
+    1796725751474921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/stable256_r02_summary.json": [
+    694,
+    1796725751478921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/stable256_r03_requests.jsonl": [
+    1405344,
+    1796726051614921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/stable256_r03_summary.json": [
+    698,
+    1796726051618921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/user_scope_change.json": [
+    1088,
+    1796726194250921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/gsm8k16_workload.json": [
+    6439,
+    1796726205034921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/gsm8k16_warmup.jsonl": [
+    1620,
+    1796726206958921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/gsm8k16_r01_requests.jsonl": [
+    189324,
+    1796726331038921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/gsm8k16_r01_summary.json": [
+    698,
+    1796726331038921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/interrupted_stable256_r04_requests.jsonl": [
+    638835,
+    1796726188218921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/collection_outcome.json": [
+    188,
+    1796726378942921030
+  ],
+  "/workspace/communication_optimization/results/memory-verified/single-w8a8-stable8/execution_status_original.json": [
+    458,
+    1796726573658921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/quant_plan.json": [
+    440,
+    1796726547826921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/sequence.log": [
+    142,
+    1796726658562921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-tp2-13gib.driver.log": [
+    569,
+    1796726658534921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib.driver.log": [
+    561,
+    1796726811246921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16_quality_plan.json": [
+    274,
+    1796726660658921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-short.driver.log": [
+    562,
+    1796727143382921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-hccl16.driver.log": [
+    562,
+    1796727325562921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference.driver.log": [
+    164,
+    1796729244210921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8_quality_plan.json": [
+    274,
+    1796729193618921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference.driver.log": [
+    163,
+    1796729691382921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-tp2-13gib/arguments.json": [
+    528,
+    1796726583878921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-tp2-13gib/mindie.json": [
+    4208,
+    1796726583882921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-tp2-13gib/status.json": [
+    608,
+    1796726625406921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-tp2-13gib/npu_memory.log": [
+    22248,
+    1796726644902921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-tp2-13gib/host_memory.jsonl": [
+    2042,
+    1796726644910921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-tp2-13gib/reservation.log": [
+    3047,
+    1796726646614921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-tp2-13gib/reservation_ready.json": [
+    351,
+    1796726600694921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-tp2-13gib/mindie.log": [
+    7383,
+    1796726640862921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib/arguments.json": [
+    509,
+    1796726695442921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib/mindie.json": [
+    4208,
+    1796726695442921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib/status.json": [
+    600,
+    1796726796858921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib/npu_memory.log": [
+    67795,
+    1796726797770921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib/host_memory.jsonl": [
+    5941,
+    1796726797778921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib/reservation.log": [
+    3047,
+    1796726799210921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib/reservation_ready.json": [
+    351,
+    1796726711538921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib/mindie.log": [
+    35657,
+    1796726791162921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib/vendor_errors/rank0-driver.txt": [
+    3090,
+    1796727052382921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib/vendor_errors/rank1-driver.txt": [
+    3267,
+    1796727052386921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-short/arguments.json": [
+    532,
+    1796727033210921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-short/mindie.json": [
+    4205,
+    1796727033210921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-short/status.json": [
+    601,
+    1796727132046921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-short/npu_memory.log": [
+    65520,
+    1796727133022921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-short/host_memory.jsonl": [
+    5763,
+    1796727133062921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-short/reservation.log": [
+    3047,
+    1796727134694921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-short/reservation_ready.json": [
+    351,
+    1796727049650921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-short/mindie.log": [
+    34803,
+    1796727126658921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-hccl16/arguments.json": [
+    534,
+    1796727225710921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-hccl16/runtime_environment.json": [
+    187,
+    1796727225710921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-hccl16/mindie.json": [
+    4206,
+    1796727225710921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-hccl16/status.json": [
+    601,
+    1796727313214921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-hccl16/npu_memory.log": [
+    56737,
+    1796727314086921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-hccl16/host_memory.jsonl": [
+    5013,
+    1796727314130921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-hccl16/reservation.log": [
+    3047,
+    1796727315698921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-hccl16/reservation_ready.json": [
+    351,
+    1796727242066921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-hccl16/mindie.log": [
+    28423,
+    1796727308898921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/arguments.json": [
+    523,
+    1796728862846921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/runtime_environment.json": [
+    164,
+    1796728862846921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/mindie.json": [
+    4208,
+    1796728862846921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/status.json": [
+    237,
+    1796729223946921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/npu_memory.log": [
+    206414,
+    1796729243846921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/host_memory.jsonl": [
+    18758,
+    1796729243874921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/mindie.log": [
+    33533,
+    1796729239526921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/client.log": [
+    611,
+    1796729219190921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/gsm8k16_workload.json": [
+    6562,
+    1796728967678921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/gsm8k16_warmup.jsonl": [
+    1596,
+    1796728970362921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/gsm8k16_r01_requests.jsonl": [
+    409556,
+    1796729219190921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/gsm8k16_r01_summary.json": [
+    693,
+    1796729219190921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/vendor_logs/mindie-llm_456102_20261208192104932.txt": [
+    172,
+    1796729224486921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/vendor_logs/mindie-llm_456134_20261208192105179.txt": [
+    237,
+    1796729224546921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference/vendor_logs/mindie-llm_456136_20261208192105179.txt": [
+    237,
+    1796729224570921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/arguments.json": [
+    523,
+    1796729389218921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/runtime_environment.json": [
+    164,
+    1796729389218921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/mindie.json": [
+    4208,
+    1796729389218921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/status.json": [
+    235,
+    1796729671022921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/npu_memory.log": [
+    167230,
+    1796729691166921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/host_memory.jsonl": [
+    15224,
+    1796729691178921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/mindie.log": [
+    29663,
+    1796729686650921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/client.log": [
+    611,
+    1796729669158921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/gsm8k16_workload.json": [
+    6562,
+    1796729493342921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/gsm8k16_warmup.jsonl": [
+    1601,
+    1796729496210921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/gsm8k16_r01_requests.jsonl": [
+    411929,
+    1796729669154921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/gsm8k16_r01_summary.json": [
+    693,
+    1796729669158921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/vendor_logs/mindie-llm_465987_20261208192951327.txt": [
+    172,
+    1796729671542921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/vendor_logs/mindie-llm_466019_20261208192951179.txt": [
+    237,
+    1796729671586921030
+  ],
+  "/workspace/communication_optimization/results/memory-dual-verified/w8a8-quality-reference/vendor_logs/mindie-llm_466021_20261208192951179.txt": [
+    237,
+    1796729671586921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quantization_existing_deployment.json": [
+    2383,
+    1796729413918921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quantization_quality_pilot.json": [
+    5411,
+    1796729727690921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-multicard.driver.txt": [
+    7016,
+    1796730357606921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-sequence.txt": [
+    0,
+    1796730465942921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-equal.driver.txt": [
+    601,
+    1796730528934921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/execution_scope.json": [
+    451,
+    1796730494802921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-aware.driver.txt": [
+    601,
+    1796730602850921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-sequence.txt": [
+    0,
+    1796730686554921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-equal.driver.txt": [
+    2803,
+    1796730774306921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload_summary.json": [
+    1993,
+    1796730742854921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-aware.driver.txt": [
+    5332,
+    1796731118710921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition_comparison.json": [
+    4605,
+    1796731222962921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-sequence.txt": [
+    0,
+    1796732131998921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-baseline.driver.txt": [
+    2809,
+    1796732226102921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-optimized.driver.txt": [
+    5449,
+    1796732502218921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quantization_quality_merged.json": [
+    5631,
+    1796732302214921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload_paired_comparison.json": [
+    4633,
+    1796732586698921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/sparse/official_w16a16sc.md": [
+    5601,
+    1796729156994921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/sparse/installed_model_guide.txt": [
+    1469,
+    1796729156998921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/sparse/installed_support_matrix.txt": [
+    6399,
+    1796729156998921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/sparse/component_inventory.json": [
+    893,
+    1796729157134921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/sparse/modelscope_metadata.json": [
+    11645,
+    1796729415538921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/sparse/remote_README.md": [
+    1866,
+    1796729442234921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/sparse/remote_config.json": [
+    727,
+    1796729442718921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/sparse/remote_quant_model_description.json": [
+    40163,
+    1796729443238921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/sparse/status.json": [
+    390,
+    1796729567558921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/prompts.jsonl": [
+    696,
+    1796729754806921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/completion_policy.json": [
+    260,
+    1796729754806921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/sequence.txt": [
+    0,
+    1796731221742921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16.driver.txt": [
+    158,
+    1796731606938921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8.driver.txt": [
+    158,
+    1796732021790921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16_merged.jsonl": [
+    434659,
+    1796732131834921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8_merged.jsonl": [
+    492165,
+    1796732131886921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/paired_quality.json": [
+    5043,
+    1796732229870921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/arguments.json": [
+    675,
+    1796731257998921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/runtime_environment.json": [
+    164,
+    1796731257998921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/mindie.json": [
+    4208,
+    1796731258002921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/status.json": [
+    236,
+    1796731585750921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/npu_memory.log": [
+    185805,
+    1796731606666921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/host_memory.jsonl": [
+    16899,
+    1796731606710921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/mindie.log": [
+    26705,
+    1796731601402921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/client.log": [
+    614,
+    1796731582386921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/completion_workload.json": [
+    1348,
+    1796731354522921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/completion_warmup.jsonl": [
+    1509,
+    1796731357282921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/completion_r01_requests.jsonl": [
+    99606,
+    1796731582386921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/completion_r01_summary.json": [
+    696,
+    1796731582386921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/vendor_logs/mindie-llm_589196_20261208200100138.txt": [
+    172,
+    1796731586262921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/vendor_logs/mindie-llm_589228_20261208200100179.txt": [
+    237,
+    1796731586322921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/FP16/vendor_logs/mindie-llm_589230_20261208200100179.txt": [
+    237,
+    1796731586374921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/arguments.json": [
+    675,
+    1796731643466921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/runtime_environment.json": [
+    164,
+    1796731643466921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/mindie.json": [
+    4208,
+    1796731643466921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/status.json": [
+    235,
+    1796732001570921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/npu_memory.log": [
+    206411,
+    1796732021546921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/host_memory.jsonl": [
+    18752,
+    1796732021586921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/mindie.log": [
+    29674,
+    1796732017146921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/client.log": [
+    616,
+    1796731996514921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/completion_workload.json": [
+    1348,
+    1796731748546921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/completion_warmup.jsonl": [
+    1501,
+    1796731750734921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/completion_r01_requests.jsonl": [
+    149537,
+    1796731996514921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/completion_r01_summary.json": [
+    698,
+    1796731996514921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/vendor_logs/mindie-llm_598520_20261208200725722.txt": [
+    172,
+    1796732002038921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/vendor_logs/mindie-llm_598553_20261208200726179.txt": [
+    237,
+    1796732002134921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/quality_completion/W8A8/vendor_logs/mindie-llm_598555_20261208200726179.txt": [
+    237,
+    1796732002134921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-multicard/arguments.json": [
+    440,
+    1796729764258921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-multicard/npu_memory.log": [
+    332751,
+    1796730370038921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-multicard/status.json": [
+    2478,
+    1796730384410921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-multicard/reservation.log": [
+    50,
+    1796729789294921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-multicard/reservation_ready.json": [
+    351,
+    1796729789294921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-multicard/outputs.jsonl": [
+    945,
+    1796730357606921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-multicard/process_memory_peaks.json": [
+    309,
+    1796731465018921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-equal/arguments.json": [
+    466,
+    1796730502958921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-equal/npu_memory.log": [
+    18652,
+    1796730538874921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-equal/status.json": [
+    564,
+    1796730528934921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-equal/reservation.log": [
+    50,
+    1796730528450921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-equal/reservation_ready.json": [
+    351,
+    1796730528450921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-aware/arguments.json": [
+    466,
+    1796730578326921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-aware/npu_memory.log": [
+    18653,
+    1796730614514921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-aware/status.json": [
+    564,
+    1796730602850921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-aware/reservation.log": [
+    50,
+    1796730602758921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-aware/reservation_ready.json": [
+    351,
+    1796730602758921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-equal/arguments.json": [
+    469,
+    1796730723386921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-equal/npu_memory.log": [
+    31316,
+    1796730782830921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-equal/status.json": [
+    822,
+    1796730774298921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-equal/reservation.log": [
+    50,
+    1796730748262921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-equal/reservation_ready.json": [
+    351,
+    1796730748262921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-equal/process_memory_peaks.json": [
+    277,
+    1796731465006921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-aware/arguments.json": [
+    469,
+    1796730830866921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-aware/npu_memory.log": [
+    161843,
+    1796731128874921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-aware/status.json": [
+    2304,
+    1796731118710921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-aware/reservation.log": [
+    50,
+    1796730855902921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-aware/reservation_ready.json": [
+    351,
+    1796730855902921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-aware/outputs.jsonl": [
+    564,
+    1796731118710921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/partition-v2-aware/process_memory_peaks.json": [
+    309,
+    1796731465010921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-baseline/arguments.json": [
+    470,
+    1796732169254921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-baseline/npu_memory.log": [
+    35329,
+    1796732236374921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-baseline/status.json": [
+    824,
+    1796732226094921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-baseline/reservation.log": [
+    50,
+    1796732193658921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-baseline/reservation_ready.json": [
+    351,
+    1796732193662921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-optimized/arguments.json": [
+    470,
+    1796732280170921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-optimized/npu_memory.log": [
+    129483,
+    1796732513918921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-optimized/status.json": [
+    2354,
+    1796732502218921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-optimized/reservation.log": [
+    50,
+    1796732304670921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-optimized/reservation_ready.json": [
+    351,
+    1796732304670921030
+  ],
+  "/workspace/communication_optimization/results/memory-methods/offload-paired-optimized/outputs.jsonl": [
+    562,
+    1796732502218921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/driver.txt": [
+    3487,
+    1796728609838921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/scan_config.json": [
+    381,
+    1796727396238921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib.driver.txt": [
+    606,
+    1796727506006921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/scan_results.json": [
+    3952,
+    1796728609834921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib.driver.txt": [
+    591,
+    1796727836058921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib.driver.txt": [
+    597,
+    1796728020366921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib.driver.txt": [
+    155,
+    1796728223878921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib.driver.txt": [
+    629,
+    1796728400674921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib.driver.txt": [
+    155,
+    1796728609806921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib.driver.txt": [
+    0,
+    1796728609838921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/STOPPED_BY_USER.json": [
+    144,
+    1796728648454921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/arguments.json": [
+    626,
+    1796727432466921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/runtime_environment.json": [
+    187,
+    1796727432466921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/mindie.json": [
+    4205,
+    1796727432466921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/status.json": [
+    647,
+    1796727473454921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/npu_memory.log": [
+    22251,
+    1796727492958921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/host_memory.jsonl": [
+    2044,
+    1796727492962921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/reservation.log": [
+    3047,
+    1796727493814921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/reservation_ready.json": [
+    351,
+    1796727448930921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/mindie.log": [
+    8107,
+    1796727488934921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/stage_evidence.json": [
+    80,
+    1796728278090921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-14gib/vendor_logs/rank0.txt": [
+    1102,
+    1796727723366921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/arguments.json": [
+    626,
+    1796727542770921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/runtime_environment.json": [
+    187,
+    1796727542770921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/mindie.json": [
+    4205,
+    1796727542770921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/status.json": [
+    632,
+    1796727802758921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/npu_memory.log": [
+    195205,
+    1796727822418921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/host_memory.jsonl": [
+    16160,
+    1796727822466921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/reservation.log": [
+    3047,
+    1796727823910921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/reservation_ready.json": [
+    351,
+    1796727559142921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/mindie.log": [
+    28518,
+    1796727818370921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/stage_evidence.json": [
+    72,
+    1796728278094921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-14gib/vendor_logs/rank0.txt": [
+    4638,
+    1796727723370921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/arguments.json": [
+    626,
+    1796727872606921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/runtime_environment.json": [
+    187,
+    1796727872606921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/mindie.json": [
+    4205,
+    1796727872606921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/status.json": [
+    638,
+    1796728000634921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/npu_memory.log": [
+    88273,
+    1796728001526921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/host_memory.jsonl": [
+    7613,
+    1796728001550921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/reservation.log": [
+    3047,
+    1796728005794921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/reservation_ready.json": [
+    351,
+    1796727888746921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/mindie.log": [
+    47798,
+    1796727996142921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/stage_evidence.json": [
+    292,
+    1796728278094921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/vendor_logs/mindie-llmmodels_430931_20261208190501393.txt": [
+    393,
+    1796727980926921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/vendor_logs/mindie-llmmodels_430933_20261208190501249.txt": [
+    393,
+    1796727980930921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/vendor_logs/mindie-llm_430931_20261208190451179.txt": [
+    4700,
+    1796727980946921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-16gib/vendor_logs/mindie-llm_430933_20261208190451179.txt": [
+    4418,
+    1796727980946921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/arguments.json": [
+    626,
+    1796728056554921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/runtime_environment.json": [
+    187,
+    1796728056554921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/mindie.json": [
+    4205,
+    1796728056554921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/status.json": [
+    634,
+    1796728190874921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/npu_memory.log": [
+    88252,
+    1796728211046921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/host_memory.jsonl": [
+    7432,
+    1796728211086921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/reservation.log": [
+    3047,
+    1796728213382921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/reservation_ready.json": [
+    351,
+    1796728073222921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/mindie.log": [
+    28521,
+    1796728206538921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/client.log": [
+    607,
+    1796728185754921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/performance_workload.json": [
+    32713,
+    1796728174322921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/performance_warmup.jsonl": [
+    3201,
+    1796728176110921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/performance_r01_requests.jsonl": [
+    42281,
+    1796728185754921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/performance_r01_summary.json": [
+    689,
+    1796728185754921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/stage_evidence.json": [
+    221,
+    1796728278094921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/vendor_logs/mindie-llm_433794_20261208190754755.txt": [
+    172,
+    1796728191434921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/vendor_logs/mindie-llm_433826_20261208190755179.txt": [
+    237,
+    1796728191462921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-16gib/vendor_logs/mindie-llm_433828_20261208190755179.txt": [
+    237,
+    1796728191474921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/arguments.json": [
+    626,
+    1796728260546921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/runtime_environment.json": [
+    187,
+    1796728260546921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/mindie.json": [
+    4205,
+    1796728260546921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/status.json": [
+    672,
+    1796728368546921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/npu_memory.log": [
+    74590,
+    1796728387990921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/host_memory.jsonl": [
+    6313,
+    1796728387998921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/reservation.log": [
+    3047,
+    1796728389102921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/reservation_ready.json": [
+    351,
+    1796728276726921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/mindie.log": [
+    35771,
+    1796728384142921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/vendor_logs/mindie-llm_441705_20261208191119179.txt": [
+    4875,
+    1796728368926921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/vendor_logs/mindie-llm_441707_20261208191119179.txt": [
+    4876,
+    1796728368926921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/vendor_logs/mindie-llmmodels_441705_20261208191129153.txt": [
+    698,
+    1796728367138921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/vendor_logs/mindie-llmmodels_441707_20261208191129086.txt": [
+    698,
+    1796728367294921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-18gib/vendor_logs/mindie-llm_441673_20261208191118591.txt": [
+    658,
+    1796728368838921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/arguments.json": [
+    626,
+    1796728437994921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/runtime_environment.json": [
+    187,
+    1796728437994921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/mindie.json": [
+    4205,
+    1796728437994921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/status.json": [
+    634,
+    1796728574866921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/npu_memory.log": [
+    90527,
+    1796728594694921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/host_memory.jsonl": [
+    7619,
+    1796728594722921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/reservation.log": [
+    3047,
+    1796728597230921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/reservation_ready.json": [
+    351,
+    1796728454378921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/mindie.log": [
+    28545,
+    1796728590510921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/client.log": [
+    611,
+    1796728569802921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/performance_workload.json": [
+    32713,
+    1796728558258921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/performance_warmup.jsonl": [
+    3197,
+    1796728560094921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/performance_r01_requests.jsonl": [
+    42258,
+    1796728569798921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/performance_r01_summary.json": [
+    693,
+    1796728569802921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/status_before_user_stop.json": [
+    634,
+    1796728648454921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/vendor_logs/mindie-llm_444434_20261208191416406.txt": [
+    172,
+    1796728575450921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/vendor_logs/mindie-llm_444466_20261208191416179.txt": [
+    237,
+    1796728575454921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/w8a8-tp2-18gib/vendor_logs/mindie-llm_444468_20261208191416179.txt": [
+    237,
+    1796728575502921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib/arguments.json": [
+    626,
+    1796728646502921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib/runtime_environment.json": [
+    187,
+    1796728646502921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib/mindie.json": [
+    4205,
+    1796728646502921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib/status.json": [
+    660,
+    1796728765534921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib/npu_memory.log": [
+    81744,
+    1796728765802921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib/host_memory.jsonl": [
+    6685,
+    1796728762938921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib/reservation.log": [
+    3047,
+    1796728767786921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib/reservation_ready.json": [
+    351,
+    1796728662842921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib/mindie.log": [
+    36440,
+    1796728780974921030
+  ],
+  "/workspace/communication_optimization/results/memory-capacity-scan/fp16-tp2-20gib/status_before_stop.json": [
+    539,
+    1796728765534921030
+  ]
+}

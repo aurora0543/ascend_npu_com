@@ -1,5 +1,11 @@
 # MindIE 显存优化实验
 
+
+> 当前范围与结果优先阅读 [METHOD_RESULTS.md](METHOD_RESULTS.md)：不再扫描容量边界，不扩展单卡，不研究KV/Prefix方向。
+
+> 研究范围更新：后续只验证固定双卡资源下的权重加载OOM与优化后实际推理。单卡前三轮为前期证据，不再扩展；KV Swap/C8修复已取消。最新方案见 [MULTICARD_PLAN.md](MULTICARD_PLAN.md)。
+最新的资料核查、证据问题修订、CPU权重offload候选及性能目标见 [RESEARCH.md](RESEARCH.md)。后续方案采用问答助手目标TTFT p95≤5秒、TPOT p95≤250ms；当前旧测试中的2秒/100ms仅为历史口径。本轮研究未启动新实验。
+
 本实验单独评估 14B FP16 在单张 310P3 上的可部署性，以及两卡 TP=2 下的服务性能/显存变化。现有基线是 14B FP16、双卡 TP=2、50 个相同前缀请求；本目录沿用同一 AIS-Bench 请求生成与 TTFT/TPOT/SLO 指标。
 
 ## 能力核对（MindIE 3.1.0 / ATB-Models）
@@ -43,5 +49,15 @@ bash experiments/memory-optimization/run.sh baseline-single
 bash experiments/memory-optimization/run.sh prefix-cache-tp2
 bash experiments/memory-optimization/run.sh dynamic-batch-tp2
 ```
+
+量化权重在两卡各预留 18 GiB（每卡启动前约 24 GB 可用）的容量压测：
+
+```bash
+MODEL_DIR="$PWD/models/DeepSeek-R1-Distill-Qwen-14B-W8A8" \
+  RESERVE_GIB=18 AIS_BENCH_CONCURRENCY=16 AIS_BENCH_OUTPUT_TOKENS=64 \
+  bash experiments/memory-optimization/run-24gb.sh
+```
+
+`run-24gb.sh` 支持 `AIS_BENCH_PROFILE=prefix-cache-tp2` 和 `AIS_BENCH_DEVICE_IDS=0` 等变量；reserved memory 是用持有 NPU tensor 模拟的真实占用，MindIE warmup 对未预留的显存不会可见。W8A8 转换命令及 W8A8+C8 兼容性失败详见 `RESULTS.md`。
 
 本轮实测结果及不能完成的量化路径均记录在 `RESULTS.md`。

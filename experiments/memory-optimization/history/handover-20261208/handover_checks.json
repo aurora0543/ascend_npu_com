@@ -1,0 +1,18 @@
+{
+  "archive_manifest_entries_verified": 542,
+  "manifest_mismatches": [],
+  "handover_broken_links": [],
+  "source_file_count": 381,
+  "note": "read-only artifact checks only; no experiment re-run or model loading",
+  "source_writes_since_snapshot": [],
+  "experiment_processes": [],
+  "staged_forbidden_files": [],
+  "staged_files_at_audit": 1550,
+  "staged_bytes_at_audit": 64120603,
+  "staged_files_ge20MiB": [],
+  "whitespace_check": {
+    "exit_code": 2,
+    "details": "whitespace_diagnostics.txt",
+    "interpretation": "Raw CSV CRLF/progress/HTML text and historical script whitespace preserved. No inference/tests rerun or raw log normalization during handover."
+  }
+}

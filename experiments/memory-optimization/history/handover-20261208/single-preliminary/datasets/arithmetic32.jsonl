@@ -1,0 +1,32 @@
+{"question": "Calculate 13 + 7. Output only the integer answer.", "answer": "20", "task": "integer_addition"}
+{"question": "Calculate 16 + 9. Output only the integer answer.", "answer": "25", "task": "integer_addition"}
+{"question": "Calculate 19 + 11. Output only the integer answer.", "answer": "30", "task": "integer_addition"}
+{"question": "Calculate 22 + 13. Output only the integer answer.", "answer": "35", "task": "integer_addition"}
+{"question": "Calculate 25 + 15. Output only the integer answer.", "answer": "40", "task": "integer_addition"}
+{"question": "Calculate 28 + 17. Output only the integer answer.", "answer": "45", "task": "integer_addition"}
+{"question": "Calculate 31 + 19. Output only the integer answer.", "answer": "50", "task": "integer_addition"}
+{"question": "Calculate 34 + 21. Output only the integer answer.", "answer": "55", "task": "integer_addition"}
+{"question": "Calculate 37 + 23. Output only the integer answer.", "answer": "60", "task": "integer_addition"}
+{"question": "Calculate 40 + 25. Output only the integer answer.", "answer": "65", "task": "integer_addition"}
+{"question": "Calculate 43 + 27. Output only the integer answer.", "answer": "70", "task": "integer_addition"}
+{"question": "Calculate 46 + 29. Output only the integer answer.", "answer": "75", "task": "integer_addition"}
+{"question": "Calculate 49 + 31. Output only the integer answer.", "answer": "80", "task": "integer_addition"}
+{"question": "Calculate 52 + 33. Output only the integer answer.", "answer": "85", "task": "integer_addition"}
+{"question": "Calculate 55 + 35. Output only the integer answer.", "answer": "90", "task": "integer_addition"}
+{"question": "Calculate 58 + 37. Output only the integer answer.", "answer": "95", "task": "integer_addition"}
+{"question": "Calculate 4 multiplied by 6. Output only the integer answer.", "answer": "24", "task": "integer_multiplication"}
+{"question": "Calculate 5 multiplied by 7. Output only the integer answer.", "answer": "35", "task": "integer_multiplication"}
+{"question": "Calculate 6 multiplied by 8. Output only the integer answer.", "answer": "48", "task": "integer_multiplication"}
+{"question": "Calculate 7 multiplied by 9. Output only the integer answer.", "answer": "63", "task": "integer_multiplication"}
+{"question": "Calculate 8 multiplied by 10. Output only the integer answer.", "answer": "80", "task": "integer_multiplication"}
+{"question": "Calculate 9 multiplied by 11. Output only the integer answer.", "answer": "99", "task": "integer_multiplication"}
+{"question": "Calculate 10 multiplied by 12. Output only the integer answer.", "answer": "120", "task": "integer_multiplication"}
+{"question": "Calculate 11 multiplied by 13. Output only the integer answer.", "answer": "143", "task": "integer_multiplication"}
+{"question": "Calculate 90 minus 8. Output only the integer answer.", "answer": "82", "task": "integer_subtraction"}
+{"question": "Calculate 101 minus 9. Output only the integer answer.", "answer": "92", "task": "integer_subtraction"}
+{"question": "Calculate 112 minus 10. Output only the integer answer.", "answer": "102", "task": "integer_subtraction"}
+{"question": "Calculate 123 minus 11. Output only the integer answer.", "answer": "112", "task": "integer_subtraction"}
+{"question": "Calculate 134 minus 12. Output only the integer answer.", "answer": "122", "task": "integer_subtraction"}
+{"question": "Calculate 145 minus 13. Output only the integer answer.", "answer": "132", "task": "integer_subtraction"}
+{"question": "Calculate 156 minus 14. Output only the integer answer.", "answer": "142", "task": "integer_subtraction"}
+{"question": "Calculate 167 minus 15. Output only the integer answer.", "answer": "152", "task": "integer_subtraction"}

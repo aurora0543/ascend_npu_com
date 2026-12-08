@@ -1,0 +1,7 @@
+{
+  "sample_count": 103,
+  "note": "npu-smi labels MB, treated as MiB per device memory reporting; Python reservation distinguished by trial process evidence. Non-reservation includes card system overhead.",
+  "peak_card_used_MiB": 41313,
+  "peak_model_process_MiB": 21119,
+  "peak_card_minus_python_MiB": 24436
+}

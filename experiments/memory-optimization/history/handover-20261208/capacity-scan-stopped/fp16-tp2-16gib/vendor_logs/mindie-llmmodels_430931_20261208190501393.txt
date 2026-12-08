@@ -1,0 +1,2 @@
+[2026-12-08 19:06:20.932304] [430931] [431185] [llmmodels] [ERROR] [model.cpp:584] Execute node[0] fail, error code: 28
+[2026-12-08 19:06:20.932780] [430931] [431185] [llmmodels] [ERROR] [model.cpp:429] [MIE05E000002] Execute fail, enable log: export ASCEND_GLOBAL_LOG_LEVEL=3, export ASCEND_SLOG_PRINT_TO_STDOUT=1 to find the first error. For more details, see the MindIE official document._

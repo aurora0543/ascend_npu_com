@@ -1,0 +1,8 @@
+Performance Parameters,Stage,Average,Median,P95,N
+E2EL,total,5555.3672 ms,5555.0757 ms,5560.5462 ms,8
+TTFT,total,601.9299 ms,602.5369 ms,737.0118 ms,8
+TPOT,total,78.626 ms,78.6262 ms,80.8148 ms,8
+ITL,total,77.3486 ms,71.1683 ms,72.3582 ms,8
+InputTokens,total,153.0,153.0,153.0,8
+OutputTokens,total,64.0,64.0,64.0,8
+OutputTokenThroughput,total,11.5204 token/s,11.521 token/s,11.5285 token/s,8

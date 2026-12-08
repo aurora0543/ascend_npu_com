@@ -1,0 +1,27 @@
+{
+  "model": "models/DeepSeek-R1-Distill-Qwen-14B-W8A8",
+  "result": "results/memory-dual-verified/w8a8-tp2-13gib-hccl16",
+  "devices": "0,1",
+  "available_gib": 13.0,
+  "kv_gib": 1,
+  "cpu_kv_gib": 0,
+  "preempt": 0,
+  "batch": 4,
+  "prefill_tokens": 512,
+  "input_cap": 384,
+  "seq_cap": 768,
+  "output_tokens": 256,
+  "prefix_cache": false,
+  "port": 1025,
+  "startup_timeout": 360,
+  "client_args": [
+    "--requests",
+    "16",
+    "--concurrency",
+    "4",
+    "--input-tokens",
+    "256",
+    "--output-tokens",
+    "64"
+  ]
+}

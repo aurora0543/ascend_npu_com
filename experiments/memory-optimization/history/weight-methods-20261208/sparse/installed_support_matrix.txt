@@ -1,0 +1,38 @@
+# README
+
+- 千问（Qwen）大语言模型是阿里巴巴集团推出的大型语言模型，具备强大的自然语言处理能力，能够理解和生成文本，能够应用于智能客服、内容生成、问答系统等多个场景，助力企业智能化升级。
+
+## 特性矩阵
+
+- 下表展示 Qwen 模型各版本支持的特性
+
+| 模型及参数量      | 800I A2 Tensor Parallelism | 300I DUO Tensor Parallelism | FP16 | BF16 | Paged Attention | W8A8 量化 | W8A16 量化 | KV cache 量化 | 稀疏量化（仅支持 300I DUO） | MOE 量化 | MindIE Service |长序列 | prefix_cache | FA3 量化 | functioncall | Multi LoRA|
+| ----------------- |----------------------------|--------------------| ---- | ---- | --------------- | --------------- | -------- | --------- | ------------ | -------- | ------- | -------------- | --- | ------ | ---------- |---------|
+| Qwen2-7B-Instruct          | 支持 world size 1,2,4,8       | 支持 world size 2,4,8 | ✅    | ✅   | ✅               | ✅        | ❌         | ❌            | ✅        | ❌       | ✅              | ✅      | ✅       | ❌ | ❌ | ✅ |
+| Qwen2-72B-Instruct         | 支持 world size 1,2,4,8       | 支持 world size 2,4,8 | ✅    | ✅   | ✅               | ✅        | ✅         | ✅            | ✅        | ❌       | ✅              | ✅      | ✅       | ❌ | ✅ | ✅ |
+| gte-Qwen2-7B-Instruct      | 支持 world size 1,2,4         | ❌                  | ✅    | ❌    | ✅               | ❌        | ❌         | ❌            | ❌        | ❌       | ❌                | ❌      | ❌       | ❌ | ❌ | ❌ |
+| Qwen2.5-0.5B-Instruct      | 支持 world size 1,2,4,8       | 支持 world size 2,4,8 | ✅    | ✅    | ✅               | ❌        | ❌         | ❌            | ❌        | ❌       | ❌                 | ✅      | ✅       | ❌ | ❌ | ✅ |
+| Qwen2.5-1.5B-Instruct      | 支持 world size 1,2,4,8       | 支持 world size 2,4,8 | ✅    | ✅    | ✅               | ❌        | ❌         | ❌            | ❌        | ❌       | ✅                | ✅      | ✅       | ❌ | ❌ | ✅ |
+| Qwen2.5-7B-Instruct        | 支持 world size 1,2,4,8       | 支持 world size 2,4,8 | ✅    | ✅    | ✅               | ✅        | ❌         | ❌            | ✅        | ❌       | ✅                 | ✅      | ✅       | ❌ | ✅ | ✅ |
+| Qwen2.5-14B-Instruct       | 支持 world size 2,4,8         | 支持 world size 2,4,8 | ✅    | ✅    | ✅               | ✅        | ❌         | ❌            | ✅        | ❌       | ✅                | ✅      | ✅       | ❌ | ✅ | ✅ |
+| Qwen2.5-32B-Instruct       | 支持 world size 4,8           | ❌                  | ✅    | ✅    | ✅               | ✅        | ❌         | ❌            | ❌        | ❌       | ✅                 | ✅      | ✅       | ❌ | ✅ | ✅ |
+| Qwen2.5-72B-Instruct       | 支持 world size 8             | ❌                  | ✅    | ✅    | ✅               | ❌        | ❌         | ❌            | ❌        | ❌       | ✅                 | ✅      | ✅       | ✅ | ✅ | ✅ |
+| QwenCode2.5-7B          | ❌       | 支持 world size 2,4,8 | ✅    | ❌    | ✅               | ❌        | ❌         | ❌            | ✅        | ❌       | ✅                 | ✅      | ✅       | ❌ | ❌ | ❌ |
+| QwenCode2.5-32B          | 支持 world size 4,8       |   ❌      |  ❌   | ✅    | ✅               | ❌        | ❌         | ❌            | ❌        | ❌       | ❌                | ✅      | ✅       | ❌ | ❌ | ❌ |
+| Qwen3-32B       | 支持 world size 4             |   支持 world size 4      |  ✅   | ✅    | ✅               | ✅        | ❌         | ❌            | ✅        | ❌       | ✅                | ✅      | ✅       | ❌ | ✅ | ✅ |
+| Qwen3-14B       | 支持 world size 2             |   支持 world size 2      |  ✅  | ✅    | ✅               | ✅        | ❌         | ❌            | ✅        | ❌       | ✅                | ✅      | ✅       | ❌ | ✅ | ✅ |
+| Qwen3-8B        | 支持 world size 1             |  支持 world size 1      |  ✅   | ✅    | ✅               | ❌        | ❌         | ❌            | ✅        | ❌       | ✅                |✅      | ✅       | ❌ | ✅ | ✅ |
+| Qwen3-4B        |       支持 world size 1       |   支持 world size 1      |  ✅   | ✅     | ✅               | ❌        | ❌         | ❌            | ❌        | ❌       | ✅               | ✅      | ✅       | ❌      | ✅ | ✅ |
+| Qwen3-30B-A3B        |支持 world size 2,4|   支持 world size 2,4      |  ❌   | ✅     | ✅               | ✅        | ❌         | ❌            | ❌        | ❌       | ✅               | ✅      | ✅       | ❌ | ✅ | ❌ |
+| Qwen3-235B-A22B      |支持 world size 16|   ❌      |  ❌   | ✅    | ✅               | ✅        | ❌         | ❌            | ❌        | ❌       | ✅               | ✅      | ✅       | ❌ | ✅ | ❌ |
+| Qwen3-Coder-30B-A3B-Instruct        |支持 world size 2,4|   支持 world size 2,4      |  ❌   | ✅     | ✅               | ✅        | ❌         | ❌            | ❌        | ❌       | ✅               | ✅      | ✅       | ❌ | ✅ | ❌ |
+| Qwen3-Coder-480B-A35B-Instruct      |支持 world size 16|   ❌      |  ❌   | ✅    | ✅               | ✅        | ❌         | ❌            | ❌        | ❌       | ✅               | ✅     | ✅       | ❌ | ✅ | ❌ |
+
+注：表中所示支持的 world size 为对话测试可跑通的配置，实际运行时还需考虑输入序列长度带来的显存占用。
+
+- 模型支持的张量并行维度（Tensor Parallelism）可以通过查看模型的 `config.json` 文件中的 **KV 头的数量** (`num_key_value_heads` 或者类似字段)来判断模型支持多少维度的张量并行。
+
+> 例如 `Qwen2-0.5B-Instruct` 的 `"num_key_value_heads"` 为 2，表明其只支持 world size 1,2
+> 例如 `Qwen2.5-32B-Instruct` 的 `"num_key_value_heads"` 为 8，表明其理论支持 world size 1,2,4,8（不考虑显存占用）
+
+- Qwen2/2.5 系列模型在 800I A2 仅支持 bfloat16 浮点类型，300I DUO 仅支持 float16 浮点类型。

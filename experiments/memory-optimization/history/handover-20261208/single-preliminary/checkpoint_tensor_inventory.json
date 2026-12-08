@@ -1,0 +1,41 @@
+{
+  "DeepSeek-R1-Distill-Qwen-14B-FP16": {
+    "tensor_bytes_by_dtype": {
+      "F16": 29540067328
+    },
+    "tensor_count_by_dtype": {
+      "F16": 579
+    },
+    "total_tensor_bytes": 29540067328
+  },
+  "DeepSeek-R1-Distill-Qwen-14B-W8A8": {
+    "tensor_bytes_by_dtype": {
+      "F16": 9918393472,
+      "I64": 15335424,
+      "I32": 7667712,
+      "I8": 9814671360
+    },
+    "tensor_count_by_dtype": {
+      "F16": 1443,
+      "I64": 288,
+      "I32": 288,
+      "I8": 288
+    },
+    "total_tensor_bytes": 19756067968
+  },
+  "DeepSeek-R1-Distill-Qwen-14B-W8A8C8": {
+    "tensor_bytes_by_dtype": {
+      "F16": 9918786688,
+      "I64": 15335424,
+      "I32": 7667712,
+      "I8": 9814671360
+    },
+    "tensor_count_by_dtype": {
+      "F16": 1635,
+      "I64": 288,
+      "I32": 288,
+      "I8": 288
+    },
+    "total_tensor_bytes": 19756461184
+  }
+}

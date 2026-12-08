@@ -1,0 +1,215 @@
+{
+  "summary": {
+    "n": 16,
+    "task": "GSM8K held-out first-N pilot",
+    "generation_budget_tokens": 1024,
+    "interpretation": "Small fixed pilot, not a full benchmark. Truncated or failed requests count as incorrect.",
+    "baseline": {
+      "correct": 15,
+      "accuracy": 0.9375,
+      "wilson_95": [
+        0.7167073163197013,
+        0.9888809426916687
+      ],
+      "truncated": 0
+    },
+    "candidate": {
+      "correct": 15,
+      "accuracy": 0.9375,
+      "wilson_95": [
+        0.7167073163197013,
+        0.9888809426916687
+      ],
+      "truncated": 0
+    },
+    "union_truncated_items_completed": 2,
+    "accuracy_delta_candidate_minus_baseline": 0.0,
+    "exact_output_match_rate": 0.0,
+    "paired_discordant": {
+      "baseline_only_correct": 0,
+      "candidate_only_correct": 0
+    }
+  },
+  "rows": [
+    {
+      "id": 0,
+      "reference": "18",
+      "baseline_answer": "18",
+      "candidate_answer": "18",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 1,
+      "reference": "3",
+      "baseline_answer": "3",
+      "candidate_answer": "3",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 2,
+      "reference": "7E+4",
+      "baseline_answer": "7E+4",
+      "candidate_answer": "7E+4",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false,
+      "baseline_completion_budget": 4096,
+      "candidate_completion_budget": 4096
+    },
+    {
+      "id": 3,
+      "reference": "5.4E+2",
+      "baseline_answer": "5.4E+2",
+      "candidate_answer": "5.4E+2",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 4,
+      "reference": "2E+1",
+      "baseline_answer": "2E+1",
+      "candidate_answer": "2E+1",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 5,
+      "reference": "64",
+      "baseline_answer": "64",
+      "candidate_answer": "64",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 6,
+      "reference": "2.6E+2",
+      "baseline_answer": "2.6E+2",
+      "candidate_answer": "2.6E+2",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 7,
+      "reference": "1.6E+2",
+      "baseline_answer": "1.6E+2",
+      "candidate_answer": "1.6E+2",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false,
+      "baseline_completion_budget": 4096,
+      "candidate_completion_budget": 4096
+    },
+    {
+      "id": 8,
+      "reference": "45",
+      "baseline_answer": "45",
+      "candidate_answer": "45",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 9,
+      "reference": "4.6E+2",
+      "baseline_answer": "4.6E+2",
+      "candidate_answer": "4.6E+2",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 10,
+      "reference": "366",
+      "baseline_answer": "366",
+      "candidate_answer": "366",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 11,
+      "reference": "694",
+      "baseline_answer": "694",
+      "candidate_answer": "694",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 12,
+      "reference": "13",
+      "baseline_answer": "12",
+      "candidate_answer": "12",
+      "baseline_correct": false,
+      "candidate_correct": false,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 13,
+      "reference": "18",
+      "baseline_answer": "18",
+      "candidate_answer": "18",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 14,
+      "reference": "6E+1",
+      "baseline_answer": "6E+1",
+      "candidate_answer": "6E+1",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    },
+    {
+      "id": 15,
+      "reference": "125",
+      "baseline_answer": "125",
+      "candidate_answer": "125",
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "text_exact_match": false
+    }
+  ]
+}

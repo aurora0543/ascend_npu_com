@@ -1,0 +1,414 @@
+{
+  "quantization_existing_deployment.json": {
+    "sha256": "65f47e3346f8a88f1cf5732a26c166db7ea6abb12d997c91e428977eacbf5bb0",
+    "bytes": 2383
+  },
+  "quantization_quality_pilot.json": {
+    "sha256": "8d6a689c604bc95d079120eba874904b070a420a18446ed58747811a85eec4c4",
+    "bytes": 5411
+  },
+  "offload-multicard.driver.txt": {
+    "sha256": "94c2f7e78198bdbd60b33817eef68b8c52b0a6198cdf279e0eb92eb1e50d52bb",
+    "bytes": 7016
+  },
+  "partition-sequence.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "partition-equal.driver.txt": {
+    "sha256": "b51db5ad28b6efa3bde9e8dcd36d3b8425ad5eb023ae134a0f693e2ac11339d2",
+    "bytes": 601
+  },
+  "execution_scope.json": {
+    "sha256": "4c3daa9aa8229268065a3cd55cb7619c6abdda74937f9e87efb33b79f768fa50",
+    "bytes": 451
+  },
+  "partition-aware.driver.txt": {
+    "sha256": "b51db5ad28b6efa3bde9e8dcd36d3b8425ad5eb023ae134a0f693e2ac11339d2",
+    "bytes": 601
+  },
+  "partition-v2-sequence.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "partition-v2-equal.driver.txt": {
+    "sha256": "22c524ee4e151b2fbb1f2f683a66b1aa5a5042fd2908359269e0bd6b4a5344d9",
+    "bytes": 2803
+  },
+  "offload_summary.json": {
+    "sha256": "ff1e4e500934aa49b7a4df6c6d9f262022759fbd926c0afc82bc7cb9ef6fc151",
+    "bytes": 1993
+  },
+  "partition-v2-aware.driver.txt": {
+    "sha256": "0033d5e25cbb15923b227ccee308a64be7522586c1bdd9311c0e2a52f75edb71",
+    "bytes": 5332
+  },
+  "partition_comparison.json": {
+    "sha256": "812d0b07808147b92750be5ab6b2120f6d7ad61c6987a7a80e9c78e05aa4ccd1",
+    "bytes": 4605
+  },
+  "offload-paired-sequence.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "offload-paired-baseline.driver.txt": {
+    "sha256": "29f9957aa187acd77f3b08c71b0ee17b0be754caf72d2cc34114bc6f234af3e7",
+    "bytes": 2809
+  },
+  "offload-paired-optimized.driver.txt": {
+    "sha256": "0e0a6ea7967906d8e1134901b580817144397ff0b40a981090ee2f09746f5dad",
+    "bytes": 5449
+  },
+  "quantization_quality_merged.json": {
+    "sha256": "e88e670fb132bcb2eb5204f40ce05b3fa64e55ee8b306cd01f9e13d78b035dea",
+    "bytes": 5631
+  },
+  "offload_paired_comparison.json": {
+    "sha256": "bbd5c677569499f4f5b9db0e2d0941907677e1c54fdbb9e580471902151c4b3a",
+    "bytes": 4633
+  },
+  "sparse/installed_model_guide.txt": {
+    "sha256": "3b35313c68d6ce03317286556ebc9a28eca55c3cdabb1facacfeab1d77baef48",
+    "bytes": 1469
+  },
+  "sparse/installed_support_matrix.txt": {
+    "sha256": "dacaf2c21daed179c1c169ad41e6f288fb05340991f926600fa0ab678f5a46e2",
+    "bytes": 6399
+  },
+  "sparse/component_inventory.json": {
+    "sha256": "551117be825ca9e5d5586e30c4d608f31a2ae492bed288b0ad5b678d7be708c6",
+    "bytes": 893
+  },
+  "sparse/modelscope_metadata.json": {
+    "sha256": "963cc81fdf7527066671c4788f6133bcde655da3317414bfd5a7d200e887325c",
+    "bytes": 11645
+  },
+  "sparse/remote_config.json": {
+    "sha256": "f0175177f65c88dfbd4ea2ce93fb69427c1362f55a4d163021f70cb557462c9d",
+    "bytes": 727
+  },
+  "sparse/remote_quant_model_description.json": {
+    "sha256": "002ddaac4f4a7479074b2ae637a3b1845a4da30d2f8ec09fd6cdc5e936addda6",
+    "bytes": 40163
+  },
+  "sparse/status.json": {
+    "sha256": "aa8fc3f37b93040fe0f69df699d5d17faaf486bd48d79697b1be18cf824ac90f",
+    "bytes": 390
+  },
+  "quality_completion/prompts.jsonl": {
+    "sha256": "c0cc51c3d435321ca974340df1e39117c0122b040dda277d1a014621b09ed5bf",
+    "bytes": 696
+  },
+  "quality_completion/completion_policy.json": {
+    "sha256": "935a1b37c029cb8ad4be4737a59359f505641a8f3b95aba3afc5f20ee5510fee",
+    "bytes": 260
+  },
+  "quality_completion/sequence.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "quality_completion/FP16.driver.txt": {
+    "sha256": "e3389091d337ae38ade045b345b80898ee47c6d0600ae0be83471c5c687544fb",
+    "bytes": 158
+  },
+  "quality_completion/W8A8.driver.txt": {
+    "sha256": "ad06a22c46c10e2ddb154fed630e6bc43b5a3652324e31d6e335e4e2e05c3cc3",
+    "bytes": 158
+  },
+  "quality_completion/FP16_merged.jsonl": {
+    "sha256": "fe0b33c15dcfad371b3597a22ee841019a79bd5f02535c09725b30efdb72ec48",
+    "bytes": 434659
+  },
+  "quality_completion/W8A8_merged.jsonl": {
+    "sha256": "028ed2974c9058ff546230c98b065fcbb8e42c669a2f353a097615df911bf773",
+    "bytes": 492165
+  },
+  "quality_completion/paired_quality.json": {
+    "sha256": "89ef496ef00a6ffb11af6bf96cbce3aef6399c209971deddb43473dc642d173a",
+    "bytes": 5043
+  },
+  "quality_completion/FP16/arguments.json": {
+    "sha256": "b1e6c30e15402d62b48746bdade5ecc921c804dfd5c5887abe4f76f28eae6a62",
+    "bytes": 675
+  },
+  "quality_completion/FP16/runtime_environment.json": {
+    "sha256": "103c2c202adb7096e5001e2b5a26e3eeb6bab796ee8cad614b373c6de39dc7c6",
+    "bytes": 164
+  },
+  "quality_completion/FP16/mindie.json": {
+    "sha256": "d159eeb341d993ada3a199504bdfc752b893057b4668a2c752f8f3cfa0c35400",
+    "bytes": 4208
+  },
+  "quality_completion/FP16/status.json": {
+    "sha256": "1199b451d44dffb044b3d4b0d325cb1e0dbbb41208f44b55e21872d55c7f4078",
+    "bytes": 236
+  },
+  "quality_completion/FP16/npu_memory.txt": {
+    "sha256": "7d3e753db8d4f40939a10df1cccd267c8531e97ac4f7fd5fa3179d0b825c1ae0",
+    "bytes": 185805
+  },
+  "quality_completion/FP16/host_memory.jsonl": {
+    "sha256": "099133e5d2a3d7ab61382a40a7f7aee6566631b15400a333badbdfdc7bd02953",
+    "bytes": 16899
+  },
+  "quality_completion/FP16/mindie.txt": {
+    "sha256": "222edbdb92effb47c4b40d8d957c2ab15f4bb461f88841d6f3a2a9134990d13f",
+    "bytes": 26705
+  },
+  "quality_completion/FP16/client.txt": {
+    "sha256": "704d427ddf3cc121ca1681f17a908219be15c378c327f9e2d570fef0e0b15c53",
+    "bytes": 614
+  },
+  "quality_completion/FP16/completion_workload.json": {
+    "sha256": "e6adf994bb28ba5000760bb87c901fb6b8547c7d7c2cbe89282464559ffc5d9a",
+    "bytes": 1348
+  },
+  "quality_completion/FP16/completion_warmup.jsonl": {
+    "sha256": "b2b48f91b8a35d269cd8186f9bbdb2ccafae453265848fb03654b8505463bea0",
+    "bytes": 1509
+  },
+  "quality_completion/FP16/completion_r01_requests.jsonl": {
+    "sha256": "481b4c54ba03b765af8044dbaf7e0ce995f94319bd3cce4dcc5b666e60edd80c",
+    "bytes": 99606
+  },
+  "quality_completion/FP16/completion_r01_summary.json": {
+    "sha256": "26f016d21a71cce5ee14559a378e4d412a146286f4c0086be477a654ceeeb0d9",
+    "bytes": 696
+  },
+  "quality_completion/FP16/vendor_logs/mindie-llm_589196_20261208200100138.txt": {
+    "sha256": "24719578b62e3fc495735c463cdd41ccb11075e57ae740bbccca14f089861a2f",
+    "bytes": 172
+  },
+  "quality_completion/FP16/vendor_logs/mindie-llm_589228_20261208200100179.txt": {
+    "sha256": "65fc1cc4ac4bef5edb24408e5254bdda7f08592f25bb883eea7dbe489afd19b1",
+    "bytes": 237
+  },
+  "quality_completion/FP16/vendor_logs/mindie-llm_589230_20261208200100179.txt": {
+    "sha256": "99ddefc8a94055c9a674727e84408c55aa33b4c142571c28b9643ddcddb5287b",
+    "bytes": 237
+  },
+  "quality_completion/W8A8/arguments.json": {
+    "sha256": "925b237c073629a48eaf129f504c4a841d9b7c812d6aa719cf23d9292fa36df7",
+    "bytes": 675
+  },
+  "quality_completion/W8A8/runtime_environment.json": {
+    "sha256": "103c2c202adb7096e5001e2b5a26e3eeb6bab796ee8cad614b373c6de39dc7c6",
+    "bytes": 164
+  },
+  "quality_completion/W8A8/mindie.json": {
+    "sha256": "6e40223489bf7cb5b196d3de19da14fec2a63594e3109516fd7f1bf11ba63cd8",
+    "bytes": 4208
+  },
+  "quality_completion/W8A8/status.json": {
+    "sha256": "d9b61841c9a37d67f9cb9f7d3eed8995f84df8895e319d542161c7d4d02518ab",
+    "bytes": 235
+  },
+  "quality_completion/W8A8/npu_memory.txt": {
+    "sha256": "6367144fd42af2b4098e16a75fc9225f034504553c5e964ae66d61e828eea846",
+    "bytes": 206411
+  },
+  "quality_completion/W8A8/host_memory.jsonl": {
+    "sha256": "ccb0ba31879fd01deab90bf7fefe97f96428c9d5af16c138e6b9b93ed172a7cc",
+    "bytes": 18752
+  },
+  "quality_completion/W8A8/mindie.txt": {
+    "sha256": "2f9768420a8f22a4188eda79cc7ee0f526d3aaab3e08019725731f928cabc927",
+    "bytes": 29674
+  },
+  "quality_completion/W8A8/client.txt": {
+    "sha256": "6700b32c189bcafa01bfd30ffe4245eb5283ca6b53e9a871577c244a0eb88dfb",
+    "bytes": 616
+  },
+  "quality_completion/W8A8/completion_workload.json": {
+    "sha256": "a72c0307277481f20649f38f0b876a1ee0d0ba820a98af00e16e396ee3741ba2",
+    "bytes": 1348
+  },
+  "quality_completion/W8A8/completion_warmup.jsonl": {
+    "sha256": "2ea5e209a13979eb75ac025e8296df95bc88652eec9abb11553420eb2034cddc",
+    "bytes": 1501
+  },
+  "quality_completion/W8A8/completion_r01_requests.jsonl": {
+    "sha256": "9893ecd2f322db8a7f086c14ab603d30aff180d53955841d35e1680bb78c40c7",
+    "bytes": 149537
+  },
+  "quality_completion/W8A8/completion_r01_summary.json": {
+    "sha256": "a398a2ab45d95a8cf339a07e12076e851c3738a1343b1763011024aae982327f",
+    "bytes": 698
+  },
+  "quality_completion/W8A8/vendor_logs/mindie-llm_598520_20261208200725722.txt": {
+    "sha256": "b505d0511b262ad625930aa95b9580fae14a02807f9eead9cfd1c2051b256e62",
+    "bytes": 172
+  },
+  "quality_completion/W8A8/vendor_logs/mindie-llm_598553_20261208200726179.txt": {
+    "sha256": "a0712b6244fba3d92492812bdd2c595131ef38fcf7927791d1668f72118f01e4",
+    "bytes": 237
+  },
+  "quality_completion/W8A8/vendor_logs/mindie-llm_598555_20261208200726179.txt": {
+    "sha256": "2e9dae6c78f41a6e283e58ef8032ba876ed2429c63d60685107747ae9169d442",
+    "bytes": 237
+  },
+  "offload-multicard/arguments.json": {
+    "sha256": "115e97ac1ccea7aa1c6c25d8a8462a3ffecc80076b0762071c865cb9318a9813",
+    "bytes": 440
+  },
+  "offload-multicard/npu_memory.txt": {
+    "sha256": "b7f71bc49bafabb3ad4b9f228c5477a2d499332dd4b8ef8c542778846c2e22b8",
+    "bytes": 332751
+  },
+  "offload-multicard/status.json": {
+    "sha256": "c122ac9909d5c36864f1f52806f8f84a20af6760c698eb8e3729ded15752352f",
+    "bytes": 2478
+  },
+  "offload-multicard/reservation.txt": {
+    "sha256": "5a0a2e1fd27c34c8e62635a40b2e2acd1f21882c383a8dff7d31e26605564115",
+    "bytes": 50
+  },
+  "offload-multicard/reservation_ready.json": {
+    "sha256": "ca0208605cfcf97786d166a3dff862803f06db884dfce04693da1b45a6154fd9",
+    "bytes": 351
+  },
+  "offload-multicard/outputs.jsonl": {
+    "sha256": "ce070da0bc4b937cabcab2eca71c71e422fa9774cc6945a2548c48bc0cded655",
+    "bytes": 945
+  },
+  "offload-multicard/process_memory_peaks.json": {
+    "sha256": "15362ca37676083c1fdc899fb9b0095e68b5266ec19222ab4223fe2b718db418",
+    "bytes": 309
+  },
+  "partition-equal/arguments.json": {
+    "sha256": "a60a5fb90f7408e9cfea8578c1fc75d66f78756286112ccaf8e32b590819ca3d",
+    "bytes": 466
+  },
+  "partition-equal/npu_memory.txt": {
+    "sha256": "ec6b4dbd425af8198182b15c314931c87df10a06e04f602565e3d28eaa46389d",
+    "bytes": 18652
+  },
+  "partition-equal/status.json": {
+    "sha256": "c1407fa5473a0ed5386f281e6d76c73d34cd05ff4cabd7314cf8a1a3152e5232",
+    "bytes": 564
+  },
+  "partition-equal/reservation.txt": {
+    "sha256": "28f3912c50a1584f67e625320afc2256f8ca6ef2672357ef907bc3a07b150d7f",
+    "bytes": 50
+  },
+  "partition-equal/reservation_ready.json": {
+    "sha256": "994e09ccbca59fb93f61408b967e9042c505b8e7eee97bd39c1180202152af34",
+    "bytes": 351
+  },
+  "partition-aware/arguments.json": {
+    "sha256": "9f958f8c6608c8206a0e3869bda1b4f0000b3d0ab9582247f65af26391063392",
+    "bytes": 466
+  },
+  "partition-aware/npu_memory.txt": {
+    "sha256": "91f5f6e801de9f65dea04e3a375e13bfa08929af24ceda0d2832585c0ebbfa15",
+    "bytes": 18653
+  },
+  "partition-aware/status.json": {
+    "sha256": "46238b564be9f31d3fd40d0bda1f3406662c7ff18322ef1a7fd6609297901bc4",
+    "bytes": 564
+  },
+  "partition-aware/reservation.txt": {
+    "sha256": "28f3912c50a1584f67e625320afc2256f8ca6ef2672357ef907bc3a07b150d7f",
+    "bytes": 50
+  },
+  "partition-aware/reservation_ready.json": {
+    "sha256": "107caf0587df7e3de5b15b4806e2d59fbb23077137b183a36cc24672e7db0388",
+    "bytes": 351
+  },
+  "partition-v2-equal/arguments.json": {
+    "sha256": "43f923b83d516028314a5dc623f59d92a15efc6711b20bc919293eda27f48c8f",
+    "bytes": 469
+  },
+  "partition-v2-equal/npu_memory.txt": {
+    "sha256": "d5d36cf71dfb423b9dedd879364758e8d9af758a54432f3d503ef12225c67927",
+    "bytes": 31316
+  },
+  "partition-v2-equal/status.json": {
+    "sha256": "1c1a8c8e3496f72661c2edf926f51ede78c9503b433b5001b0fc7c596b29e09a",
+    "bytes": 822
+  },
+  "partition-v2-equal/reservation.txt": {
+    "sha256": "28f3912c50a1584f67e625320afc2256f8ca6ef2672357ef907bc3a07b150d7f",
+    "bytes": 50
+  },
+  "partition-v2-equal/reservation_ready.json": {
+    "sha256": "65c4cd654eed122e1b1aaadcfa8b625438b2978a569dbc271536b6c5bec5b8dd",
+    "bytes": 351
+  },
+  "partition-v2-equal/process_memory_peaks.json": {
+    "sha256": "a58609028d57e1edbcca397ec4e4f130463316c9ba91cb72e0d00535bb7fb944",
+    "bytes": 277
+  },
+  "partition-v2-aware/arguments.json": {
+    "sha256": "1d54923d7c66cfcca633da44188f4b55ed019a0e0c81b97760bea80211fb6831",
+    "bytes": 469
+  },
+  "partition-v2-aware/npu_memory.txt": {
+    "sha256": "3c68565343f80d35cb549a496f1cba9383e9af20c6031fcebfbe8612f65362db",
+    "bytes": 161843
+  },
+  "partition-v2-aware/status.json": {
+    "sha256": "3d7b7615406e03cf260e0893268dff765583671a472c16acb7fda9b5ecf3a3bd",
+    "bytes": 2304
+  },
+  "partition-v2-aware/reservation.txt": {
+    "sha256": "1803f3fb33a558900c865d25d3df52e16df533cec05c1212084857070dffb4e6",
+    "bytes": 50
+  },
+  "partition-v2-aware/reservation_ready.json": {
+    "sha256": "385c55828099ef45dc3be4a2d33b45e71e193d3fa38116c9aaf0ca433c307d37",
+    "bytes": 351
+  },
+  "partition-v2-aware/outputs.jsonl": {
+    "sha256": "c84e2091ee2d15cc6fdfa474184a28998f470bdcb65a96116a35660b20f92f97",
+    "bytes": 564
+  },
+  "partition-v2-aware/process_memory_peaks.json": {
+    "sha256": "d8822a87b7c172acf5d5c1a53548417cc2ceae910835b29ab513a9e6ebbee9ca",
+    "bytes": 309
+  },
+  "offload-paired-baseline/arguments.json": {
+    "sha256": "77baf39af5961e5cd01f542c4282bd068d17ff19f1627173ad9d55ea08218ff6",
+    "bytes": 470
+  },
+  "offload-paired-baseline/npu_memory.txt": {
+    "sha256": "5bb2c5149ec48f6df549a346fe7c5064a59870d8ca6421ac70302106efe2da20",
+    "bytes": 35329
+  },
+  "offload-paired-baseline/status.json": {
+    "sha256": "9c00818c7c17f3ba265b7a08eb931945c827c0d02db1f4508ef0167372b85814",
+    "bytes": 824
+  },
+  "offload-paired-baseline/reservation.txt": {
+    "sha256": "5a0a2e1fd27c34c8e62635a40b2e2acd1f21882c383a8dff7d31e26605564115",
+    "bytes": 50
+  },
+  "offload-paired-baseline/reservation_ready.json": {
+    "sha256": "edc6ee532c39f65ed854b958cbbb79c7b13717ce8c0bf2bdab639f12bccaf545",
+    "bytes": 351
+  },
+  "offload-paired-optimized/arguments.json": {
+    "sha256": "da81f073492cbc775960ce6983de7df29d5d325fcce945098154f01753145548",
+    "bytes": 470
+  },
+  "offload-paired-optimized/npu_memory.txt": {
+    "sha256": "cee407c5d2b6cfb32b08d9152c48aa9d3ce66a9522c29b84235914c5fa37ad17",
+    "bytes": 129483
+  },
+  "offload-paired-optimized/status.json": {
+    "sha256": "a190001461b973db98a975974a021825e7f45c614a9d68b7bd8caf44cb8df10e",
+    "bytes": 2354
+  },
+  "offload-paired-optimized/reservation.txt": {
+    "sha256": "5a0a2e1fd27c34c8e62635a40b2e2acd1f21882c383a8dff7d31e26605564115",
+    "bytes": 50
+  },
+  "offload-paired-optimized/reservation_ready.json": {
+    "sha256": "a9b8f66a6c6cf688105b7424638f5baafeec9e787ab72471a43148200f983b21",
+    "bytes": 351
+  },
+  "offload-paired-optimized/outputs.jsonl": {
+    "sha256": "d40f96064804c55119aac134cef7356e7be8b64a137d5898ccdf19eb9172b170",
+    "bytes": 562
+  }
+}

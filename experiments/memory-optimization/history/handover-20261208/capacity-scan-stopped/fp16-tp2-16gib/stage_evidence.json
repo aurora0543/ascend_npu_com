@@ -1,0 +1,9 @@
+{
+  "phase": "unknown",
+  "sources": [
+    "vendor_logs/mindie-llmmodels_430931_20261208190501393.txt",
+    "vendor_logs/mindie-llmmodels_430933_20261208190501249.txt",
+    "vendor_logs/mindie-llm_430931_20261208190451179.txt",
+    "vendor_logs/mindie-llm_430933_20261208190451179.txt"
+  ]
+}

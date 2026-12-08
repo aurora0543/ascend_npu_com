@@ -1,0 +1,87 @@
+{
+  "status": "stopped_after_first_completed_request",
+  "backend": "Transformers layer-wise sequential device map; not tensor parallel",
+  "layer_counts": {
+    "0": 11,
+    "1": 17,
+    "cpu": 20
+  },
+  "complete_requests": 2,
+  "outputs": [
+    {
+      "id": 0,
+      "prompt": "Return only the numeric answer to 2 + 3.",
+      "reference_answer": null,
+      "input_tokens": 17,
+      "output_tokens": 16,
+      "output_ids": [
+        40,
+        1184,
+        311,
+        11047,
+        279,
+        2629,
+        315,
+        220,
+        17,
+        323,
+        220,
+        18,
+        382,
+        5338,
+        11,
+        358
+      ],
+      "content": "I need to calculate the sum of 2 and 3.\n\nFirst, I",
+      "e2e_ms": 186952.30939984322,
+      "ttft_ms": 7645.839939825237,
+      "tpot_ms": 11953.639316000044,
+      "npu_peak_allocated_bytes": {
+        "0": 9217448960,
+        "1": 9416331776
+      },
+      "success": true
+    },
+    {
+      "id": 1,
+      "prompt": "Complete: The capital city of France is",
+      "reference_answer": null,
+      "input_tokens": 13,
+      "output_tokens": 16,
+      "output_ids": [
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        279,
+        6722,
+        3283,
+        315,
+        9625,
+        13,
+        88190,
+        11
+      ],
+      "content": "Okay, so I need to figure out the capital city of France. Hmm,",
+      "e2e_ms": 238335.31923033297,
+      "ttft_ms": 112756.4474195242,
+      "tpot_ms": 8371.83275272449,
+      "npu_peak_allocated_bytes": {
+        "0": 9217448960,
+        "1": 9416331776
+      },
+      "success": true
+    }
+  ],
+  "limitations": [
+    "not a completed task answer",
+    "no HTTP serving integration",
+    "sequential layer execution, not tensor parallel",
+    "no asynchronous weight prefetch or double buffering implemented",
+    "baseline TP2 capacity evidence uses another backend, not a fair performance comparison"
+  ]
+}

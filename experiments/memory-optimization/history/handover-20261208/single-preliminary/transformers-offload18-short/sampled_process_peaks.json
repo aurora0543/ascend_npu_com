@@ -1,0 +1,9 @@
+{
+  "peaks_MiB": {
+    "368105": 16877,
+    "366875": 20468
+  },
+  "model_pid": 366875,
+  "reservation_pid": 368105,
+  "pid_evidence": "operator ps snapshot and npu-smi during run; separate model and reservation Python processes"
+}

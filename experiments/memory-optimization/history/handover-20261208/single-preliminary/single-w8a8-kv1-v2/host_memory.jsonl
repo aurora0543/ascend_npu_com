@@ -1,0 +1,5 @@
+{"unix": 1796723259.5656502, "memory.usage_in_bytes": "4945063936", "memory.failcnt": "58413752", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796723275.4853683, "memory.usage_in_bytes": "10761211904", "memory.failcnt": "58413752", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796723276.3587143, "memory.usage_in_bytes": "11161268224", "memory.failcnt": "58413752", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796723279.2253833, "memory.usage_in_bytes": "11160350720", "memory.failcnt": "58413752", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}
+{"unix": 1796723282.092345, "memory.usage_in_bytes": "11084812288", "memory.failcnt": "58413752", "memory.oom_control": "oom_kill_disable 0\nunder_oom 0\noom_kill 1\noom_kill_local 1"}

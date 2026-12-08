@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "started_unix": 1796723410.3857138,
+  "updated_unix": 1796723636.5463607,
+  "reservation": [
+    {
+      "device": 0,
+      "total_bytes": 46429265920,
+      "free_before_bytes": 45230370816,
+      "reserved_tensor_bytes": 19461570560,
+      "free_after_bytes": 25684656128
+    }
+  ],
+  "ready_unix": 1796723496.277355,
+  "client_exit_code": 0,
+  "finished_unix": 1796723636.5463586
+}

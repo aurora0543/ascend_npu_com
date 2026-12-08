@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "started_unix": 1796728056.5607345,
+  "updated_unix": 1796728190.8780122,
+  "reservation": [
+    {
+      "device": 0,
+      "total_bytes": 46429265920,
+      "free_before_bytes": 43289509888,
+      "reserved_tensor_bytes": 26111639552,
+      "free_after_bytes": 17069883392
+    },
+    {
+      "device": 1,
+      "total_bytes": 45815480320,
+      "free_before_bytes": 44789112832,
+      "reserved_tensor_bytes": 27611103232,
+      "free_after_bytes": 17062998016
+    }
+  ],
+  "stage": "inference_completed",
+  "ready_unix": 1796728163.2017748,
+  "client_exit_code": 0,
+  "finished_unix": 1796728190.87801
+}

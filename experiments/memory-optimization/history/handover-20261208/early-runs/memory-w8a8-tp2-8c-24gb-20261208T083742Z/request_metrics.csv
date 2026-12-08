@@ -1,0 +1,9 @@
+id,success,output_tokens,ttft_ms,tpot_ms,ttft_pass,tpot_pass,both_pass
+0,True,64,665.9105,89.00531539707146,True,True,True
+1,True,64,664.2619,89.02676651698219,True,True,True
+2,True,64,663.2553,89.02078048577877,True,True,True
+3,True,64,1290.8492,79.06473269069743,True,True,True
+4,True,64,1287.3305,79.0471865047415,True,True,True
+5,True,64,1285.2115,79.06662190487083,True,True,True
+6,True,64,1284.1619,79.04879524391283,True,True,True
+7,True,64,1283.4435,79.05305365173021,True,True,True

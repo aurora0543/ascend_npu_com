@@ -1,0 +1,2 @@
+NPU0: reserved 29.13 GiB
+NPU1: reserved 28.71 GiB

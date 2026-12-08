@@ -1,0 +1,19 @@
+[ERROR] RUNTIME(413906,python3.11):2026-12-08-18:46:15.690.928 [npu_driver_mem.cc:1024]414144 DevMemAllocManaged:[drv api] halMemAlloc failed:size=32(bytes), type=17, moduleId=3, drvFlag=216172782156776449, drvRetCode=6, device_id=1, ErrCode=207001, desc=[driver error:out of memory], InnerCode=0x7020016
+[ERROR] RUNTIME(413906,python3.11):2026-12-08-18:46:15.690.935 [npu_driver.cc:238]414144 RtLogErrorLevelControl:DevMemAllocManaged failed: device_id=1, type=17, size=32(bytes), drvRetCode=117571606!
+[ERROR] ASCENDCL(413906,python3.11):2026-12-08-18:46:15.690.945 [memory.cpp:245]414144 aclrtMallocInnerWithCfg:alloc memory failed, runtime result = 207001
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.690.986 [adapter_rts.cc:614] [414144][Malloc][Mem] rtMalloc failed, Reason: out of memory, return[207001], para: devPtrAddr[(nil)], size[32 Byte].
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.690.992 [mem_device.cc:64] [414144][DeviceMem][Alloc]rt_malloc error, ptr is nullptr, ret[24], size[32 Byte]
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.690.997 [hccl_alg.cc:97] [414144][Init]call trace: hcclRet -> 24
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.691.013 [hccl_alg.cc:42] [414144][Init]call trace: hcclRet -> 24
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.691.017 [hccl_communicator_host.cc:1209] [414144][InitPara]call trace: hcclRet -> 24
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.691.033 [hccl_communicator_host.cc:378] [414144][HcclCommunicator][Init]errNo[0x0000000005000018] collectiveid[hccl-413906-0-1796726775-hccl_world_group] parameter initialization failed
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.691.038 [hccl_comm.cc:134] [414144][HcclComm][Init]errNo[0x0000000005000018] hccl initialize failed
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.691.043 [op_base.cc:1518] [414144][InitCommRootInfo]errNo[0x0000000005000018] hcclComm init error
+[ERROR] HCCP(413906,python3.11):2026-12-08-18:46:15.691.079 [rs_socket.c:2338]tid:414144,RsPeerGetIfnum : param error, gRsCb is NULL
+[ERROR] HCCP(413906,python3.11):2026-12-08-18:46:15.691.083 [ra_peer.c:1104]tid:414144,RaPeerGetIfnum : [get][ra_peer_ifnum]rs_peer_get_ifnum failed(-22)
+[ERROR] HCCP(413906,python3.11):2026-12-08-18:46:15.691.092 [ra_host.c:1735]tid:414144,RaGetIfnum : [get][ra_ifnum]ra_peer_get_ifnum failed, ret(-22)
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.691.096 [adapter_hccp.cc:1702] [414144][Get][IfNum]errNo[0x000000000500000b] ra get if num fail. ret[128303], num[0]
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.691.100 [adapter_hccp.cc:1574] [414144][hrtGetHostIf]call trace: hcclRet -> 11
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.691.103 [sal.cc:370] [414144][GetLocalHostIP]call trace: hcclRet -> 11
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.691.106 [op_base.cc:1637] [414144][InitCommRootInfo]Init failed, return[0x0000000005000018], rankNum[2], rank[1], rootInfo identifier[179.137.56.216%eth0_60000_2_1796726774931365], server[0.0.0.0], logicDevId[1]
+[ERROR] HCCL(413906,python3.11):2026-12-08-18:46:15.691.156 [op_base.cc:3165] [414144][HcclCommDestroy] comm is not exist, comm=0xfffbb340af90, group=179.137.56.216%eth0_60000_2_1796726774931365, deviceLogicId=1

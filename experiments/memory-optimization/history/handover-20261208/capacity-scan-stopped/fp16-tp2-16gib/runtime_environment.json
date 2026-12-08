@@ -1,0 +1,7 @@
+{
+  "HCCL_BUFFSIZE": "120",
+  "NPU_MEMORY_FRACTION": null,
+  "PYTORCH_NPU_ALLOC_CONF": "expandable_segments:False",
+  "ASCEND_SLOG_PRINT_TO_STDOUT": "0",
+  "TE_PARALLEL_COMPILER": null
+}

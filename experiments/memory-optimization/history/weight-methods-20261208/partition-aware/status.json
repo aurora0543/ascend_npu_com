@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "started_unix": 1796730578.3330796,
+  "reservation": [
+    {
+      "device": 0,
+      "total_bytes": 46429265920,
+      "free_before_bytes": 45233582080,
+      "reserved_tensor_bytes": 34498150400,
+      "free_after_bytes": 10591563776
+    },
+    {
+      "device": 1,
+      "total_bytes": 45815480320,
+      "free_before_bytes": 44785512448,
+      "reserved_tensor_bytes": 15795748864,
+      "free_after_bytes": 28921909248
+    }
+  ],
+  "error": "RuntimeError('Invalid physical HBM reservation')",
+  "finished_unix": 1796730602.8541949
+}

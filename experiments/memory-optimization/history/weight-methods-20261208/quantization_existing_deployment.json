@@ -1,0 +1,84 @@
+{
+  "scope": "reuse one paired existing TP2 trial, no new capacity sweep",
+  "conditions": {
+    "devices": [
+      0,
+      1
+    ],
+    "tp": 2,
+    "capacities_gib": [
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0,
+      24.0
+    ],
+    "HCCL_BUFFSIZE": "120",
+    "kv_gib": 1,
+    "batch": 4,
+    "input_tokens": 256,
+    "output_tokens": 64,
+    "requests": 8,
+    "concurrency": 4,
+    "note": "identical configuration; capacities are reservation targets, actual per-card free bytes recorded"
+  },
+  "trials": [
+    {
+      "model": "fp16",
+      "target_free_gib": 16.0,
+      "status": "failed",
+      "error": "RuntimeError('Service exited before ready: -6')",
+      "trial": "results/memory-capacity-scan/fp16-tp2-16gib",
+      "actual_free_gib": [
+        15.89699935913086,
+        15.892536163330078
+      ],
+      "service_ready": false,
+      "inference_completed": false,
+      "classification": "initialization_failed_or_timeout"
+    },
+    {
+      "model": "w8a8",
+      "target_free_gib": 16.0,
+      "status": "complete",
+      "error": null,
+      "trial": "results/memory-capacity-scan/w8a8-tp2-16gib",
+      "actual_free_gib": [
+        15.897567749023438,
+        15.891155242919922
+      ],
+      "service_ready": true,
+      "inference_completed": true,
+      "classification": "inference_completed",
+      "metrics": {
+        "requests": 8,
+        "success": 8,
+        "duration_s": 9.642866659909487,
+        "concurrency": 4,
+        "requests_per_s": 0.8296288108245077,
+        "successful_output_tokens_per_s": 53.09624389276849,
+        "ttft_ms": {
+          "mean": 355.6827976135537,
+          "p50": 356.27360502257943,
+          "p95": 483.99070855230093,
+          "p99": 484.6434135362506
+        },
+        "tpot_ms": {
+          "mean": 70.84245987731727,
+          "p50": 70.83582309710364,
+          "p95": 72.57349869857232,
+          "p99": 72.57836220579016
+        },
+        "e2e_ms": {
+          "mean": 4818.757769884542,
+          "p50": 4818.901254795492,
+          "p95": 4839.241138473153,
+          "p99": 4839.26601909101
+        },
+        "note": "raw metrics only; no performance thresholds applied during collection"
+      }
+    }
+  ],
+  "strict_limitation": "FP16 at this point fails initialization rather than weight loading. Lower-capacity FP16 loading OOM is separate evidence, not interchangeable."
+}

@@ -1,0 +1,23 @@
+{
+  "status": "failed",
+  "started_unix": 1796726695.447928,
+  "updated_unix": 1796726796.8615992,
+  "reservation": [
+    {
+      "device": 0,
+      "total_bytes": 46429265920,
+      "free_before_bytes": 43289260032,
+      "reserved_tensor_bytes": 29330767872,
+      "free_after_bytes": 13835366400
+    },
+    {
+      "device": 1,
+      "total_bytes": 45815480320,
+      "free_before_bytes": 44791111680,
+      "reserved_tensor_bytes": 30834425856,
+      "free_after_bytes": 13826797568
+    }
+  ],
+  "error": "RuntimeError('Service exited before ready: -6')",
+  "finished_unix": 1796726796.8611848
+}

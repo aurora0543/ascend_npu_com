@@ -1,0 +1,1 @@
+{"action":"terminated failed startup after allocator OOM was observed", "reason":"avoid waiting for startup timeout after confirmed capacity failure", "evidence":"mindie.log contains NPU out of memory: 272 MiB request, 198.30 MiB free, 23.14 GiB allocated"}

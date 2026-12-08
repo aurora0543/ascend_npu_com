@@ -1,0 +1,21 @@
+{
+  "model": "models/DeepSeek-R1-Distill-Qwen-14B-FP16",
+  "result": "results/memory-dual-verified/fp16-quality-reference",
+  "devices": "0,1",
+  "available_gib": 0.0,
+  "kv_gib": 1,
+  "cpu_kv_gib": 0,
+  "preempt": 0,
+  "batch": 4,
+  "prefill_tokens": 512,
+  "input_cap": 384,
+  "seq_cap": 1536,
+  "output_tokens": 1024,
+  "prefix_cache": false,
+  "port": 1025,
+  "startup_timeout": 360,
+  "client_args": [
+    "--plan",
+    "/workspace/communication_optimization/results/memory-dual-verified/fp16_quality_plan.json"
+  ]
+}

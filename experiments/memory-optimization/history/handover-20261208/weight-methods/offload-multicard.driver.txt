@@ -1,0 +1,53 @@
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:16<00:49, 16.47s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:30<00:29, 14.97s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:54<00:19, 19.02s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:03<00:00, 15.26s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:03<00:00, 15.93s/it]
+Some parameters are on the meta device because they were offloaded to the cpu.
+{"status": "ready", "started_unix": 1796729764.2647877, "reservation": [{"device": 0, "total_bytes": 46429265920, "free_before_bytes": 45234462720, "reserved_tensor_bytes": 31276924928, "free_after_bytes": 13826252800}, {"device": 1, "total_bytes": 45815480320, "free_before_bytes": 44787466240, "reserved_tensor_bytes": 30830231552, "free_after_bytes": 13831249920}], "active_npu_devices": [0, 1], "load_seconds": 88.1782305398956, "device_map": {"model.embed_tokens": "0", "model.layers.0": "0", "model.layers.1": "0", "model.layers.2": "0", "model.layers.3": "0", "model.layers.4": "0", "model.layers.5": "0", "model.layers.6": "0", "model.layers.7": "0", "model.layers.8": "0", "model.layers.9": "0", "model.layers.10": "0", "model.layers.11": "1", "model.layers.12": "1", "model.layers.13": "1", "model.layers.14": "1", "model.layers.15": "1", "model.layers.16": "1", "model.layers.17": "1", "model.layers.18": "1", "model.layers.19": "1", "model.layers.20": "1", "model.layers.21": "1", "model.layers.22": "1", "model.layers.23": "1", "model.layers.24": "1", "model.layers.25": "1", "model.layers.26": "1", "model.layers.27": "1", "model.layers.28": "cpu", "model.layers.29": "cpu", "model.layers.30": "cpu", "model.layers.31": "cpu", "model.layers.32": "cpu", "model.layers.33": "cpu", "model.layers.34": "cpu", "model.layers.35": "cpu", "model.layers.36": "cpu", "model.layers.37": "cpu", "model.layers.38": "cpu", "model.layers.39": "cpu", "model.layers.40": "cpu", "model.layers.41": "cpu", "model.layers.42": "cpu", "model.layers.43": "cpu", "model.layers.44": "cpu", "model.layers.45": "cpu", "model.layers.46": "cpu", "model.layers.47": "cpu", "model.norm": "cpu", "model.rotary_emb": "cpu", "lm_head": "cpu"}, "backend_execution": "Transformers layer-wise sequential device map; not tensor parallel", "parameter_devices": {"0": 7613044736, "1": 9359132672}, "cpu_meta_parameter_count": 6283944960}
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+...[W1208 19:38:37.160479830 AddKernelNpu.cpp:82] Warning: The oprator of add is executed, Currently High Accuracy but Low Performance OP with 64-bit has been used, Please Do Some Cast at Python Functions with 32-bit for Better Performance! (function operator())
+.WARMUP COMPLETE
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+.TOKEN 1 at 1796729939.9670925
+TOKEN 2 at 1796729942.1536036
+.TOKEN 3 at 1796729948.1648016
+TOKEN 4 at 1796729954.105293
+.TOKEN 5 at 1796729960.0290766
+TOKEN 6 at 1796729966.02763
+.TOKEN 7 at 1796729971.9209533
+TOKEN 8 at 1796729977.9387953
+.TOKEN 9 at 1796729983.8628516
+TOKEN 10 at 1796729989.9386134
+.TOKEN 11 at 1796729995.9711645
+.TOKEN 12 at 1796730001.9970064
+..TOKEN 13 at 1796730027.6846194
+...TOKEN 14 at 1796730057.8470585
+...TOKEN 15 at 1796730087.9621916
+...TOKEN 16 at 1796730119.2705863
+{"id": 0, "prompt": "Return only the numeric answer to 2 + 3.", "reference_answer": null, "input_tokens": 17, "output_tokens": 16, "output_ids": [40, 1184, 311, 11047, 279, 2629, 315, 220, 17, 323, 220, 18, 382, 5338, 11, 358], "content": "I need to calculate the sum of 2 and 3.\n\nFirst, I", "e2e_ms": 186952.30939984322, "ttft_ms": 7645.839939825237, "tpot_ms": 11953.639316000044, "npu_peak_allocated_bytes": {"0": 9217448960, "1": 9416331776}, "success": true}
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+............TOKEN 1 at 1796730232.031637
+...TOKEN 2 at 1796730261.4663906
+..TOKEN 3 at 1796730290.7293382
+...TOKEN 4 at 1796730319.9023387
+..TOKEN 5 at 1796730333.4320376
+TOKEN 6 at 1796730335.6989706
+TOKEN 7 at 1796730337.9248557
+TOKEN 8 at 1796730340.1000621
+TOKEN 9 at 1796730342.2903945
+TOKEN 10 at 1796730344.4590783
+TOKEN 11 at 1796730346.6144788
+TOKEN 12 at 1796730348.8511405
+TOKEN 13 at 1796730351.071265
+TOKEN 14 at 1796730353.246647
+TOKEN 15 at 1796730355.4465277
+TOKEN 16 at 1796730357.609084
+{"id": 1, "prompt": "Complete: The capital city of France is", "reference_answer": null, "input_tokens": 13, "output_tokens": 16, "output_ids": [32313, 11, 773, 358, 1184, 311, 7071, 700, 279, 6722, 3283, 315, 9625, 13, 88190, 11], "content": "Okay, so I need to figure out the capital city of France. Hmm,", "e2e_ms": 238335.31923033297, "ttft_ms": 112756.4474195242, "tpot_ms": 8371.83275272449, "npu_peak_allocated_bytes": {"0": 9217448960, "1": 9416331776}, "success": true}

@@ -7,8 +7,8 @@
     {"id": "baseline-single", "devices": [0], "world_size": 1, "status": "measured", "archive": "history/20261208T064614Z/baseline-single"},
     {"id": "prefix-cache-tp2", "devices": [0, 1], "world_size": 2, "status": "measured", "archive": "history/20261208T065309Z/prefix-cache-tp2"},
     {"id": "dynamic-batch-tp2", "devices": [0, 1], "world_size": 2, "status": "measured", "archive": "history/20261208T065756Z/dynamic-batch-tp2"},
-    {"id": "kv-cache-int8", "status": "prerequisite", "requires": "Convert and validate a Qwen2-compatible checkpoint with quantization_config.kv_quant_type=C8"},
-    {"id": "weight-int8", "status": "prerequisite", "requires": "Run supported Qwen2 W8A8 conversion, verify checkpoint loading, then measure quality and service metrics"},
+    {"id": "kv-cache-int8", "status": "failed_compatibility", "archive": "history/20261208T083211Z/w8a8-tp2-8c-24gb", "reason": "Converted W8A8+C8 checkpoint; MindIE 3.1.0 ATB load fails in register_layer_kvquant"},
+    {"id": "weight-int8", "status": "measured", "format": "W8A8; lm_head, embedding and mlp.down_proj retained in float", "profiles": ["8c", "16c", "24c"], "quality_status": "not_measured"},
     {"id": "paged-attention-ab", "status": "no_runtime_toggle", "requires": "Find a supported non-paged backend/control; cacheBlockSize only changes block size"},
     {"id": "cpu-npu-offload", "status": "unverified", "requires": "Confirm a supported weight offload implementation; cpuMemSize/npuMemSize alone are memory budgets"}
   ],

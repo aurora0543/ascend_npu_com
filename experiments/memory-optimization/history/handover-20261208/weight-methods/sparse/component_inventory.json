@@ -1,0 +1,22 @@
+{
+  "/usr/local/Ascend/atb-models/atb_llm/utils/quantize/w16a16sc.py": {
+    "exists": true,
+    "bytes": 1065,
+    "sha256": "4c59f4506b4c1cd9de1f760db2fd117d993a0ae7c688c49457fc44d06475b6d1"
+  },
+  "/usr/local/Ascend/atb-models/examples/convert/model_slim/sparse_compressor.py": {
+    "exists": true,
+    "bytes": 6432,
+    "sha256": "8c1a6dd5838c3c019f4d07654da15d7615618b1584e25e04400f13fd85fffff0"
+  },
+  "/usr/local/lib/python3.11/site-packages/msmodelslim/pytorch/weight_compression/compress_graph/build/compress_excutor": {
+    "exists": true,
+    "bytes": 20465360,
+    "sha256": "b536f0ed2c6d1fdd3e4ddd540d6f073ba8af9a906927133a1770deab86afff9b"
+  },
+  "/usr/local/lib/python3.11/site-packages/msmodelslim/lab_practice/qwen3/qwen3-32b-dense-w16a16s.yaml": {
+    "exists": true,
+    "bytes": 439,
+    "sha256": "5782e1319bf4f07627e2933aa1a9502e602e6c7196f0eaa7d3a1587cf3035131"
+  }
+}

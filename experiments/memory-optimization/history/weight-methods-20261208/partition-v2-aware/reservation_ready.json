@@ -1,0 +1,16 @@
+[
+  {
+    "device": 0,
+    "total_bytes": 46429265920,
+    "free_before_bytes": 45237202944,
+    "reserved_tensor_bytes": 34500247552,
+    "free_after_bytes": 10594697216
+  },
+  {
+    "device": 1,
+    "total_bytes": 45815480320,
+    "free_before_bytes": 44791218176,
+    "reserved_tensor_bytes": 15802040320,
+    "free_after_bytes": 28918951936
+  }
+]

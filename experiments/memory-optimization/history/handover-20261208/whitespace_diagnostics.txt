@@ -1,0 +1,419 @@
+experiments/memory-optimization/RESEARCH.md:82: new blank line at EOF.
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/logs/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.out:20: trailing whitespace.
++
+Pid:      262265 | Post:         16 | Received:     16 | Failed:        0 | Post Time:0.82s | Receive Time:7.52s: 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,6745.2867 ms,6744.6646 ms,6754.8654 ms,16
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,1094.8088 ms,1083.1123 ms,1426.136 ms,16
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,89.6901 ms,89.8905 ms,97.8277 ms,16
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,88.2286 ms,75.7243 ms,79.4647 ms,16
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.4375,153.0,154.0,16
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,64.0,64.0,64.0,16
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,9.4881 token/s,9.489 token/s,9.4982 token/s,16
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:471: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:483: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:631: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:680: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:763: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:849: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:952: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:966: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1045: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1080: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1154: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1187: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1263: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1320: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1378: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1438: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1474: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1650: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1662: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1773: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1861: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-16c-24gb/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1963: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/logs/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.out:20: trailing whitespace.
++
+Pid:      254171 | Post:          8 | Received:      8 | Failed:        0 | Post Time:0.80s | Receive Time:6.30s: 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,5555.3672 ms,5555.0757 ms,5560.5462 ms,8
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,601.9299 ms,602.5369 ms,737.0118 ms,8
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,78.626 ms,78.6262 ms,80.8148 ms,8
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,77.3486 ms,71.1683 ms,72.3582 ms,8
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.0,153.0,153.0,8
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,64.0,64.0,64.0,8
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,11.5204 token/s,11.521 token/s,11.5285 token/s,8
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:471: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:483: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:631: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:680: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:763: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:849: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:952: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:966: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1045: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1080: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1154: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1187: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1263: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1320: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1378: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1438: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1474: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1650: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1662: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1773: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1861: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T081119Z/w8a8-tp2-8c-24gb/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1963: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/logs/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.out:20: trailing whitespace.
++
+Pid:      282568 | Post:          8 | Received:      8 | Failed:        0 | Post Time:0.85s | Receive Time:7.05s: 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,6268.9274 ms,6269.4339 ms,6273.1414 ms,8
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,1053.053 ms,1283.8027 ms,1289.6177 ms,8
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,82.7917 ms,79.0657 ms,89.0247 ms,8
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,81.442 ms,70.4791 ms,72.3595 ms,8
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.0,153.0,153.0,8
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,64.0,64.0,64.0,8
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,10.2091 token/s,10.2082 token/s,10.2172 token/s,8
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:471: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:483: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:631: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:680: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:763: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:849: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:952: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:966: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1045: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1080: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1154: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1187: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1263: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1320: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1378: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1438: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1474: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1650: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1662: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1773: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1861: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084139Z/w8a8-prefix-cache-tp2-8c-24gb/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1963: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/logs/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.out:20: trailing whitespace.
++
+Pid:      290709 | Post:         24 | Received:     24 | Failed:        0 | Post Time:0.92s | Receive Time:8.13s: 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,7246.705 ms,7247.4508 ms,7256.9812 ms,24
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,1222.2647 ms,1083.4189 ms,1765.1363 ms,24
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,95.626 ms,97.9451 ms,105.8153 ms,24
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,94.0362 ms,78.6142 ms,80.258 ms,24
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.625,154.0,154.0,24
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,64.0,64.0,64.0,24
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,8.8316 token/s,8.8306 token/s,8.8457 token/s,24
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:471: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:483: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:631: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:680: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:763: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:849: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:952: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:966: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1045: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1080: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1154: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1187: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1263: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1320: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1378: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1438: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1474: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1650: trailing whitespace.
++  
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1662: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1773: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1861: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/20261208T084720Z/w8a8-dynamic-batch-tp2-24c-24gb/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_rps_distribution_plot_with_actual_rps.html:1963: trailing whitespace.
++  return ((p > max(a, b)) || 
+experiments/memory-optimization/history/capacity-scan-stopped-20261208/fp16-tp2-16gib/vendor_logs/mindie-llm_430931_20261208190451179.txt:51: new blank line at EOF.
+experiments/memory-optimization/history/capacity-scan-stopped-20261208/fp16-tp2-16gib/vendor_logs/mindie-llm_430933_20261208190451179.txt:49: new blank line at EOF.
+experiments/memory-optimization/history/handover-20261208/capacity-scan-stopped/fp16-tp2-16gib/vendor_logs/mindie-llm_430931_20261208190451179.txt:51: new blank line at EOF.
+experiments/memory-optimization/history/handover-20261208/capacity-scan-stopped/fp16-tp2-16gib/vendor_logs/mindie-llm_430933_20261208190451179.txt:49: new blank line at EOF.
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench.txt:10: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench.txt:17: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench.txt:39: trailing whitespace.
++12/08 14:50:59 - AISBench - INFO - Performance Results of task: mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset: 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,143136.7178 ms,141843.4176 ms,147719.2227 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,3921.6635 ms,3550.5062 ms,6733.1574 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,1096.1815 ms,1094.7736 ms,1111.6321 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,1087.594 ms,1062.8209 ms,1246.5482 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.82,154.0,154.0,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,128.0,128.0,128.0,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-baseline-single-20261208T064614Z/ais_bench/20261208_144828/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,0.8945 token/s,0.9024 token/s,0.9069 token/s,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench.txt:10: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench.txt:17: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench.txt:39: trailing whitespace.
++12/08 15:00:49 - AISBench - INFO - Performance Results of task: mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset: 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench/20261208_150026/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench/20261208_150026/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,20477.9621 ms,20480.5356 ms,20504.9845 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench/20261208_150026/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,2588.4205 ms,2541.1342 ms,4298.7111 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench/20261208_150026/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,140.8625 ms,141.2777 ms,156.6397 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench/20261208_150026/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,139.703 ms,123.2929 ms,129.714 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench/20261208_150026/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.82,154.0,154.0,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench/20261208_150026/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,128.0,128.0,128.0,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-dynamic-batch-tp2-20261208T065756Z/ais_bench/20261208_150026/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,6.2506 token/s,6.2498 token/s,6.261 token/s,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench.txt:10: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench.txt:17: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench.txt:39: trailing whitespace.
++12/08 14:56:48 - AISBench - INFO - Performance Results of task: mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset: 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,78945.8715 ms,78213.782 ms,81491.897 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,2088.0296 ms,2118.5867 ms,2550.0925 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,605.1799 ms,599.3975 ms,621.6308 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,600.4252 ms,592.5708 ms,694.2794 ms,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.82,154.0,154.0,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,128.0,128.0,128.0,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-prefix-cache-tp2-20261208T065309Z/ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,1.6219 token/s,1.6366 token/s,1.6444 token/s,50
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench.txt:10: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench.txt:17: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench.txt:39: trailing whitespace.
++12/08 16:10:41 - AISBench - INFO - Performance Results of task: mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset: 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,6745.2867 ms,6744.6646 ms,6754.8654 ms,16
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,1094.8088 ms,1083.1123 ms,1426.136 ms,16
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,89.6901 ms,89.8905 ms,97.8277 ms,16
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,88.2286 ms,75.7243 ms,79.4647 ms,16
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.4375,153.0,154.0,16
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,64.0,64.0,64.0,16
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-16c-24gb-20261208T080727Z/ais_bench/20261208_161031/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,9.4881 token/s,9.489 token/s,9.4982 token/s,16
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench.txt:10: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench.txt:17: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench.txt:39: trailing whitespace.
++12/08 16:46:39 - AISBench - INFO - Performance Results of task: mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset: 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,7246.705 ms,7247.4508 ms,7256.9812 ms,24
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,1222.2647 ms,1083.4189 ms,1765.1363 ms,24
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,95.626 ms,97.9451 ms,105.8153 ms,24
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,94.0362 ms,78.6142 ms,80.258 ms,24
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.625,154.0,154.0,24
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,64.0,64.0,64.0,24
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-24c-24gb-20261208T084323Z/ais_bench/20261208_164629/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,8.8316 token/s,8.8306 token/s,8.8457 token/s,24
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench.txt:10: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench.txt:17: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench.txt:39: trailing whitespace.
++12/08 16:04:57 - AISBench - INFO - Performance Results of task: mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset: 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,5555.3672 ms,5555.0757 ms,5560.5462 ms,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,601.9299 ms,602.5369 ms,737.0118 ms,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,78.626 ms,78.6262 ms,80.8148 ms,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,77.3486 ms,71.1683 ms,72.3582 ms,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.0,153.0,153.0,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,64.0,64.0,64.0,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T080129Z/ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,11.5204 token/s,11.521 token/s,11.5285 token/s,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench.txt:10: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench.txt:17: trailing whitespace.
++Launch OpenICLPerf[mindie-deepseek_r1_distill_qwen_14b-tp2/fixed-50-stream-requests] on CPU 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench.txt:39: trailing whitespace.
++12/08 16:41:00 - AISBench - INFO - Performance Results of task: mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset: 
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:1: trailing whitespace.
++Performance Parameters,Stage,Average,Median,P95,N
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:2: trailing whitespace.
++E2EL,total,6268.9274 ms,6269.4339 ms,6273.1414 ms,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:3: trailing whitespace.
++TTFT,total,1053.053 ms,1283.8027 ms,1289.6177 ms,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:4: trailing whitespace.
++TPOT,total,82.7917 ms,79.0657 ms,89.0247 ms,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:5: trailing whitespace.
++ITL,total,81.442 ms,70.4791 ms,72.3595 ms,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:6: trailing whitespace.
++InputTokens,total,153.0,153.0,153.0,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:7: trailing whitespace.
++OutputTokens,total,64.0,64.0,64.0,8
+experiments/memory-optimization/history/handover-20261208/early-runs/memory-w8a8-tp2-8c-24gb-20261208T083742Z/ais_bench/20261208_164051/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv:8: trailing whitespace.
++OutputTokenThroughput,total,10.2091 token/s,10.2082 token/s,10.2172 token/s,8
+experiments/memory-optimization/history/handover-20261208/single-preliminary/single-w8a8-stable8/client.txt:6: trailing whitespace.
++    
+experiments/memory-optimization/history/handover-20261208/weight-methods/sparse/installed_model_guide.txt:36: new blank line at EOF.
+experiments/memory-optimization/history/verified-20261208/single-w8a8-stable8/client.txt:6: trailing whitespace.
++    
+experiments/memory-optimization/history/weight-methods-20261208/sparse/installed_model_guide.txt:36: new blank line at EOF.
+experiments/memory-optimization/transformers_offload.py:122: trailing whitespace.
++                

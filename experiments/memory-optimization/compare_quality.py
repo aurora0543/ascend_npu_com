@@ -12,6 +12,7 @@ def complete(url, model, prompt, max_tokens):
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0,
         "top_p": 1,
+        "seed": 1234,
         "max_tokens": max_tokens,
         "stream": False,
     }).encode()
@@ -19,6 +20,44 @@ def complete(url, model, prompt, max_tokens):
     with urllib.request.urlopen(request, timeout=600) as response:
         result = json.load(response)
     return result["choices"][0]["message"]["content"]
+
+
+def capture(url, model, prompts_path, max_tokens, output_path):
+    prompts = [json.loads(line)["question"] for line in Path(prompts_path).read_text().splitlines() if line.strip()]
+    rows = []
+    for index, prompt in enumerate(prompts, 1):
+        text = complete(url, model, prompt, max_tokens)
+        rows.append({"index": index, "text": text})
+        print(f"captured {index}/{len(prompts)}", flush=True)
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
+    return rows
+
+
+def compare_captures(baseline_path, candidate_path, tokenizer_path, output_path):
+    from transformers import AutoTokenizer
+    tokenizer = AutoTokenizer.from_pretrained(tokenizer_path, trust_remote_code=False)
+    baseline = [json.loads(line)["text"] for line in Path(baseline_path).read_text().splitlines() if line.strip()]
+    candidate = [json.loads(line)["text"] for line in Path(candidate_path).read_text().splitlines() if line.strip()]
+    if len(baseline) != len(candidate):
+        raise ValueError(f"Capture size mismatch: {len(baseline)} vs {len(candidate)}")
+    rows = []
+    for index, (left, right) in enumerate(zip(baseline, candidate), 1):
+        left_ids = tokenizer.encode(left, add_special_tokens=False)
+        right_ids = tokenizer.encode(right, add_special_tokens=False)
+        rows.append({"index": index, "baseline_text": left, "candidate_text": right,
+                     "baseline_tokens": len(left_ids), "candidate_tokens": len(right_ids),
+                     "exact_match": left_ids == right_ids,
+                     "token_edit_similarity": edit_similarity(left_ids, right_ids)})
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
+    summary = {"requests": len(rows), "exact_match_rate": sum(r["exact_match"] for r in rows) / max(len(rows), 1),
+               "mean_token_edit_similarity": sum(r["token_edit_similarity"] for r in rows) / max(len(rows), 1),
+               "interpretation": "output agreement only; not labeled task accuracy"}
+    output.with_suffix(".summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(json.dumps(summary, indent=2))
 
 
 def edit_similarity(left, right):
@@ -42,8 +81,19 @@ def main():
     parser.add_argument("--model", required=True, help="MindIE model name")
     parser.add_argument("--max-tokens", type=int, default=128)
     parser.add_argument("--output", required=True, help="Output JSONL path")
+    parser.add_argument("--capture-only", action="store_true", help="Capture responses from --baseline-url only")
+    parser.add_argument("--baseline-capture")
+    parser.add_argument("--candidate-capture")
     args = parser.parse_args()
 
+    if args.capture_only:
+        if not args.baseline_url:
+            parser.error("--baseline-url is required with --capture-only")
+        capture(args.baseline_url, args.model, args.prompts, args.max_tokens, args.output)
+        return
+    if args.baseline_capture and args.candidate_capture:
+        compare_captures(args.baseline_capture, args.candidate_capture, args.tokenizer, args.output)
+        return
     from transformers import AutoTokenizer
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, trust_remote_code=False)
     prompts = [json.loads(line)["question"] for line in Path(args.prompts).read_text().splitlines() if line.strip()]

@@ -1,0 +1,1 @@
+Model=/workspace/communication_optimization/models/DeepSeek-R1-Distill-Qwen-14B-W8A8; devices=0; reserved=18 GiB/card; target available HBM about 24 GiB/card; concurrency=4; output=32

@@ -1,0 +1,1 @@
+{"id": 0, "prompt": "What is 2 + 3? Return the answer.", "reference_answer": null, "input_tokens": 17, "output_tokens": 4, "output_ids": [40, 1184, 311, 11047], "content": "I need to calculate", "e2e_ms": 54577.71039009094, "ttft_ms": 32128.911790437996, "tpot_ms": 7482.2912666325765, "npu_peak_allocated_bytes": 19183110656, "success": true}

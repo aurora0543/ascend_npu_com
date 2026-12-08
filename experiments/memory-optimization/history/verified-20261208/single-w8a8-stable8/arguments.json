@@ -1,0 +1,21 @@
+{
+  "model": "models/DeepSeek-R1-Distill-Qwen-14B-W8A8",
+  "result": "results/memory-verified/single-w8a8-stable8",
+  "devices": "0",
+  "available_gib": 24.0,
+  "kv_gib": 1,
+  "cpu_kv_gib": 0,
+  "preempt": 0,
+  "batch": 8,
+  "prefill_tokens": 512,
+  "input_cap": 384,
+  "seq_cap": 768,
+  "output_tokens": 256,
+  "prefix_cache": false,
+  "port": 1025,
+  "startup_timeout": 360,
+  "client_args": [
+    "--plan",
+    "/workspace/communication_optimization/results/memory-verified/quant_plan.json"
+  ]
+}

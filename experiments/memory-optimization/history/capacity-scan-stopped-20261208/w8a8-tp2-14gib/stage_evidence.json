@@ -1,0 +1,6 @@
+{
+  "phase": "warmup",
+  "sources": [
+    "vendor_logs/rank0.txt"
+  ]
+}

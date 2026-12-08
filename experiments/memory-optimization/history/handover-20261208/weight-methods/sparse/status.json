@@ -1,0 +1,11 @@
+{
+  "status": "compatibility_review_only",
+  "hardware_path_present": true,
+  "compiler_binary_present": true,
+  "supported_model": "Qwen3-32B",
+  "installed_validated_world_size": 4,
+  "available_npu_count": 2,
+  "model_deployment_measured": false,
+  "npu_compressed_memory_saving_measured": false,
+  "next_step": "do not force unsupported topology; prioritize offload and partitioning"
+}

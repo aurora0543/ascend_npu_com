@@ -1,0 +1,13 @@
+g_mainPid = 315469
+LogLevelDynamicHandler start
+ConfigManager: Load Config from /workspace/communication_optimization/results/memory-verified/single-fp16-kv1-control/mindie.json.
+The configName speculationGamma is not found, use default value.
+[ConfigManager::ExecuteConfigInteractions] Configuration interactions completed successfully
+[ConfigManager::InitConfigManager] Successfully init config manager
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+LogLevelDynamicHandler start
+[315531] [2026-12-08 17:56:08:590] torch_npu.memory: [ERROR] [315689] NPU out of memory. Tried to allocate 272.00 MiB (NPU 0; 43.24 GiB total capacity; 23.14 GiB already allocated; 23.14 GiB current active; 198.30 MiB free; 23.39 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+Daemon is killing, please wait about 15 seconds...
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  ExecutorInstanceInit failed for rank 0

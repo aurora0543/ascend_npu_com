@@ -1,0 +1,50 @@
+{
+  "reservation.txt": {
+    "sha256": "ff2629adfa79b79df135f2ecbb6eb7dba0e3bd778d6a6952551f5992c128adbc",
+    "bytes": 50
+  },
+  "reserved_before.txt": {
+    "sha256": "32c1aaf7987b278858361651700cb24730e0607306ae7e0921a2cd5e4f25a5dc",
+    "bytes": 1926
+  },
+  "experiment.txt": {
+    "sha256": "dbc2b739b16586f0691fe0ff5c0959974a3400e4d881cc5a15545b74862d9465",
+    "bytes": 175
+  },
+  "mindie.json": {
+    "sha256": "0fcfc3fc0babd6c9d185473ebaa9c08340bb71b68be8f76f9aadd24ecf0abc5b",
+    "bytes": 4232
+  },
+  "prompts.jsonl": {
+    "sha256": "1bb60541d836c0d48a819440c61b1722ae0fb3ec81f43668811367e96b6e58bd",
+    "bytes": 8864
+  },
+  "ais_bench_50.py": {
+    "sha256": "68f0f644c446cebf0e817374a416d711d4b32ac7c165b3669d0aab74ec7ff2a1",
+    "bytes": 1849
+  },
+  "treatment.json": {
+    "sha256": "4bd5b946846a879a71c7408ad496a4b39b5b2b596eebd09407110d060f4e6a1c",
+    "bytes": 227
+  },
+  "run_metadata.txt": {
+    "sha256": "d7a2f98c2ef4010be4e358c4d32a710e0839b7b13d26785d1ada84fd3b96e156",
+    "bytes": 193
+  },
+  "memory_before.txt": {
+    "sha256": "3468a3936eb1de10dac930786cec8ad5fe7d85f8aba2683b95b86dbbca74a858",
+    "bytes": 155
+  },
+  "mindie.txt": {
+    "sha256": "44d41b44fbc9242d9d2cf4073bd25da730cc4ada99c3d9b3bf8317030e71e8f1",
+    "bytes": 14749
+  },
+  "memory_after.txt": {
+    "sha256": "6a09f3cab091dcff5914b4c559f21e1ebd9cb9a11b4667665d3277cff1546e41",
+    "bytes": 155
+  },
+  "after_service.txt": {
+    "sha256": "5a2eb1f2d522b2ecd82ea86aba5a641c65604e74d5ef51ca08722b85c03ff241",
+    "bytes": 1926
+  }
+}

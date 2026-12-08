@@ -1,0 +1,89 @@
+{
+  "status": "complete",
+  "started_unix": 1796730830.8695788,
+  "reservation": [
+    {
+      "device": 0,
+      "total_bytes": 46429265920,
+      "free_before_bytes": 45237202944,
+      "reserved_tensor_bytes": 34500247552,
+      "free_after_bytes": 10594697216
+    },
+    {
+      "device": 1,
+      "total_bytes": 45815480320,
+      "free_before_bytes": 44791218176,
+      "reserved_tensor_bytes": 15802040320,
+      "free_after_bytes": 28918951936
+    }
+  ],
+  "active_npu_devices": [
+    0,
+    1
+  ],
+  "load_seconds": 34.924504989758134,
+  "device_map": {
+    "model.embed_tokens": "0",
+    "model.norm": "1",
+    "model.rotary_emb": "0",
+    "lm_head": "1",
+    "model.layers.0": "0",
+    "model.layers.1": "0",
+    "model.layers.2": "0",
+    "model.layers.3": "0",
+    "model.layers.4": "0",
+    "model.layers.5": "0",
+    "model.layers.6": "0",
+    "model.layers.7": "0",
+    "model.layers.8": "1",
+    "model.layers.9": "1",
+    "model.layers.10": "1",
+    "model.layers.11": "1",
+    "model.layers.12": "1",
+    "model.layers.13": "1",
+    "model.layers.14": "1",
+    "model.layers.15": "1",
+    "model.layers.16": "1",
+    "model.layers.17": "1",
+    "model.layers.18": "1",
+    "model.layers.19": "1",
+    "model.layers.20": "1",
+    "model.layers.21": "1",
+    "model.layers.22": "1",
+    "model.layers.23": "1",
+    "model.layers.24": "1",
+    "model.layers.25": "1",
+    "model.layers.26": "1",
+    "model.layers.27": "1",
+    "model.layers.28": "1",
+    "model.layers.29": "1",
+    "model.layers.30": "1",
+    "model.layers.31": "1",
+    "model.layers.32": "1",
+    "model.layers.33": "1",
+    "model.layers.34": "1",
+    "model.layers.35": "1",
+    "model.layers.36": "1",
+    "model.layers.37": "1",
+    "model.layers.38": "1",
+    "model.layers.39": "1",
+    "model.layers.40": "1",
+    "model.layers.41": "1",
+    "model.layers.42": "1",
+    "model.layers.43": "1",
+    "model.layers.44": "1",
+    "model.layers.45": "1",
+    "model.layers.46": "1",
+    "model.layers.47": "1"
+  },
+  "backend_execution": "Transformers layer-wise sequential device map; not tensor parallel",
+  "parameter_devices": {
+    "0": 5961433088,
+    "1": 23578634240
+  },
+  "cpu_meta_parameter_count": 0,
+  "weight_elements_by_dtype": {
+    "torch.float16": 579
+  },
+  "finished_unix": 1796731118.7153857
+}

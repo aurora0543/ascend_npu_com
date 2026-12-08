@@ -1,0 +1,158 @@
+{
+  "scenario": "fixed two physical NPUs with asymmetric 10/27 GiB targets; sum exceeds FP16 tensor size",
+  "baseline": {
+    "status": "failed",
+    "started_unix": 1796730723.3922212,
+    "reservation": [
+      {
+        "device": 0,
+        "total_bytes": 46429265920,
+        "free_before_bytes": 45233963008,
+        "reserved_tensor_bytes": 34498150400,
+        "free_after_bytes": 10591457280
+      },
+      {
+        "device": 1,
+        "total_bytes": 45815480320,
+        "free_before_bytes": 44786040832,
+        "reserved_tensor_bytes": 15795748864,
+        "free_after_bytes": 28922400768
+      }
+    ],
+    "error": "OutOfMemoryError('NPU out of memory. Tried to allocate 136.00 MiB (NPU 0; 43.24 GiB total capacity; 9.45 GiB already allocated; 9.45 GiB current active; 196.49 MiB free; 9.57 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.')",
+    "finished_unix": 1796730774.3018386
+  },
+  "optimized": {
+    "status": "complete",
+    "started_unix": 1796730830.8695788,
+    "reservation": [
+      {
+        "device": 0,
+        "total_bytes": 46429265920,
+        "free_before_bytes": 45237202944,
+        "reserved_tensor_bytes": 34500247552,
+        "free_after_bytes": 10594697216
+      },
+      {
+        "device": 1,
+        "total_bytes": 45815480320,
+        "free_before_bytes": 44791218176,
+        "reserved_tensor_bytes": 15802040320,
+        "free_after_bytes": 28918951936
+      }
+    ],
+    "active_npu_devices": [
+      0,
+      1
+    ],
+    "load_seconds": 34.924504989758134,
+    "device_map": {
+      "model.embed_tokens": "0",
+      "model.norm": "1",
+      "model.rotary_emb": "0",
+      "lm_head": "1",
+      "model.layers.0": "0",
+      "model.layers.1": "0",
+      "model.layers.2": "0",
+      "model.layers.3": "0",
+      "model.layers.4": "0",
+      "model.layers.5": "0",
+      "model.layers.6": "0",
+      "model.layers.7": "0",
+      "model.layers.8": "1",
+      "model.layers.9": "1",
+      "model.layers.10": "1",
+      "model.layers.11": "1",
+      "model.layers.12": "1",
+      "model.layers.13": "1",
+      "model.layers.14": "1",
+      "model.layers.15": "1",
+      "model.layers.16": "1",
+      "model.layers.17": "1",
+      "model.layers.18": "1",
+      "model.layers.19": "1",
+      "model.layers.20": "1",
+      "model.layers.21": "1",
+      "model.layers.22": "1",
+      "model.layers.23": "1",
+      "model.layers.24": "1",
+      "model.layers.25": "1",
+      "model.layers.26": "1",
+      "model.layers.27": "1",
+      "model.layers.28": "1",
+      "model.layers.29": "1",
+      "model.layers.30": "1",
+      "model.layers.31": "1",
+      "model.layers.32": "1",
+      "model.layers.33": "1",
+      "model.layers.34": "1",
+      "model.layers.35": "1",
+      "model.layers.36": "1",
+      "model.layers.37": "1",
+      "model.layers.38": "1",
+      "model.layers.39": "1",
+      "model.layers.40": "1",
+      "model.layers.41": "1",
+      "model.layers.42": "1",
+      "model.layers.43": "1",
+      "model.layers.44": "1",
+      "model.layers.45": "1",
+      "model.layers.46": "1",
+      "model.layers.47": "1"
+    },
+    "backend_execution": "Transformers layer-wise sequential device map; not tensor parallel",
+    "parameter_devices": {
+      "0": 5961433088,
+      "1": 23578634240
+    },
+    "cpu_meta_parameter_count": 0,
+    "weight_elements_by_dtype": {
+      "torch.float16": 579
+    },
+    "finished_unix": 1796731118.7153857
+  },
+  "inference": {
+    "id": 0,
+    "prompt": "Return only the numeric answer to 2 + 3.",
+    "reference_answer": null,
+    "input_tokens": 21,
+    "output_tokens": 14,
+    "output_ids": [
+      785,
+      24064,
+      4226,
+      311,
+      220,
+      17,
+      488,
+      220,
+      18,
+      374,
+      220,
+      20,
+      13,
+      151643
+    ],
+    "content": "The numeric answer to 2 + 3 is 5.",
+    "e2e_ms": 100749.20281022787,
+    "ended_with_eos": true,
+    "at_output_limit": false,
+    "answer_only_prefix": true,
+    "generated_tokens_per_s": 0.1389589158970372,
+    "ttft_ms": 1212.5853095203638,
+    "tpot_ms": 7656.523833122964,
+    "npu_peak_allocated_bytes": {
+      "0": 5993199616,
+      "1": 23716510720
+    },
+    "success": true
+  },
+  "backend": "Transformers sequential layer placement, not TP",
+  "numerical_change": false,
+  "cpu_disk_offload": false,
+  "limitations": [
+    "one request only; not service benchmark",
+    "cold operator specializations may dominate token latency",
+    "original weights unchanged; full task-accuracy benchmark unnecessary for numeric-preserving relocation"
+  ]
+}

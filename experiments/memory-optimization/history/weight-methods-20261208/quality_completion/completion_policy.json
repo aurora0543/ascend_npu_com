@@ -1,0 +1,8 @@
+{
+  "policy": "rerun union of truncated items on BOTH models with identical 4096-token generation budget; rest retain paired1024 outputs",
+  "original_ids": [
+    2,
+    7
+  ],
+  "note": "not cherry-picked by correctness; selected solely by truncation flag"
+}

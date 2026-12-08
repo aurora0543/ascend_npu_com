@@ -1,0 +1,107 @@
+{
+  "criteria": {
+    "ttft_ms": 5000,
+    "tpot_ms": 250,
+    "success_rate": 0.99,
+    "joint_attainment": 0.95,
+    "scope": "project document-assistant scenario, not an industry universal SLA"
+  },
+  "rounds": [
+    {
+      "file": "stable256_r01_requests.jsonl",
+      "requests": 272,
+      "success": 272,
+      "duration_s": 308.9928843192756,
+      "concurrency": 8,
+      "requests_per_s": 0.8802791708269512,
+      "successful_output_tokens_per_s": 56.337866932924875,
+      "ttft_ms": {
+        "mean": 803.1534927260295,
+        "p50": 802.9206246137619,
+        "p95": 1277.923971414566,
+        "p99": 1281.1072469782084
+      },
+      "tpot_ms": {
+        "mean": 131.4495918584464,
+        "p50": 131.3622472216449,
+        "p95": 139.11388967821875,
+        "p99": 139.38255444479486
+      },
+      "e2e_ms": {
+        "mean": 9084.477779808152,
+        "p50": 9084.759960416704,
+        "p95": 9109.911790536717,
+        "p99": 9114.390869606286
+      },
+      "note": "raw metrics only; no performance thresholds applied during collection",
+      "success_rate": 1.0,
+      "joint_attainment": 1.0,
+      "goodput_requests_per_s": 0.8802791708269512,
+      "confirmed_duration_and_sample_count": true
+    },
+    {
+      "file": "stable256_r02_requests.jsonl",
+      "requests": 264,
+      "success": 264,
+      "duration_s": 300.1890992298722,
+      "concurrency": 8,
+      "requests_per_s": 0.8794456583443088,
+      "successful_output_tokens_per_s": 56.28452213403576,
+      "ttft_ms": {
+        "mean": 804.0141963442279,
+        "p50": 804.3714202940464,
+        "p95": 1279.5066840481013,
+        "p99": 1281.3257853221148
+      },
+      "tpot_ms": {
+        "mean": 131.57227169593529,
+        "p50": 131.5851167420901,
+        "p95": 139.23489045470006,
+        "p99": 139.3340835808998
+      },
+      "e2e_ms": {
+        "mean": 9093.06731318815,
+        "p50": 9092.23177516833,
+        "p95": 9107.961370516568,
+        "p99": 9109.851273680106
+      },
+      "note": "raw metrics only; no performance thresholds applied during collection",
+      "success_rate": 1.0,
+      "joint_attainment": 1.0,
+      "goodput_requests_per_s": 0.8794456583443088,
+      "confirmed_duration_and_sample_count": true
+    },
+    {
+      "file": "stable256_r03_requests.jsonl",
+      "requests": 264,
+      "success": 264,
+      "duration_s": 300.1334424195811,
+      "concurrency": 8,
+      "requests_per_s": 0.8796087429368593,
+      "successful_output_tokens_per_s": 56.294959547958996,
+      "ttft_ms": {
+        "mean": 803.7651973586021,
+        "p50": 804.0231498889625,
+        "p95": 1279.0282460395247,
+        "p99": 1281.8175288289785
+      },
+      "tpot_ms": {
+        "mean": 131.55198752256976,
+        "p50": 131.56835706017557,
+        "p95": 139.18814465019202,
+        "p99": 139.3091824091971
+      },
+      "e2e_ms": {
+        "mean": 9091.540411280497,
+        "p50": 9091.303419787437,
+        "p95": 9106.118010170758,
+        "p99": 9107.744645606726
+      },
+      "note": "raw metrics only; no performance thresholds applied during collection",
+      "success_rate": 1.0,
+      "joint_attainment": 1.0,
+      "goodput_requests_per_s": 0.8796087429368593,
+      "confirmed_duration_and_sample_count": true
+    }
+  ]
+}

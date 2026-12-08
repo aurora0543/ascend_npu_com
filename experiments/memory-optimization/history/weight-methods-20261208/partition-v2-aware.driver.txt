@@ -1,0 +1,29 @@
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.66s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:14<00:16,  8.12s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:26<00:09,  9.88s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:33<00:00,  8.68s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:33<00:00,  8.35s/it]
+{"status": "ready", "started_unix": 1796730830.8695788, "reservation": [{"device": 0, "total_bytes": 46429265920, "free_before_bytes": 45237202944, "reserved_tensor_bytes": 34500247552, "free_after_bytes": 10594697216}, {"device": 1, "total_bytes": 45815480320, "free_before_bytes": 44791218176, "reserved_tensor_bytes": 15802040320, "free_after_bytes": 28918951936}], "active_npu_devices": [0, 1], "load_seconds": 34.924504989758134, "device_map": {"model.embed_tokens": "0", "model.norm": "1", "model.rotary_emb": "0", "lm_head": "1", "model.layers.0": "0", "model.layers.1": "0", "model.layers.2": "0", "model.layers.3": "0", "model.layers.4": "0", "model.layers.5": "0", "model.layers.6": "0", "model.layers.7": "0", "model.layers.8": "1", "model.layers.9": "1", "model.layers.10": "1", "model.layers.11": "1", "model.layers.12": "1", "model.layers.13": "1", "model.layers.14": "1", "model.layers.15": "1", "model.layers.16": "1", "model.layers.17": "1", "model.layers.18": "1", "model.layers.19": "1", "model.layers.20": "1", "model.layers.21": "1", "model.layers.22": "1", "model.layers.23": "1", "model.layers.24": "1", "model.layers.25": "1", "model.layers.26": "1", "model.layers.27": "1", "model.layers.28": "1", "model.layers.29": "1", "model.layers.30": "1", "model.layers.31": "1", "model.layers.32": "1", "model.layers.33": "1", "model.layers.34": "1", "model.layers.35": "1", "model.layers.36": "1", "model.layers.37": "1", "model.layers.38": "1", "model.layers.39": "1", "model.layers.40": "1", "model.layers.41": "1", "model.layers.42": "1", "model.layers.43": "1", "model.layers.44": "1", "model.layers.45": "1", "model.layers.46": "1", "model.layers.47": "1"}, "backend_execution": "Transformers layer-wise sequential device map; not tensor parallel", "parameter_devices": {"0": 5961433088, "1": 23578634240}, "cpu_meta_parameter_count": 0}
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+..........[W1208 19:56:44.486813090 AddKernelNpu.cpp:82] Warning: The oprator of add is executed, Currently High Accuracy but Low Performance OP with 64-bit has been used, Please Do Some Cast at Python Functions with 32-bit for Better Performance! (function operator())
+..WARMUP COMPLETE
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+TOKEN 1 at 1796731019.1774144
+TOKEN 2 at 1796731019.8545573
+TOKEN 3 at 1796731024.081225
+.TOKEN 4 at 1796731028.3364117
+TOKEN 5 at 1796731032.5943046
+TOKEN 6 at 1796731036.8632214
+.TOKEN 7 at 1796731041.1766846
+TOKEN 8 at 1796731045.495733
+.TOKEN 9 at 1796731049.7633994
+TOKEN 10 at 1796731054.1068842
+.TOKEN 11 at 1796731058.4011276
+TOKEN 12 at 1796731062.7464187
+...TOKEN 13 at 1796731090.6699405
+...TOKEN 14 at 1796731118.712196
+{"id": 0, "prompt": "Return only the numeric answer to 2 + 3.", "reference_answer": null, "input_tokens": 21, "output_tokens": 14, "output_ids": [785, 24064, 4226, 311, 220, 17, 488, 220, 18, 374, 220, 20, 13, 151643], "content": "The numeric answer to 2 + 3 is 5.", "e2e_ms": 100749.20281022787, "ended_with_eos": true, "at_output_limit": false, "answer_only_prefix": true, "generated_tokens_per_s": 0.1389589158970372, "ttft_ms": 1212.5853095203638, "tpot_ms": 7656.523833122964, "npu_peak_allocated_bytes": {"0": 5993199616, "1": 23716510720}, "success": true}

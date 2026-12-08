@@ -7,6 +7,7 @@ PROFILE=${1:-}
 MODEL_DIR=${MODEL_DIR:-$ROOT_DIR/models/Qwen2.5-7B-Instruct}
 PORT=${AIS_BENCH_PORT:-1025}
 OUTPUT_TOKENS=${AIS_BENCH_OUTPUT_TOKENS:-128}
+CONCURRENCY=${AIS_BENCH_CONCURRENCY:-50}
 SERVICE_ROOT=${MINDIE_SERVICE_ROOT:-/usr/local/Ascend/mindie/3.1.0/mindie-service}
 SERVICE_BIN="$SERVICE_ROOT/bin/mindieservice_daemon"
 RESULT_DIR=${AIS_BENCH_WORK_DIR:-$ROOT_DIR/results/ais-bench-50-$PROFILE-$(date -u +%Y%m%dT%H%M%SZ)}
@@ -21,7 +22,7 @@ mkdir -p "$RESULT_DIR"
 RESULT_DIR=$(cd "$RESULT_DIR" && pwd -P)
 export MODEL_DIR AIS_BENCH_PORT="$PORT" AIS_BENCH_DATA="$RESULT_DIR/prompts.jsonl"
 
-python3 "$EXP_DIR/profiles.py" "$PROFILE" "$RESULT_DIR" "$MODEL_DIR" "$PORT" "$ROOT_DIR" "$OUTPUT_TOKENS"
+python3 "$EXP_DIR/profiles.py" "$PROFILE" "$RESULT_DIR" "$MODEL_DIR" "$PORT" "$ROOT_DIR" "$OUTPUT_TOKENS" "$CONCURRENCY"
 
 set +u
 source "$ROOT_DIR/tools/setup_env.sh"
@@ -72,7 +73,7 @@ PY
 done
 [[ "$ready" == 1 ]] || { echo "MindIE startup timed out" >&2; tail -80 "$RESULT_DIR/mindie.log" >&2; exit 1; }
 set -o pipefail
-if ais_bench "$RESULT_DIR/ais_bench_50.py" --mode perf --num-prompts 50 --max-num-workers 1 --work-dir "$RESULT_DIR/ais_bench" 2>&1 | tee "$RESULT_DIR/ais_bench.log"; then
+if ais_bench "$RESULT_DIR/ais_bench_50.py" --mode perf --num-prompts "$CONCURRENCY" --max-num-workers 1 --work-dir "$RESULT_DIR/ais_bench" 2>&1 | tee "$RESULT_DIR/ais_bench.log"; then
     benchmark_status=0
 else
     benchmark_status=$?

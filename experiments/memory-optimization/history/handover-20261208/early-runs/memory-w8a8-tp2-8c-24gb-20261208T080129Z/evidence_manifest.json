@@ -1,0 +1,78 @@
+{
+  "reservation.txt": {
+    "sha256": "ff2629adfa79b79df135f2ecbb6eb7dba0e3bd778d6a6952551f5992c128adbc",
+    "bytes": 50
+  },
+  "reserved_before.txt": {
+    "sha256": "761031e10d40985aa0c6bd5c5acb9c8ff13976fb137a9b76c04d4373a5445796",
+    "bytes": 1926
+  },
+  "experiment.txt": {
+    "sha256": "ea8d486afd59d3fc8b0a87a7482951f5b4b8c7eb0dfb6d8cc53fb2d1caba194b",
+    "bytes": 173
+  },
+  "mindie.json": {
+    "sha256": "1ed39bdcb880f676e55e82fe17275edb52956f65e65188092553a67f0eb928a4",
+    "bytes": 4230
+  },
+  "prompts.jsonl": {
+    "sha256": "1bb60541d836c0d48a819440c61b1722ae0fb3ec81f43668811367e96b6e58bd",
+    "bytes": 8864
+  },
+  "ais_bench_50.py": {
+    "sha256": "84510dc74e18b8ac7b38121d0ea0b0c5d8f12866dfb0e658f468e4c7f89a7b9d",
+    "bytes": 1847
+  },
+  "treatment.json": {
+    "sha256": "4bd5b946846a879a71c7408ad496a4b39b5b2b596eebd09407110d060f4e6a1c",
+    "bytes": 227
+  },
+  "run_metadata.txt": {
+    "sha256": "d7a2f98c2ef4010be4e358c4d32a710e0839b7b13d26785d1ada84fd3b96e156",
+    "bytes": 193
+  },
+  "memory_before.txt": {
+    "sha256": "7b32a9ee1b68495c14ca2b98ab702d1a3b76a191b4b48e929af15c7ac2ef82eb",
+    "bytes": 155
+  },
+  "mindie.txt": {
+    "sha256": "00bde01e00ccea037ada39228ed90948df894bf954953e3908d46b72659e42fc",
+    "bytes": 27579
+  },
+  "ais_bench.txt": {
+    "sha256": "9665855885571e172c266162dc7d6fb87ffab133db77b870722adc0e67408a53",
+    "bytes": 12053
+  },
+  "metrics.txt": {
+    "sha256": "5cd92936ba6847d78348969480c4fd99d27643b25483a0645e97ae209437d100",
+    "bytes": 224
+  },
+  "memory_after.txt": {
+    "sha256": "77ce8600a60c4dde7bcb8d83af1e3f26390430628f1a81ce45775b217e67f346",
+    "bytes": 155
+  },
+  "request_metrics.csv": {
+    "sha256": "59e88977f103dfd4212b36fd19d23bc4953bcc5f892069a50ffe5a8806046151",
+    "bytes": 483
+  },
+  "slo_summary.json": {
+    "sha256": "ac584a95b3b0c4ce223449026fd7b6953459e85ddacef065038982f6bdef7c6e",
+    "bytes": 504
+  },
+  "ais_bench/20261208_160448/configs/20261208_160448_253998.py": {
+    "sha256": "d3d1b5d46568b178c3603af377fad150ae71b535d88d2068de727c9948a3801f",
+    "bytes": 2167
+  },
+  "ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_details.json": {
+    "sha256": "1f601cbfe8274ac7c5918802a4d15de4b7e004f70e7cf1c11f9cb24a59caac48",
+    "bytes": 2059
+  },
+  "ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.json": {
+    "sha256": "097d6bdaf19ba796b61809fe1cf990f0cd1879e3f02daaf31f6d59a102302b3e",
+    "bytes": 811
+  },
+  "ais_bench/20261208_160448/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv": {
+    "sha256": "3ffd8af10d684fe9b62ed9a9036e6d2c261d2538ec229e6ffde5cb3096d20d5b",
+    "bytes": 400
+  }
+}

@@ -1,0 +1,3 @@
+SERVICE READY /workspace/communication_optimization/results/memory-verified/single-w8a8-stable8
+{'status': 'failed', 'started_unix': 1796725028.0446842, 'updated_unix': 1796726381.278407, 'reservation': [{'device': 0, 'total_bytes': 46429265920, 'free_before_bytes': 43285749760, 'reserved_tensor_bytes': 17517510656, 'free_after_bytes': 25694887936}], 'ready_unix': 1796725127.2278905, 'client_exit_code': 1, 'error': "RuntimeError('Client failed: 1')", 'finished_unix': 1796726381.2783995}
+Removed 9 orphaned MindIE IPC files (all instance indices)

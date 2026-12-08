@@ -1,0 +1,31 @@
+{
+  "unix": 1796726194.253744,
+  "instructions": "Keep only first three completed single-card stability rounds; no further single-card expansion; quality comparison may continue; cancel KV swap and C8 patch trials; transition to fixed multi-card loading capacity",
+  "completed_rounds": [
+    {
+      "round": "stable256_r01_summary.json",
+      "requests": 272,
+      "success": 272,
+      "duration_s": 308.9928843192756,
+      "ttft_p95": 1277.923971414566,
+      "tpot_p95": 139.11388967821875
+    },
+    {
+      "round": "stable256_r02_summary.json",
+      "requests": 264,
+      "success": 264,
+      "duration_s": 300.1890992298722,
+      "ttft_p95": 1279.5066840481013,
+      "tpot_p95": 139.23489045470006
+    },
+    {
+      "round": "stable256_r03_summary.json",
+      "requests": 264,
+      "success": 264,
+      "duration_s": 300.1334424195811,
+      "ttft_p95": 1279.0282460395247,
+      "tpot_p95": 139.18814465019202
+    }
+  ],
+  "round4": "had already started when pause/new instruction arrived; process stopped; excluded from confirmation and preserved as interrupted"
+}

@@ -1,0 +1,2 @@
+g_mainPid = 305541
+LogLevelDynamicHandler start

@@ -1,0 +1,8 @@
+profile=dynamic-batch-tp2
+factors=2
+concurrency=8
+output_token_cap=64
+exported_metrics=TTFT,TPOT,SLO
+HCCL settings=MindIE defaults
+MINDIE_ASYNC_SCHEDULING_ENABLE=0
+ATB_USE_TILING_COPY_STREAM=0

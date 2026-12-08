@@ -2,6 +2,7 @@
 import csv
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -12,8 +13,9 @@ def summarize(root):
     if len(files) != 1:
         raise ValueError(f"Expected one AIS-Bench request detail file in {root}")
     data = json.loads(files[0].read_text())["requests"]
-    if len(data["id"]) != 50 or len(set(data["id"])) != 50:
-        raise ValueError("Expected all 50 distinct submitted requests in AIS-Bench details")
+    expected = int(os.environ.get("AIS_BENCH_CONCURRENCY", "50"))
+    if len(data["id"]) != expected or len(set(data["id"])) != expected:
+        raise ValueError(f"Expected all {expected} distinct submitted requests in AIS-Bench details")
     rows = []
     for i, request_id in enumerate(data["id"]):
         ttft = data["prefill_latency"][i]

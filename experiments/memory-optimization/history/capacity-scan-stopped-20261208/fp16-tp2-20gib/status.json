@@ -1,0 +1,24 @@
+{
+  "status": "stopped_by_user",
+  "started_unix": 1796728646.5091138,
+  "updated_unix": 1796728764.958396,
+  "reservation": [
+    {
+      "device": 0,
+      "total_bytes": 46429265920,
+      "free_before_bytes": 45237366784,
+      "reserved_tensor_bytes": 23762829312,
+      "free_after_bytes": 21375197184
+    },
+    {
+      "device": 1,
+      "total_bytes": 45815480320,
+      "free_before_bytes": 44789026816,
+      "reserved_tensor_bytes": 23316135936,
+      "free_after_bytes": 21377355776
+    }
+  ],
+  "stage": "loading_or_initializing",
+  "finished_unix": 1796728765.537628,
+  "reason": "Capacity boundary scan cancelled; no further capacity points"
+}

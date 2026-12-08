@@ -1,0 +1,430 @@
+{
+  "driver.txt": {
+    "sha256": "7c5ca9107c1c28770912364dbe97b4b469de6ee2d439f8580d16e0b43c688df7",
+    "bytes": 3487
+  },
+  "scan_config.json": {
+    "sha256": "e5328dda8a9951a542fc76d87f6fb706ce12ed7f5a7bfc7242c3428f77c57108",
+    "bytes": 381
+  },
+  "fp16-tp2-14gib.driver.txt": {
+    "sha256": "b80aa31225550f39b94bd111239b8ddb025342630506a3fafe270127d289a923",
+    "bytes": 606
+  },
+  "scan_results.json": {
+    "sha256": "3bc61c2183fec48e68efca17b828ac855a077bee41e2ae42c6543e72c65c1cd2",
+    "bytes": 3952
+  },
+  "w8a8-tp2-14gib.driver.txt": {
+    "sha256": "163f0af3a41a9894646a8cc55d1f37d77041d14adb8e3e8a8eee0b1dd1d3f045",
+    "bytes": 591
+  },
+  "fp16-tp2-16gib.driver.txt": {
+    "sha256": "d0f472ca0504fa9d6cfb3e96bd0f4bb822769c99fe0bd2398eb2b4ad28d3ce83",
+    "bytes": 597
+  },
+  "w8a8-tp2-16gib.driver.txt": {
+    "sha256": "ac64367deb1198a40c50f3df21a29a8e9de79146990db377757cb19ef589937c",
+    "bytes": 155
+  },
+  "fp16-tp2-18gib.driver.txt": {
+    "sha256": "75f987ded8f4b303b55d9bdff14072810d210a82931c7ec57a16704e1bd0beda",
+    "bytes": 629
+  },
+  "w8a8-tp2-18gib.driver.txt": {
+    "sha256": "6db6c3d03812d6be9b86cb7ce2f766570504c2b22872839e90175affbc8dc5e9",
+    "bytes": 155
+  },
+  "fp16-tp2-20gib.driver.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "STOPPED_BY_USER.json": {
+    "sha256": "6e5b3ff1b07681c1859ce52bcccb909de503ab7593ff9b1cd3aa524e1c7d418f",
+    "bytes": 144
+  },
+  "fp16-tp2-14gib/arguments.json": {
+    "sha256": "e6bad1e5ee4db3196172ed75c2b546acbd6dfb1171aec61c8d8acc54b1030dbf",
+    "bytes": 626
+  },
+  "fp16-tp2-14gib/runtime_environment.json": {
+    "sha256": "da58afd24f93b0d080f788a21981d38f16b9a7e1dd45483ae922b1ea8ed3efed",
+    "bytes": 187
+  },
+  "fp16-tp2-14gib/mindie.json": {
+    "sha256": "66bbc83e8e20ef8d0a83434f92e3d31376921d5eb26d53ed9b583c18120293c4",
+    "bytes": 4205
+  },
+  "fp16-tp2-14gib/status.json": {
+    "sha256": "142d2fd8150988afe02ee3c9879af26dc7ecf0bef204716bff2d128262ac8f9a",
+    "bytes": 647
+  },
+  "fp16-tp2-14gib/npu_memory.txt": {
+    "sha256": "281b9a9da51e928a920b531f85a29d24febd9482fd057c30896486481fefd1a2",
+    "bytes": 22251
+  },
+  "fp16-tp2-14gib/host_memory.jsonl": {
+    "sha256": "04ad87394e0185b5b8e32a2cce3fcd427bd5166d27c5dac5ee104ee43f6d3f69",
+    "bytes": 2044
+  },
+  "fp16-tp2-14gib/reservation.txt": {
+    "sha256": "63e5d30234e1980caca01d581bea8671fa342fdebb40dda4e9acea37c275decd",
+    "bytes": 3047
+  },
+  "fp16-tp2-14gib/reservation_ready.json": {
+    "sha256": "9e267bfa9d4174cfab076450891e8dcd0975aa6dc4df69aea49116bcdc75106e",
+    "bytes": 351
+  },
+  "fp16-tp2-14gib/mindie.txt": {
+    "sha256": "14ee4b08b3d82049f794e7921d524b78341c9514bd833e21ad6dff397d54c186",
+    "bytes": 8107
+  },
+  "fp16-tp2-14gib/stage_evidence.json": {
+    "sha256": "d096571943ec7e23e428d12ba0b42c1b5be1a64c3675d0e2e98929c4d71f4e4c",
+    "bytes": 80
+  },
+  "fp16-tp2-14gib/vendor_logs/rank0.txt": {
+    "sha256": "e6e1ad474c7bc249f468fc9938b459181e86fd11bdce5ba238c57696a3caea05",
+    "bytes": 1102
+  },
+  "w8a8-tp2-14gib/arguments.json": {
+    "sha256": "4669d10faa8259eeb8539300b4b742acbae5f492efc589a8cd0dcec815fea076",
+    "bytes": 626
+  },
+  "w8a8-tp2-14gib/runtime_environment.json": {
+    "sha256": "da58afd24f93b0d080f788a21981d38f16b9a7e1dd45483ae922b1ea8ed3efed",
+    "bytes": 187
+  },
+  "w8a8-tp2-14gib/mindie.json": {
+    "sha256": "f774fa148a2641d8ab83a8174a944ffa0754d45659db1a0e03f4b27e5ed16684",
+    "bytes": 4205
+  },
+  "w8a8-tp2-14gib/status.json": {
+    "sha256": "23287caedad776d10568eb85e19085361cfc7fdea9f684055692791249209f5b",
+    "bytes": 632
+  },
+  "w8a8-tp2-14gib/npu_memory.txt": {
+    "sha256": "3726f88f6e1d01587c4e3717846acf2c56f505fe3997b43722d2f9d1720cad6c",
+    "bytes": 195205
+  },
+  "w8a8-tp2-14gib/host_memory.jsonl": {
+    "sha256": "3c6e97b322aad02a5e6bbdd92c6c8c4a28574965c391bca14e18d39b19062c3f",
+    "bytes": 16160
+  },
+  "w8a8-tp2-14gib/reservation.txt": {
+    "sha256": "de324578ecdc8b96bfb05b5694680ea1d8ce68d0d4f70d5e13e1cb99c12e0ae9",
+    "bytes": 3047
+  },
+  "w8a8-tp2-14gib/reservation_ready.json": {
+    "sha256": "ccb6f0491a3c3eb0ac904802b00a0849def971b3b436d2c0a698f1a46634a38d",
+    "bytes": 351
+  },
+  "w8a8-tp2-14gib/mindie.txt": {
+    "sha256": "eca90f6f4d2fd3c57d23db421e78ef981d38a8f3051e662869572e17d765c85a",
+    "bytes": 28518
+  },
+  "w8a8-tp2-14gib/stage_evidence.json": {
+    "sha256": "2c5b845c54b24c7be14b55f3491633cbc5686b72609598893d81c755d5263c74",
+    "bytes": 72
+  },
+  "w8a8-tp2-14gib/vendor_logs/rank0.txt": {
+    "sha256": "9c61a079b96bc6ec31bb6d79e8f08b4d3554cc9b10a780e8e61b84b743f7ea8a",
+    "bytes": 4638
+  },
+  "fp16-tp2-16gib/arguments.json": {
+    "sha256": "89c4592188fd5fe1696c6178b28be3e9189285b98e7477b551205230f60b20a6",
+    "bytes": 626
+  },
+  "fp16-tp2-16gib/runtime_environment.json": {
+    "sha256": "da58afd24f93b0d080f788a21981d38f16b9a7e1dd45483ae922b1ea8ed3efed",
+    "bytes": 187
+  },
+  "fp16-tp2-16gib/mindie.json": {
+    "sha256": "66bbc83e8e20ef8d0a83434f92e3d31376921d5eb26d53ed9b583c18120293c4",
+    "bytes": 4205
+  },
+  "fp16-tp2-16gib/status.json": {
+    "sha256": "a7f308e218ff6ca851869a1d7f3bfbd61c1973fe492a4e2c8b792bbe1e02333a",
+    "bytes": 638
+  },
+  "fp16-tp2-16gib/npu_memory.txt": {
+    "sha256": "91e47c855fd110fc9c52fd1b93201399e4c6599da7f48ff433649ca971cbeaaf",
+    "bytes": 88273
+  },
+  "fp16-tp2-16gib/host_memory.jsonl": {
+    "sha256": "c75183c74a58f10f4d764c3e99dd51fbc568e3f4557acc2ffa7d8fd313a99b16",
+    "bytes": 7613
+  },
+  "fp16-tp2-16gib/reservation.txt": {
+    "sha256": "55b22de1c50793e2b5fb01b078c2e43e0e5e87aec6ebcfac0accdfddd55de68f",
+    "bytes": 3047
+  },
+  "fp16-tp2-16gib/reservation_ready.json": {
+    "sha256": "887aaa78c633ec2e2cf0a9b26f72b72f769c86a2d59dcf724c797f561c02dc50",
+    "bytes": 351
+  },
+  "fp16-tp2-16gib/mindie.txt": {
+    "sha256": "4f2a6d2ea0026f8b2444bcf3deb23db107e3d26bce40b5b2c6c9d35a162c07f8",
+    "bytes": 47798
+  },
+  "fp16-tp2-16gib/stage_evidence.json": {
+    "sha256": "3d4fe5adbd2df2b880cedc4936640df6892e0a605ff33306ee0a35218ef8aa6f",
+    "bytes": 292
+  },
+  "fp16-tp2-16gib/vendor_logs/mindie-llmmodels_430931_20261208190501393.txt": {
+    "sha256": "d47a6c03e70c4be3a00056e20f6a7beefeb8894c0276304c8b42985e7df9cfc3",
+    "bytes": 393
+  },
+  "fp16-tp2-16gib/vendor_logs/mindie-llmmodels_430933_20261208190501249.txt": {
+    "sha256": "bd7184ec586b44c56f0c527e10c2590e25d782ff2911d51173f161b76ba6f4b1",
+    "bytes": 393
+  },
+  "fp16-tp2-16gib/vendor_logs/mindie-llm_430931_20261208190451179.txt": {
+    "sha256": "f39d41a6cec6ead2b37fb8cbb77b52f8b54379bf6ec90db3aa437a662d6dd7de",
+    "bytes": 4700
+  },
+  "fp16-tp2-16gib/vendor_logs/mindie-llm_430933_20261208190451179.txt": {
+    "sha256": "4a1779312e6059a653d7ad467ba1d2bd1af85311da02df20b71cf3dc4f483435",
+    "bytes": 4418
+  },
+  "w8a8-tp2-16gib/arguments.json": {
+    "sha256": "5158fd3263a9ba5923350f71b13b6617a7fcd330969354a027d18eb719a4e545",
+    "bytes": 626
+  },
+  "w8a8-tp2-16gib/runtime_environment.json": {
+    "sha256": "da58afd24f93b0d080f788a21981d38f16b9a7e1dd45483ae922b1ea8ed3efed",
+    "bytes": 187
+  },
+  "w8a8-tp2-16gib/mindie.json": {
+    "sha256": "f774fa148a2641d8ab83a8174a944ffa0754d45659db1a0e03f4b27e5ed16684",
+    "bytes": 4205
+  },
+  "w8a8-tp2-16gib/status.json": {
+    "sha256": "b81df83e3843b4d4e48ed441d531910a63c7e8700b6b4ebea82dbfe8fea1ff2e",
+    "bytes": 634
+  },
+  "w8a8-tp2-16gib/npu_memory.txt": {
+    "sha256": "3f6ee910477b3323dc8ceaa687e0136c2c75aca86b447a882081f6e9dae1da99",
+    "bytes": 88252
+  },
+  "w8a8-tp2-16gib/host_memory.jsonl": {
+    "sha256": "f9c7c72f1902743b75e30db99ebad2a008d5dde395a3fcbef80901f5d7de262b",
+    "bytes": 7432
+  },
+  "w8a8-tp2-16gib/reservation.txt": {
+    "sha256": "55b22de1c50793e2b5fb01b078c2e43e0e5e87aec6ebcfac0accdfddd55de68f",
+    "bytes": 3047
+  },
+  "w8a8-tp2-16gib/reservation_ready.json": {
+    "sha256": "98cd5687a50080ce94b5460741487dace8feb134ed100a0e86069923c489fbfe",
+    "bytes": 351
+  },
+  "w8a8-tp2-16gib/mindie.txt": {
+    "sha256": "d44d787b365c46911072847be82b21077d918dd2a77f261efb1bb88dfcf4ad49",
+    "bytes": 28521
+  },
+  "w8a8-tp2-16gib/client.txt": {
+    "sha256": "4da4bcb07468e11e69c20fd46452d0c9a5be823ae94d8ce9f99691f588563e76",
+    "bytes": 607
+  },
+  "w8a8-tp2-16gib/performance_workload.json": {
+    "sha256": "7886eb2283c2203aeecf6f165ab9193c76e6e48f04f9d265387309d0b271cecf",
+    "bytes": 32713
+  },
+  "w8a8-tp2-16gib/performance_warmup.jsonl": {
+    "sha256": "afa48770debc6de60e974d526de7fea11cb92a2604f0df83cef2e2451009402c",
+    "bytes": 3201
+  },
+  "w8a8-tp2-16gib/performance_r01_requests.jsonl": {
+    "sha256": "d69972979f20f08271e4017c6f919994d3fef9c1285e955b3b4506278e702f84",
+    "bytes": 42281
+  },
+  "w8a8-tp2-16gib/performance_r01_summary.json": {
+    "sha256": "c27be2a01b6c8888d3a413685a953ecf0f4b5f4ad83b312e9edb49d643f2c881",
+    "bytes": 689
+  },
+  "w8a8-tp2-16gib/stage_evidence.json": {
+    "sha256": "a58b7e8ec1accf1b8aa77f4254d954c79a0eb271e7e48e10bd56720b98809995",
+    "bytes": 221
+  },
+  "w8a8-tp2-16gib/vendor_logs/mindie-llm_433794_20261208190754755.txt": {
+    "sha256": "90434dc6180189d8d5d9e7540b3b2c7951065d1c999a48521e6435407062eab2",
+    "bytes": 172
+  },
+  "w8a8-tp2-16gib/vendor_logs/mindie-llm_433826_20261208190755179.txt": {
+    "sha256": "65931881305dc1ecccfe91d6849c19fa93e52578c0b4d550e6077eaf68dc2394",
+    "bytes": 237
+  },
+  "w8a8-tp2-16gib/vendor_logs/mindie-llm_433828_20261208190755179.txt": {
+    "sha256": "61f4354e95b40ac22da251ff8a9cf73f1d666942945b5f09b3996f5bf266d1fa",
+    "bytes": 237
+  },
+  "fp16-tp2-18gib/arguments.json": {
+    "sha256": "0391c822787b25400b2d61477f8d871a9914bc11214b6c735597f9601e68ad5c",
+    "bytes": 626
+  },
+  "fp16-tp2-18gib/runtime_environment.json": {
+    "sha256": "da58afd24f93b0d080f788a21981d38f16b9a7e1dd45483ae922b1ea8ed3efed",
+    "bytes": 187
+  },
+  "fp16-tp2-18gib/mindie.json": {
+    "sha256": "66bbc83e8e20ef8d0a83434f92e3d31376921d5eb26d53ed9b583c18120293c4",
+    "bytes": 4205
+  },
+  "fp16-tp2-18gib/status.json": {
+    "sha256": "8df8b07759a3a2a49543b8b6ac8c1a5bc81f981c8ee9426d147f3f07978582e6",
+    "bytes": 672
+  },
+  "fp16-tp2-18gib/npu_memory.txt": {
+    "sha256": "8809df1515bc19d2727657fc6a0d39490d1c7aa34192f6bfa64eb28aabe00e25",
+    "bytes": 74590
+  },
+  "fp16-tp2-18gib/host_memory.jsonl": {
+    "sha256": "e954185a5d5aca2432e206d62726fe1f7c6ce6276365b21242cdf33459e67704",
+    "bytes": 6313
+  },
+  "fp16-tp2-18gib/reservation.txt": {
+    "sha256": "69e69833c9a249e26035b04cc3685bb8d81f7a1826312206ab99db323350550e",
+    "bytes": 3047
+  },
+  "fp16-tp2-18gib/reservation_ready.json": {
+    "sha256": "90e3dd209a239cd37732973108c5bd875149b6869fa2556735767ce740eb9045",
+    "bytes": 351
+  },
+  "fp16-tp2-18gib/mindie.txt": {
+    "sha256": "f43c3fd895c14167751df20fa313cfda0bbe0f314a19ff818801abed5a461ec4",
+    "bytes": 35771
+  },
+  "fp16-tp2-18gib/vendor_logs/mindie-llm_441705_20261208191119179.txt": {
+    "sha256": "99405623bb5ea267bb9ef4aa11c8dfa19d7898713b653761eab183606f896610",
+    "bytes": 4875
+  },
+  "fp16-tp2-18gib/vendor_logs/mindie-llm_441707_20261208191119179.txt": {
+    "sha256": "7d517156006228b73e3fbdbb1a491cda30c04fd75ef56f1f71d840b405f3b7d2",
+    "bytes": 4876
+  },
+  "fp16-tp2-18gib/vendor_logs/mindie-llmmodels_441705_20261208191129153.txt": {
+    "sha256": "7cf6b4c3ef7fdd9b607306ef770a6d76b1d2d6d13514cb952acc2c0c6674fdcb",
+    "bytes": 698
+  },
+  "fp16-tp2-18gib/vendor_logs/mindie-llmmodels_441707_20261208191129086.txt": {
+    "sha256": "2c1356ef465ab26844e8db966345524b3ad5019a1042e9dc2603d06e9352f384",
+    "bytes": 698
+  },
+  "fp16-tp2-18gib/vendor_logs/mindie-llm_441673_20261208191118591.txt": {
+    "sha256": "05ea59293aa86b84a7de2f8e3b82337ce5481e11f1238ceb260c8ea4eb0d5db1",
+    "bytes": 658
+  },
+  "w8a8-tp2-18gib/arguments.json": {
+    "sha256": "f242a73c2e688d27c86699b1babe278ebaeb36e0a58df05d2595f13d3da3170e",
+    "bytes": 626
+  },
+  "w8a8-tp2-18gib/runtime_environment.json": {
+    "sha256": "da58afd24f93b0d080f788a21981d38f16b9a7e1dd45483ae922b1ea8ed3efed",
+    "bytes": 187
+  },
+  "w8a8-tp2-18gib/mindie.json": {
+    "sha256": "f774fa148a2641d8ab83a8174a944ffa0754d45659db1a0e03f4b27e5ed16684",
+    "bytes": 4205
+  },
+  "w8a8-tp2-18gib/status.json": {
+    "sha256": "583d8463ffb350512c4e4672f09bdc50d34d3955d568522065cd6e61d9bd5fcf",
+    "bytes": 634
+  },
+  "w8a8-tp2-18gib/npu_memory.txt": {
+    "sha256": "ec4e102aca7ab48fd93814e1da128b4d2ae0c0c82308479fb2cba82575310997",
+    "bytes": 90527
+  },
+  "w8a8-tp2-18gib/host_memory.jsonl": {
+    "sha256": "7bb4fa3ee0e84d7ebabf994f1e754dcbef7f85ac17ac7612a70c9a1302958704",
+    "bytes": 7619
+  },
+  "w8a8-tp2-18gib/reservation.txt": {
+    "sha256": "b4be2a4a66a5e0c518f067ef20463078ef0aee7deeff3bceb8805c8c9cf791e9",
+    "bytes": 3047
+  },
+  "w8a8-tp2-18gib/reservation_ready.json": {
+    "sha256": "0e6cb11dae6a7d9938b923f3814b39f9158ecc93b156917678cf68ae9423edd5",
+    "bytes": 351
+  },
+  "w8a8-tp2-18gib/mindie.txt": {
+    "sha256": "f20298187c83f6fb32e3e11c6ba143c908a40033370e5658a7eb5d444e92b61c",
+    "bytes": 28545
+  },
+  "w8a8-tp2-18gib/client.txt": {
+    "sha256": "51d36fe65f335b12f1977be402805a38a04a33b75184dc9f879754879a1fee1f",
+    "bytes": 611
+  },
+  "w8a8-tp2-18gib/performance_workload.json": {
+    "sha256": "452a2b0f9397d3e284eabbba2c4bfc1b3675ef43f123a776bd10b640fe48dfa6",
+    "bytes": 32713
+  },
+  "w8a8-tp2-18gib/performance_warmup.jsonl": {
+    "sha256": "07ff04fe785d8449711781a7297106ed9a662431537f3b14f99562fe5d55187b",
+    "bytes": 3197
+  },
+  "w8a8-tp2-18gib/performance_r01_requests.jsonl": {
+    "sha256": "4273f789280390a3777f069a5beb2f0d46a988c4ef053333080b6b8f1874ca8e",
+    "bytes": 42258
+  },
+  "w8a8-tp2-18gib/performance_r01_summary.json": {
+    "sha256": "f751b15f3a25284d7ca810ad5506f96dbb291276f7b19bfeb782ed5c5ddf1bb9",
+    "bytes": 693
+  },
+  "w8a8-tp2-18gib/status_before_user_stop.json": {
+    "sha256": "583d8463ffb350512c4e4672f09bdc50d34d3955d568522065cd6e61d9bd5fcf",
+    "bytes": 634
+  },
+  "w8a8-tp2-18gib/vendor_logs/mindie-llm_444434_20261208191416406.txt": {
+    "sha256": "23331b4b2f2c28caa5a0ad87d17075963391b9d131aa1de11fed1bc375fa7c0a",
+    "bytes": 172
+  },
+  "w8a8-tp2-18gib/vendor_logs/mindie-llm_444466_20261208191416179.txt": {
+    "sha256": "5ea5f66906abd5134ebfb9540501fb2defa1b95297817de142c097944013ac0e",
+    "bytes": 237
+  },
+  "w8a8-tp2-18gib/vendor_logs/mindie-llm_444468_20261208191416179.txt": {
+    "sha256": "4cfa6d1ca3777f31e9840ba434388164e8d00a414ef1cdfd9d8a62143e528164",
+    "bytes": 237
+  },
+  "fp16-tp2-20gib/arguments.json": {
+    "sha256": "68adb7d64f0bee602864130d62f67aa3e4690702c4e270ac3782439590b523ab",
+    "bytes": 626
+  },
+  "fp16-tp2-20gib/runtime_environment.json": {
+    "sha256": "da58afd24f93b0d080f788a21981d38f16b9a7e1dd45483ae922b1ea8ed3efed",
+    "bytes": 187
+  },
+  "fp16-tp2-20gib/mindie.json": {
+    "sha256": "66bbc83e8e20ef8d0a83434f92e3d31376921d5eb26d53ed9b583c18120293c4",
+    "bytes": 4205
+  },
+  "fp16-tp2-20gib/status.json": {
+    "sha256": "4cc21f285483b1961e8cc2b05eb9fab160d28357372b5321599f33777ce5169a",
+    "bytes": 660
+  },
+  "fp16-tp2-20gib/npu_memory.txt": {
+    "sha256": "44c325b2ab092c6d0a3cd09898baa10dc454f13ba9117032137c3c15dd703aae",
+    "bytes": 81744
+  },
+  "fp16-tp2-20gib/host_memory.jsonl": {
+    "sha256": "a0c50c71e53ddc75e3ff80e5a44c65f2f3f2b458359858ca8efa78f751544d17",
+    "bytes": 6685
+  },
+  "fp16-tp2-20gib/reservation.txt": {
+    "sha256": "234f31be208c630bc4680ce61329fc22f2f616048c6a57f16f526cd80c493e77",
+    "bytes": 3047
+  },
+  "fp16-tp2-20gib/reservation_ready.json": {
+    "sha256": "553cb8695d9d3868bdb3578b49e02a7ba0d67763a789fa60ee5202007651e9cc",
+    "bytes": 351
+  },
+  "fp16-tp2-20gib/mindie.txt": {
+    "sha256": "0aca29234b0543eabd79cecb85b4fae7d102dd817ba3e779db6d4a04c8120fa8",
+    "bytes": 36440
+  },
+  "fp16-tp2-20gib/status_before_stop.json": {
+    "sha256": "cb7bc6a21b8712fa7a84c79121c837054c820e3c8cccde6f194970f7046eb5da",
+    "bytes": 539
+  }
+}

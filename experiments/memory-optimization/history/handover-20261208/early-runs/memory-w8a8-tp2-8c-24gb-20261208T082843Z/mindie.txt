@@ -1,0 +1,143 @@
+g_mainPid = 270357
+LogLevelDynamicHandler start
+ConfigManager: Load Config from /workspace/communication_optimization/results/memory-w8a8-tp2-8c-24gb-20261208T082843Z/mindie.json.
+The configName speculationGamma is not found, use default value.
+[ConfigManager::ExecuteConfigInteractions] Configuration interactions completed successfully
+[ConfigManager::InitConfigManager] Successfully init config manager
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+LogLevelDynamicHandler start
+LogLevelDynamicHandler start
+Loading selected layers:   0%|          | 0/48 [00:00<?, ?layer/s]Loading selected layers:   2%|▏         | 1/48 [00:00<00:25,  1.88layer/s]Loading selected layers:   4%|▍         | 2/48 [00:01<00:27,  1.69layer/s]Loading selected layers:   6%|▋         | 3/48 [00:02<00:31,  1.42layer/s]Loading selected layers:   8%|▊         | 4/48 [00:02<00:27,  1.63layer/s]Loading selected layers:  10%|█         | 5/48 [00:02<00:24,  1.78layer/s]Loading selected layers:  12%|█▎        | 6/48 [00:03<00:21,  1.94layer/s]Loading selected layers:  15%|█▍        | 7/48 [00:03<00:20,  2.02layer/s]Loading selected layers:  17%|█▋        | 8/48 [00:04<00:18,  2.17layer/s]Loading selected layers:  19%|█▉        | 9/48 [00:04<00:17,  2.28layer/s]Loading selected layers:  21%|██        | 10/48 [00:05<00:16,  2.30layer/s]Loading selected layers:  23%|██▎       | 11/48 [00:05<00:15,  2.39layer/s]Loading selected layers:  25%|██▌       | 12/48 [00:05<00:14,  2.47layer/s]Loading selected layers:  27%|██▋       | 13/48 [00:06<00:14,  2.47layer/s]Loading selected layers:  29%|██▉       | 14/48 [00:06<00:14,  2.41layer/s]Loading selected layers:  31%|███▏      | 15/48 [00:06<00:13,  2.51layer/s]Loading selected layers:  33%|███▎      | 16/48 [00:07<00:13,  2.43layer/s]Loading selected layers:  35%|███▌      | 17/48 [00:07<00:12,  2.44layer/s]Loading selected layers:  38%|███▊      | 18/48 [00:08<00:12,  2.46layer/s]Loading selected layers:  40%|███▉      | 19/48 [00:08<00:11,  2.45layer/s]Loading selected layers:  42%|████▏     | 20/48 [00:09<00:11,  2.37layer/s]Loading selected layers:  44%|████▍     | 21/48 [00:09<00:11,  2.35layer/s]Loading selected layers:  46%|████▌     | 22/48 [00:09<00:10,  2.44layer/s]Loading selected layers:  48%|████▊     | 23/48 [00:10<00:10,  2.41layer/s]Loading selected layers:  50%|█████     | 24/48 [00:10<00:10,  2.34layer/s]Loading selected layers:  52%|█████▏    | 25/48 [00:11<00:09,  2.30layer/s]Loading selected layers:  54%|█████▍    | 26/48 [00:11<00:09,  2.21layer/s]Loading selected layers:  56%|█████▋    | 27/48 [00:12<00:09,  2.31layer/s]Loading selected layers:  58%|█████▊    | 28/48 [00:12<00:08,  2.25layer/s]Loading selected layers:  60%|██████    | 29/48 [00:13<00:08,  2.14layer/s]Loading selected layers:  62%|██████▎   | 30/48 [00:13<00:08,  2.16layer/s]Loading selected layers:  65%|██████▍   | 31/48 [00:14<00:08,  2.06layer/s]Loading selected layers:  67%|██████▋   | 32/48 [00:14<00:07,  2.15layer/s]Loading selected layers:  69%|██████▉   | 33/48 [00:14<00:06,  2.20layer/s]Loading selected layers:  71%|███████   | 34/48 [00:15<00:06,  2.24layer/s]Loading selected layers:  73%|███████▎  | 35/48 [00:15<00:05,  2.27layer/s]Loading selected layers:  75%|███████▌  | 36/48 [00:16<00:05,  2.39layer/s]Loading selected layers:  77%|███████▋  | 37/48 [00:16<00:04,  2.43layer/s]Loading selected layers:  79%|███████▉  | 38/48 [00:17<00:04,  2.37layer/s]Loading selected layers:  81%|████████▏ | 39/48 [00:17<00:03,  2.39layer/s]Loading selected layers:  83%|████████▎ | 40/48 [00:17<00:03,  2.43layer/s]Loading selected layers:  85%|████████▌ | 41/48 [00:18<00:02,  2.43layer/s]Loading selected layers:  88%|████████▊ | 42/48 [00:18<00:02,  2.46layer/s]Loading selected layers:  90%|████████▉ | 43/48 [00:19<00:02,  2.45layer/s]Loading selected layers:  92%|█████████▏| 44/48 [00:19<00:01,  2.44layer/s]Loading selected layers:  94%|█████████▍| 45/48 [00:19<00:01,  2.46layer/s]Loading selected layers:  96%|█████████▌| 46/48 [00:20<00:00,  2.48layer/s]Loading selected layers:  98%|█████████▊| 47/48 [00:20<00:00,  1.99layer/s]Loading selected layers: 100%|██████████| 48/48 [00:21<00:00,  2.16layer/s]Loading selected layers: 100%|██████████| 48/48 [00:21<00:00,  2.25layer/s]
+LogLevelDynamicHandler start
+LogLevelDynamicHandler start
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/status.py", line 23, in run
+    super().run()
+  File "/usr/lib64/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/request_router.py", line 122, in do_inference
+    self.initialize(execute_request.config)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/request_router.py", line 106, in initialize
+    initialize_result = self.initialize_impl(config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/request_router.py", line 99, in initialize_impl
+    initialize_result = self.router_impl.initialize(config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/router_impl.py", line 224, in initialize
+    self.generator = Generator(model_config={**model_config.model_config})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 524, in __init__
+    npu_mem = self.warm_up(warmup_param)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 800, in warm_up
+    self._warmup_standard(warmup_params)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1128, in _warmup_standard
+    self._auto_warmup(warmup_params)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1233, in _auto_warmup
+    prefill_output = self._execute_warm_up(requests=prefill_reqs, is_prefill=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1038, in _execute_warm_up
+    generation_output = self.generate_token(input_metadata, warmup=True)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 709, in generate_token
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 659, in generate_token
+    generation_output = self.plugin_manager.generate_token(input_metadata, warmup=warmup)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/decorators/time_decorator.py", line 99, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/plugins/plugin_manager.py", line 389, in generate_token
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/plugins/plugin_manager.py", line 333, in generate_token
+    result = self.generator_backend.forward(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/decorators/time_decorator.py", line 77, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/adapter/generator_torch.py", line 227, in forward
+    logits = self._forward(model_inputs, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/adapter/generator_torch.py", line 742, in _forward
+    logits = self.model_wrapper.forward(model_inputs, self.cache_pool.npu_cache, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 169, in forward
+    result = self.forward_from_model_inputs(model_inputs, npu_cache, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 288, in forward_from_model_inputs
+    result = self.forward_tensor(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 375, in forward_tensor
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 360, in forward_tensor
+    result = self.model_runner.forward(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/runner/model_runner.py", line 102, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/runner/model_runner.py", line 1067, in forward
+    res = self.model.forward(**kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/models/qwen2/flash_causal_qwen2.py", line 934, in forward
+    self.init_ascend_weight()
+  File "/usr/local/Ascend/atb-models/atb_llm/models/qwen2/flash_causal_qwen2.py", line 443, in init_ascend_weight
+    weight_wrapper = self.get_weights()
+                     ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/models/qwen2/flash_causal_qwen2.py", line 260, in get_weights
+    weight_wrapper.register_layer_kvquant(layer)
+  File "/usr/local/Ascend/atb-models/atb_llm/utils/data/weight_wrapper.py", line 249, in register_layer_kvquant
+    raise AssertionError('run register_layer_kvquant failed')
+AssertionError: run register_layer_kvquant failed
+Daemon is killing, please wait about 15 seconds...
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/status.py", line 23, in run
+    super().run()
+Traceback (most recent call last):
+  File "/usr/lib64/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/status.py", line 23, in run
+    super().run()
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_listener/shared_mem_communication.py", line 353, in _process_incoming_requests
+    request = channel.receive_message(ExecuteRequest)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_listener/shared_mem_communication.py", line 132, in receive_message
+    raise ValueError(f"Invalid message length: {msg_length}")
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_listener/shared_mem_communication.py", line 353, in _process_incoming_requests
+    request = channel.receive_message(ExecuteRequest)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Invalid message length: 0
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_listener/shared_mem_communication.py", line 132, in receive_message
+    raise ValueError(f"Invalid message length: {msg_length}")
+Traceback (most recent call last):
+ValueError: Invalid message length: 0
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/status.py", line 23, in run
+    super().run()
+  File "/usr/lib64/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_listener/shared_mem_communication.py", line 353, in _process_incoming_requests
+    request = channel.receive_message(ExecuteRequest)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_listener/shared_mem_communication.py", line 132, in receive_message
+    raise ValueError(f"Invalid message length: {msg_length}")
+ValueError: Invalid message length: 0
+Waiting for subprocess exits for 1/15 seconds.
+Waiting for subprocess exits for 2/15 seconds.
+Waiting for subprocess exits for 3/15 seconds.
+Waiting for subprocess exits for 4/15 seconds.
+Waiting for subprocess exits for 5/15 seconds.
+Waiting for subprocess exits for 6/15 seconds.
+Waiting for subprocess exits for 7/15 seconds.
+Waiting for subprocess exits for 8/15 seconds.
+Waiting for subprocess exits for 9/15 seconds.
+Waiting for subprocess exits for 10/15 seconds.
+Waiting for subprocess exits for 11/15 seconds.
+Waiting for subprocess exits for 12/15 seconds.
+Waiting for subprocess exits for 13/15 seconds.
+Waiting for subprocess exits for 14/15 seconds.
+Waiting for subprocess exits for 15/15 seconds.
+Timeout reached, some subprocesses still alive. Force to kill them.

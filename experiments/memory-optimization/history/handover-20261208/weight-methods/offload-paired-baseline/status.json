@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "started_unix": 1796732169.260597,
+  "reservation": [
+    {
+      "device": 0,
+      "total_bytes": 46429265920,
+      "free_before_bytes": 45235310592,
+      "reserved_tensor_bytes": 31276924928,
+      "free_after_bytes": 13827100672
+    },
+    {
+      "device": 1,
+      "total_bytes": 45815480320,
+      "free_before_bytes": 44787474432,
+      "reserved_tensor_bytes": 30830231552,
+      "free_after_bytes": 13831487488
+    }
+  ],
+  "error": "OutOfMemoryError('NPU out of memory. Tried to allocate 136.00 MiB (NPU 0; 43.24 GiB total capacity; 12.41 GiB already allocated; 12.41 GiB current active; 189.11 MiB free; 12.58 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.')",
+  "finished_unix": 1796732226.0992699
+}

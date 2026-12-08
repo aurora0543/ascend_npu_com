@@ -1,0 +1,70 @@
+{
+  "npu_memory.txt": {
+    "sha256": "02cfdbc2ae27cd63911e1f28a485577be99e9e96f1ad1c76d17bcfd70b736140",
+    "bytes": 169898
+  },
+  "mindie.json": {
+    "sha256": "1f9b2f2dcc325eca33c9f80ec73675de42193320db29615e54fc5ae10bc6c398",
+    "bytes": 4294
+  },
+  "prompts.jsonl": {
+    "sha256": "8d58e4f5ffc34f43026b1f6ba11216332f01d0195600b2b14db1b2caeed91762",
+    "bytes": 55441
+  },
+  "ais_bench_50.py": {
+    "sha256": "f3f6d61c5b0f3f834e6e1713926c9a2606707e10270d8124d40597b0995b9c62",
+    "bytes": 1849
+  },
+  "treatment.json": {
+    "sha256": "fbab607ba3d27299496947b5fd2a96b16fb4e18a8d6f30c5340d49f7c98bdea8",
+    "bytes": 235
+  },
+  "run_metadata.txt": {
+    "sha256": "c87ccec5b541c65a7cb8f7da530c2aea1be673d90db5de9b35f39783398a86be",
+    "bytes": 194
+  },
+  "memory_before.txt": {
+    "sha256": "0410ff24568620e954a27ad248266c85ec8a2648191e3e719239334a279ae46a",
+    "bytes": 155
+  },
+  "mindie.txt": {
+    "sha256": "72bb0ed7075e2af77e1bb347349ea9231fe55f7de839f9c41d844874ce1bd4da",
+    "bytes": 28313
+  },
+  "ais_bench.txt": {
+    "sha256": "382f02e12ecd2e85509c9969685cfefa8298d2a524f75659d7c54ebd8ab1d3ec",
+    "bytes": 11985
+  },
+  "metrics.txt": {
+    "sha256": "1b23959a1ffaa8fcc1a1c8bc480e4cd68149071be5b168b85d48c0e640faec6e",
+    "bytes": 220
+  },
+  "request_metrics.csv": {
+    "sha256": "03b7cc1dccb96fe558ed232bf0ec07c24fa0f00f67b84561d821b98b1754fc2e",
+    "bytes": 2924
+  },
+  "slo_summary.json": {
+    "sha256": "df40d460a4929c09edd9f4ef8bf39c459c4661c586bd4a4f74b2eb1c61f71cc0",
+    "bytes": 495
+  },
+  "memory_after.txt": {
+    "sha256": "8c9af570b0cfc6686b55497de6e0489bc139dc4b7c77bacb6ab7859e1e9dfabb",
+    "bytes": 155
+  },
+  "ais_bench/20261208_145523/configs/20261208_145523_220416.py": {
+    "sha256": "0fcf8f7f35deae8d78df0aef6d6fae138b7a7eaa01138a21c0192a2b1f148c76",
+    "bytes": 2170
+  },
+  "ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset_details.json": {
+    "sha256": "434c75bb7db455c5746916522f0244021c057729c35b1bad5df03554fd87ec01",
+    "bytes": 10242
+  },
+  "ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.json": {
+    "sha256": "b9fa86b95fe9c37b93097e316cd0b19020e15cf0e44d3a102517388a701757ee",
+    "bytes": 815
+  },
+  "ais_bench/20261208_145523/performances/mindie-deepseek_r1_distill_qwen_14b-tp2/customdataset.csv": {
+    "sha256": "b3b2d9a8843236946758e6a5f163762abc2acd82a16a33ecaef8e34dedbaf9e4",
+    "bytes": 420
+  }
+}

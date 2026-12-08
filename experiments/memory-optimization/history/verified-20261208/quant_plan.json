@@ -1,0 +1,32 @@
+[
+  [
+    "--label",
+    "stable256",
+    "--requests",
+    "200",
+    "--min-seconds",
+    "300",
+    "--rounds",
+    "3",
+    "--concurrency",
+    "8",
+    "--input-tokens",
+    "256",
+    "--output-tokens",
+    "64"
+  ],
+  [
+    "--label",
+    "gsm8k16",
+    "--prompts",
+    "/workspace/communication_optimization/results/memory-verified/datasets/gsm8k-first16.jsonl",
+    "--requests",
+    "16",
+    "--concurrency",
+    "4",
+    "--output-tokens",
+    "256",
+    "--warmup",
+    "1"
+  ]
+]

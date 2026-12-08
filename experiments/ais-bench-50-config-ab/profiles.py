@@ -44,7 +44,7 @@ def parse_factors(profile):
     return tuple(sorted(factors))
 
 
-def prepare(profile, result, model_dir, port, root, output_tokens):
+def prepare(profile, result, model_dir, port, root, output_tokens, concurrency=50):
     factors = parse_factors(profile)
     result, root = Path(result), Path(root)
     cfg = json.loads((root / "experiments/experiment1-prefix-cache/configs/baseline.json").read_text())
@@ -72,12 +72,13 @@ def prepare(profile, result, model_dir, port, root, output_tokens):
     config_path.chmod(0o640)
     prefix = " ".join(["network"] * 128)
     with (result / "prompts.jsonl").open("w", encoding="utf-8") as stream:
-        for i in range(50):
+        for i in range(int(concurrency)):
             prompt = f"Context: {prefix}. Request {i+1}: Repeat network 100 times, separated by spaces."
             stream.write(json.dumps({"question": prompt}, ensure_ascii=False) + "\n")
     template = (root / "experiments/ais-bench-50-config-ab/ais_bench_50.py").read_text()
     template = template.replace('abbr="mindie-qwen25-7b-tp2", path=model_dir, model="qwen25_7b"',
                                 f'abbr="mindie-{model_name}-tp{len(devices)}", path=model_dir, model="{model_name}"')
+    template = template.replace("batch_size=50", f"batch_size={int(concurrency)}")
     for marker, value in (("\"__MODEL_DIR__\"", json.dumps(str(Path(model_dir).resolve()))),
                           ("\"__DATA_PATH__\"", json.dumps(str((result / "prompts.jsonl").resolve()))),
                           ("__PORT__", str(port)), ("__OUTPUT_TOKENS__", str(output_tokens))):
@@ -92,10 +93,10 @@ def prepare(profile, result, model_dir, port, root, output_tokens):
         },
     }, ensure_ascii=False, indent=2) + "\n")
     (result / "run_metadata.txt").write_text(
-        f"profile={profile}\nfactors={'+'.join(factors)}\nconcurrency=50\n"
+        f"profile={profile}\nfactors={'+'.join(factors)}\nconcurrency={int(concurrency)}\n"
         f"output_token_cap={output_tokens}\nexported_metrics=TTFT,TPOT,SLO\nHCCL settings=MindIE defaults\n")
 
 
 if __name__ == "__main__":
     import sys
-    prepare(*sys.argv[1:])
+    prepare(*sys.argv[1:7], concurrency=int(sys.argv[7]) if len(sys.argv) > 7 else 50)

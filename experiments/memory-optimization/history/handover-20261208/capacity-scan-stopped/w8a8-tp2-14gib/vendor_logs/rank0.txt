@@ -1,0 +1,49 @@
+[2026-12-08 19:00:23,162] [426531] [281465088700832] [llm] [ERROR] [atb_model_wrapper.py-374] : Error in forward_tensor: Device out of memory during a previous asynchronous step (Execute). Error code: MIE05E000005. Enable log: export ASCEND_GLOBAL_LOG_LEVEL=3, export ASCEND_SLOG_PRINT_TO_STDOUT=1 to find the first error. For more details, see the MindIE official document.
+
+[2026-12-08 19:00:23,163] [426531] [281465088700832] [llm] [ERROR] [plugin_manager.py-385] : Error encountered in generate_token (trace_ids=[None, None, None, None]). trigger recovery or terminate inference thread. Error: Device out of memory during a previous asynchronous step (Execute). Error code: MIE05E000005. Enable log: export ASCEND_GLOBAL_LOG_LEVEL=3, export ASCEND_SLOG_PRINT_TO_STDOUT=1 to find the first error. For more details, see the MindIE official document.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/plugins/plugin_manager.py", line 333, in generate_token
+    result = self.generator_backend.forward(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/decorators/time_decorator.py", line 77, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/adapter/generator_torch.py", line 227, in forward
+    logits = self._forward(model_inputs, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/adapter/generator_torch.py", line 742, in _forward
+    logits = self.model_wrapper.forward(model_inputs, self.cache_pool.npu_cache, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 169, in forward
+    result = self.forward_from_model_inputs(model_inputs, npu_cache, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 288, in forward_from_model_inputs
+    result = self.forward_tensor(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 375, in forward_tensor
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 360, in forward_tensor
+    result = self.model_runner.forward(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/runner/model_runner.py", line 102, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/runner/model_runner.py", line 1067, in forward
+    res = self.model.forward(**kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/models/qwen2/flash_causal_qwen2.py", line 949, in forward
+    logits = self.execute_ascend_operator(acl_inputs, acl_param, is_prefill, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/models/qwen2/flash_causal_qwen2.py", line 791, in execute_ascend_operator
+    acl_model_out = self.graph_manager.select_and_execute(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/models/base/graph_manager/graph_manager.py", line 143, in select_and_execute
+    return graph.execute(inputs, runtime_param, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/models/base/graph_manager/graph_wrapper.py", line 43, in execute
+    model_out = self.atb_graph.execute(inputs, runtime_params)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Device out of memory during a previous asynchronous step (Execute). Error code: MIE05E000005. Enable log: export ASCEND_GLOBAL_LOG_LEVEL=3, export ASCEND_SLOG_PRINT_TO_STDOUT=1 to find the first error. For more details, see the MindIE official document.
+
+[2026-12-08 19:00:23,170] [426531] [281465088700832] [llm] [ERROR] [generator.py-696] : TEXT_GENERATOR_OUT_OF_MEMORY fault happened in warmup, error code: MIE05E01000A.
+[2026-12-08 19:00:23,171] [426531] [281465088700832] [llm] [ERROR] [status.py-31] : TEXT_GENERATOR_OUT_OF_MEMORY fault happened and will be reported to Llm engine witherror code: MIE05E01000A.

@@ -1,0 +1,10 @@
+{
+  "model": "models/DeepSeek-R1-Distill-Qwen-14B-FP16",
+  "result": "results/memory-verified/transformers-offload16",
+  "available_gib": 24.0,
+  "resident_gib": 16,
+  "output_tokens": 32,
+  "requests": 4,
+  "prompts": null,
+  "device": 0
+}

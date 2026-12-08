@@ -1,0 +1,196 @@
+g_mainPid = 417707
+LogLevelDynamicHandler start
+ConfigManager: Load Config from /workspace/communication_optimization/results/memory-dual-verified/w8a8-tp2-13gib-short/mindie.json.
+The configName speculationGamma is not found, use default value.
+[ConfigManager::ExecuteConfigInteractions] Configuration interactions completed successfully
+[ConfigManager::InitConfigManager] Successfully init config manager
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/usr/local/lib64/python3.11/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: 'Could not load this library: /usr/local/lib64/python3.11/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+LogLevelDynamicHandler start
+LogLevelDynamicHandler start
+Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   0%|          | Completed | 0/293 [00:00<?, ?module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   1%|          | Completed | 3/293 [00:03<05:42,  1.18s/module]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   2%|▏         | Completed | 5/293 [00:03<03:05,  1.55module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   2%|▏         | Completed | 6/293 [00:03<02:35,  1.85module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   2%|▏         | Completed | 7/293 [00:04<02:13,  2.15module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   3%|▎         | Completed | 10/293 [00:04<01:06,  4.25module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   4%|▍         | Completed | 12/293 [00:04<00:55,  5.06module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   5%|▍         | Completed | 14/293 [00:04<00:51,  5.47module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   5%|▌         | Completed | 16/293 [00:04<00:39,  7.02module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   6%|▌         | Completed | 18/293 [00:05<00:36,  7.49module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   7%|▋         | Completed | 20/293 [00:05<00:37,  7.25module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   8%|▊         | Completed | 23/293 [00:05<00:28,  9.47module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:   9%|▊         | Completed | 25/293 [00:06<00:39,  6.72module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  10%|▉         | Completed | 29/293 [00:06<00:25, 10.51module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  11%|█         | Completed | 31/293 [00:06<00:26,  9.99module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  12%|█▏        | Completed | 35/293 [00:06<00:18, 14.31module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  13%|█▎        | Completed | 38/293 [00:07<00:24, 10.50module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  14%|█▍        | Completed | 41/293 [00:07<00:19, 12.69module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  15%|█▍        | Completed | 43/293 [00:07<00:25,  9.90module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  16%|█▌        | Completed | 47/293 [00:07<00:18, 13.00module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  17%|█▋        | Completed | 49/293 [00:08<00:25,  9.63module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  18%|█▊        | Completed | 53/293 [00:08<00:18, 12.75module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  19%|█▉        | Completed | 55/293 [00:08<00:28,  8.25module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  20%|██        | Completed | 60/293 [00:08<00:18, 12.76module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  22%|██▏       | Completed | 63/293 [00:09<00:19, 11.85module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  22%|██▏       | Completed | 65/293 [00:09<00:18, 12.65module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  23%|██▎       | Completed | 67/293 [00:09<00:25,  8.78module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  24%|██▍       | Completed | 71/293 [00:10<00:18, 11.76module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  25%|██▍       | Completed | 73/293 [00:10<00:28,  7.69module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  27%|██▋       | Completed | 78/293 [00:10<00:21,  9.86module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  27%|██▋       | Completed | 80/293 [00:11<00:24,  8.66module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  28%|██▊       | Completed | 83/293 [00:11<00:20, 10.45module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  29%|██▉       | Completed | 85/293 [00:11<00:27,  7.62module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  31%|███       | Completed | 91/293 [00:12<00:20,  9.78module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  32%|███▏      | Completed | 95/293 [00:12<00:15, 12.58module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  33%|███▎      | Completed | 97/293 [00:12<00:17, 11.13module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  35%|███▍      | Completed | 102/293 [00:12<00:12, 15.20module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  36%|███▌      | Completed | 105/293 [00:13<00:12, 15.64module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  37%|███▋      | Completed | 108/293 [00:13<00:11, 15.82module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  38%|███▊      | Completed | 110/293 [00:13<00:17, 10.62module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  39%|███▊      | Completed | 113/293 [00:13<00:13, 12.90module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  39%|███▉      | Completed | 115/293 [00:14<00:19,  9.32module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  40%|████      | Completed | 118/293 [00:14<00:14, 11.90module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  41%|████      | Completed | 120/293 [00:14<00:17, 10.06module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  42%|████▏     | Completed | 122/293 [00:14<00:18,  9.12module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  43%|████▎     | Completed | 125/293 [00:15<00:14, 11.26module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  43%|████▎     | Completed | 127/293 [00:15<00:23,  7.15module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  45%|████▍     | Completed | 131/293 [00:15<00:15, 10.71module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  45%|████▌     | Completed | 133/293 [00:16<00:23,  6.79module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  46%|████▋     | Completed | 136/293 [00:16<00:17,  8.84module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  47%|████▋     | Completed | 138/293 [00:16<00:17,  8.77module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  48%|████▊     | Completed | 140/293 [00:17<00:18,  8.07module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  49%|████▉     | Completed | 143/293 [00:17<00:14, 10.11module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  49%|████▉     | Completed | 145/293 [00:17<00:21,  6.85module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  51%|█████     | Completed | 150/293 [00:18<00:15,  9.00module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  52%|█████▏    | Completed | 152/293 [00:18<00:16,  8.30module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  53%|█████▎    | Completed | 155/293 [00:18<00:13, 10.20module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  54%|█████▎    | Completed | 157/293 [00:18<00:15,  8.63module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  55%|█████▌    | Completed | 162/293 [00:19<00:10, 12.51module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  56%|█████▌    | Completed | 164/293 [00:19<00:10, 12.76module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  58%|█████▊    | Completed | 169/293 [00:19<00:10, 11.74module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  59%|█████▉    | Completed | 173/293 [00:19<00:08, 14.58module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  60%|█████▉    | Completed | 175/293 [00:20<00:10, 10.89module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  61%|██████▏   | Completed | 180/293 [00:20<00:08, 13.88module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  62%|██████▏   | Completed | 182/293 [00:20<00:09, 12.15module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  63%|██████▎   | Completed | 185/293 [00:20<00:07, 14.34module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  64%|██████▍   | Completed | 187/293 [00:21<00:11,  9.21module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  65%|██████▌   | Completed | 191/293 [00:21<00:08, 12.15module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  66%|██████▌   | Completed | 193/293 [00:22<00:11,  8.39module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  67%|██████▋   | Completed | 197/293 [00:22<00:08, 11.48module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  68%|██████▊   | Completed | 199/293 [00:22<00:10,  8.56module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  70%|██████▉   | Completed | 204/293 [00:22<00:07, 11.33module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  70%|███████   | Completed | 206/293 [00:23<00:08, 10.42module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  71%|███████▏  | Completed | 209/293 [00:23<00:06, 12.67module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  72%|███████▏  | Completed | 211/293 [00:23<00:08,  9.29module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  73%|███████▎  | Completed | 215/293 [00:23<00:06, 12.48module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  74%|███████▍  | Completed | 217/293 [00:24<00:09,  8.15module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  76%|███████▌  | Completed | 222/293 [00:24<00:06, 10.47module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  76%|███████▋  | Completed | 224/293 [00:25<00:07,  8.93module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  77%|███████▋  | Completed | 226/293 [00:25<00:06, 10.13module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  78%|███████▊  | Completed | 228/293 [00:25<00:06, 10.51module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  78%|███████▊  | Completed | 230/293 [00:25<00:07,  8.61module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  80%|███████▉  | Completed | 233/293 [00:25<00:05, 10.77module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  80%|████████  | Completed | 235/293 [00:26<00:07,  8.00module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  82%|████████▏ | Completed | 239/293 [00:26<00:04, 11.97module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  82%|████████▏ | Completed | 241/293 [00:26<00:06,  7.64module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  84%|████████▎ | Completed | 245/293 [00:27<00:04, 10.68module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  84%|████████▍ | Completed | 247/293 [00:27<00:06,  7.08module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  86%|████████▌ | Completed | 251/293 [00:27<00:04, 10.03module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  86%|████████▋ | Completed | 253/293 [00:28<00:05,  6.97module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  88%|████████▊ | Completed | 258/293 [00:28<00:03,  9.56module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  89%|████████▊ | Completed | 260/293 [00:29<00:03,  8.41module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  90%|████████▉ | Completed | 263/293 [00:29<00:03,  9.97module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  90%|█████████ | Completed | 265/293 [00:29<00:03,  7.09module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  92%|█████████▏| Completed | 269/293 [00:29<00:02,  9.83module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  92%|█████████▏| Completed | 271/293 [00:30<00:03,  7.15module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  94%|█████████▍| Completed | 276/293 [00:30<00:01,  9.25module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  95%|█████████▍| Completed | 278/293 [00:31<00:01,  7.55module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  96%|█████████▌| Completed | 280/293 [00:31<00:01,  8.73module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  96%|█████████▌| Completed | 282/293 [00:31<00:01,  8.34module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  97%|█████████▋| Completed | 284/293 [00:32<00:01,  6.69module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  98%|█████████▊| Completed | 287/293 [00:32<00:00,  8.92module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode:  99%|█████████▊| Completed | 289/293 [00:32<00:00,  5.91module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode: 100%|██████████| Completed | 293/293 [00:35<00:00,  2.53module/s]Loading safetensors checkpoint shards in the lazy mode: Loading safetensors checkpoint shards in the lazy mode: 100%|██████████| Completed | 293/293 [00:35<00:00,  8.18module/s]
+LogLevelDynamicHandler start
+LogLevelDynamicHandler start
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/status.py", line 23, in run
+    super().run()
+  File "/usr/lib64/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/request_router.py", line 122, in do_inference
+    self.initialize(execute_request.config)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/request_router.py", line 106, in initialize
+    initialize_result = self.initialize_impl(config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/request_router.py", line 99, in initialize_impl
+    initialize_result = self.router_impl.initialize(config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/router_impl.py", line 224, in initialize
+    self.generator = Generator(model_config={**model_config.model_config})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 524, in __init__
+    npu_mem = self.warm_up(warmup_param)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 780, in warm_up
+    self._warmup_specified(warmup_params, npu_mem * (1024**3))
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1132, in _warmup_specified
+    self._warmup_standard(warmup_params)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1128, in _warmup_standard
+    self._auto_warmup(warmup_params)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1233, in _auto_warmup
+    prefill_output = self._execute_warm_up(requests=prefill_reqs, is_prefill=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1048, in _execute_warm_up
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1038, in _execute_warm_up
+    generation_output = self.generate_token(input_metadata, warmup=True)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 709, in generate_token
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 659, in generate_token
+    generation_output = self.plugin_manager.generate_token(input_metadata, warmup=warmup)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/decorators/time_decorator.py", line 99, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/plugins/plugin_manager.py", line 389, in generate_token
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/plugins/plugin_manager.py", line 333, in generate_token
+    result = self.generator_backend.forward(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/decorators/time_decorator.py", line 77, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/adapter/generator_torch.py", line 227, in forward
+    logits = self._forward(model_inputs, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/adapter/generator_torch.py", line 742, in _forward
+    logits = self.model_wrapper.forward(model_inputs, self.cache_pool.npu_cache, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 169, in forward
+    result = self.forward_from_model_inputs(model_inputs, npu_cache, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 288, in forward_from_model_inputs
+    result = self.forward_tensor(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 375, in forward_tensor
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 360, in forward_tensor
+    result = self.model_runner.forward(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/runner/model_runner.py", line 102, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/runner/model_runner.py", line 1067, in forward
+    res = self.model.forward(**kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/models/qwen2/flash_causal_qwen2.py", line 934, in forward
+    self.init_ascend_weight()
+  File "/usr/local/Ascend/atb-models/atb_llm/models/qwen2/flash_causal_qwen2.py", line 610, in init_ascend_weight
+    self.graph_manager.set_param(CPP_QWEN_MODEL_CLASS_NAME, encoder_param, specified_params)
+  File "/usr/local/Ascend/atb-models/atb_llm/models/base/graph_manager/graph_manager.py", line 98, in set_param
+    graph.set_param(model_type, matched_params if matched_params is not None else params)
+  File "/usr/local/Ascend/atb-models/atb_llm/models/base/graph_manager/graph_wrapper.py", line 34, in set_param
+    self.atb_graph.set_param(json.dumps({**params, **self.feature_params}))
+RuntimeError: Build model graph failed. enable log: export ASCEND_SLOG_PRINT_TO_STDOUT=1, export ASCEND_GLOBAL_LOG_LEVEL=3 to find the first error. For more details, see the MindIE official document.
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/status.py", line 23, in run
+    super().run()
+  File "/usr/lib64/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/request_router.py", line 122, in do_inference
+    self.initialize(execute_request.config)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/request_router.py", line 106, in initialize
+    initialize_result = self.initialize_impl(config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/request_router.py", line 99, in initialize_impl
+    initialize_result = self.router_impl.initialize(config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/connector/request_router/router_impl.py", line 224, in initialize
+    self.generator = Generator(model_config={**model_config.model_config})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 524, in __init__
+    npu_mem = self.warm_up(warmup_param)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 780, in warm_up
+    self._warmup_specified(warmup_params, npu_mem * (1024**3))
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1132, in _warmup_specified
+    self._warmup_standard(warmup_params)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1128, in _warmup_standard
+    self._auto_warmup(warmup_params)
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1233, in _auto_warmup
+    prefill_output = self._execute_warm_up(requests=prefill_reqs, is_prefill=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1048, in _execute_warm_up
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 1038, in _execute_warm_up
+    generation_output = self.generate_token(input_metadata, warmup=True)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 709, in generate_token
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/generator.py", line 659, in generate_token
+    generation_output = self.plugin_manager.generate_token(input_metadata, warmup=warmup)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/decorators/time_decorator.py", line 99, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/plugins/plugin_manager.py", line 389, in generate_token
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/plugins/plugin_manager.py", line 333, in generate_token
+    result = self.generator_backend.forward(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/utils/decorators/time_decorator.py", line 77, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/adapter/generator_torch.py", line 227, in forward
+    logits = self._forward(model_inputs, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/text_generator/adapter/generator_torch.py", line 742, in _forward
+    logits = self.model_wrapper.forward(model_inputs, self.cache_pool.npu_cache, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 169, in forward
+    result = self.forward_from_model_inputs(model_inputs, npu_cache, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 288, in forward_from_model_inputs
+    result = self.forward_tensor(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 375, in forward_tensor
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/mindie_llm/modeling/model_wrapper/atb/atb_model_wrapper.py", line 360, in forward_tensor
+    result = self.model_runner.forward(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/runner/model_runner.py", line 102, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/runner/model_runner.py", line 1067, in forward
+    res = self.model.forward(**kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/atb-models/atb_llm/models/qwen2/flash_causal_qwen2.py", line 934, in forward
+    self.init_ascend_weight()
+  File "/usr/local/Ascend/atb-models/atb_llm/models/qwen2/flash_causal_qwen2.py", line 610, in init_ascend_weight
+    self.graph_manager.set_param(CPP_QWEN_MODEL_CLASS_NAME, encoder_param, specified_params)
+  File "/usr/local/Ascend/atb-models/atb_llm/models/base/graph_manager/graph_manager.py", line 98, in set_param
+    graph.set_param(model_type, matched_params if matched_params is not None else params)
+  File "/usr/local/Ascend/atb-models/atb_llm/models/base/graph_manager/graph_wrapper.py", line 34, in set_param
+    self.atb_graph.set_param(json.dumps({**params, **self.feature_params}))
+RuntimeError: Build model graph failed. enable log: export ASCEND_SLOG_PRINT_TO_STDOUT=1, export ASCEND_GLOBAL_LOG_LEVEL=3 to find the first error. For more details, see the MindIE official document.
+
+Daemon is killing, please wait about 15 seconds...
+Waiting for subprocess exits for 1/15 seconds.
+Waiting for subprocess exits for 2/15 seconds.
+Waiting for subprocess exits for 3/15 seconds.
+Waiting for subprocess exits for 4/15 seconds.
+Waiting for subprocess exits for 5/15 seconds.
+Waiting for subprocess exits for 6/15 seconds.
+Waiting for subprocess exits for 7/15 seconds.
+Waiting for subprocess exits for 8/15 seconds.
+Waiting for subprocess exits for 9/15 seconds.
+Waiting for subprocess exits for 10/15 seconds.
+Waiting for subprocess exits for 11/15 seconds.
+Waiting for subprocess exits for 12/15 seconds.
+Waiting for subprocess exits for 13/15 seconds.
+Waiting for subprocess exits for 14/15 seconds.
+Waiting for subprocess exits for 15/15 seconds.
+Timeout reached, some subprocesses still alive. Force to kill them.

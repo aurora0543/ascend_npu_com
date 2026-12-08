@@ -1,0 +1,25 @@
+{
+  "status": "failed",
+  "started_unix": 1796728260.5521991,
+  "updated_unix": 1796728368.549467,
+  "reservation": [
+    {
+      "device": 0,
+      "total_bytes": 46429265920,
+      "free_before_bytes": 43287232512,
+      "reserved_tensor_bytes": 23959961600,
+      "free_after_bytes": 19228188672
+    },
+    {
+      "device": 1,
+      "total_bytes": 45815480320,
+      "free_before_bytes": 44789633024,
+      "reserved_tensor_bytes": 25463619584,
+      "free_after_bytes": 19219742720
+    }
+  ],
+  "stage": "loading_or_initializing",
+  "failure_stage": "warmup",
+  "error": "RuntimeError('Vendor reports failure during warmup')",
+  "finished_unix": 1796728368.5494623
+}

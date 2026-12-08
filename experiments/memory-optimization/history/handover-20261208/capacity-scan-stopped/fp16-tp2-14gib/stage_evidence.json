@@ -1,0 +1,6 @@
+{
+  "phase": "weight_loading",
+  "sources": [
+    "vendor_logs/rank0.txt"
+  ]
+}

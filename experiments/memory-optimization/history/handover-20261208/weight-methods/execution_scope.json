@@ -1,0 +1,10 @@
+{
+  "single_card_expansion": false,
+  "capacity_scan": false,
+  "kv_methods": false,
+  "quantization": "reuse existing deployment evidence; finish paired quality",
+  "offload": "two NPUs + CPU; independent Transformers; sequential not TP",
+  "sparse": "compatibility review and evidence; no unverified model-level success claim",
+  "partition": "two unequal-memory NPUs; total sufficient; no CPU/disk fallback",
+  "updated_unix": 1796730494.8074512
+}

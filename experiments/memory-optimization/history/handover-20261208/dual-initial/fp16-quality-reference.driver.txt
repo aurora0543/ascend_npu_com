@@ -1,0 +1,2 @@
+SERVICE READY /workspace/communication_optimization/results/memory-dual-verified/fp16-quality-reference
+Removed 18 orphaned MindIE IPC files (all instance indices)

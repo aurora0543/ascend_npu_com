@@ -1,0 +1,24 @@
+{
+  "status": "failed",
+  "started_unix": 1796727432.4727142,
+  "updated_unix": 1796727473.4593482,
+  "reservation": [
+    {
+      "device": 0,
+      "total_bytes": 46429265920,
+      "free_before_bytes": 43285995520,
+      "reserved_tensor_bytes": 28254928896,
+      "free_after_bytes": 14914461696
+    },
+    {
+      "device": 1,
+      "total_bytes": 45815480320,
+      "free_before_bytes": 44790321152,
+      "reserved_tensor_bytes": 29758586880,
+      "free_after_bytes": 14908276736
+    }
+  ],
+  "stage": "loading_or_initializing",
+  "error": "RuntimeError('NPU allocation OOM during model loading')",
+  "finished_unix": 1796727473.4593394
+}

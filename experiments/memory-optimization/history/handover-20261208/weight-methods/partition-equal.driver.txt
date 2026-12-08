@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/communication_optimization/experiments/memory-optimization/transformers_offload.py", line 66, in main
+    if len(status['reservation'])!=len(devices) or any(abs(r['free_after_bytes']/1024**3-t)>.125 for r,t in zip(status['reservation'],targets)):raise RuntimeError('Invalid physical HBM reservation')
+                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid physical HBM reservation

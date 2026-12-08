@@ -1,0 +1,6 @@
+Filesystem      Size  Used Avail Use% Mounted on
+shm              16G  670M   16G   5% /dev/shm
+oom_kill_disable 0
+under_oom 0
+oom_kill 1
+oom_kill_local 1

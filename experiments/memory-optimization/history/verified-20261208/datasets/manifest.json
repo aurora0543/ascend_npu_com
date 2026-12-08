@@ -1,0 +1,10 @@
+{
+  "gsm8k": {
+    "source": "https://raw.githubusercontent.com/openai/grade-school-math/refs/heads/master/grade_school_math/data/test.jsonl",
+    "split": "test",
+    "selection": "first 16 rows, chosen before model output",
+    "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "calibration": "BoolQ supplied with ATB; disjoint dataset"
+  },
+  "arithmetic32": "deterministic synthetic sanity set only; not representative model quality"
+}

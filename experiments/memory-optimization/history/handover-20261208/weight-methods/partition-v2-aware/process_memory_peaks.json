@@ -1,0 +1,9 @@
+{
+  "peak_process_MiB": {
+    "device0-pid545094": 33137,
+    "device0-pid544435": 6222,
+    "device1-pid545094": 15235,
+    "device1-pid544435": 24879
+  },
+  "note": "includes separate reservation Python process; identify model process by device_map/status and driver log, do not sum with model footprint"
+}

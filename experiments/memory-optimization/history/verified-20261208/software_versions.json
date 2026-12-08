@@ -1,0 +1,7 @@
+{
+  "torch": "2.9.0",
+  "torch-npu": "2.9.0.post4",
+  "transformers": "4.46.3",
+  "accelerate": "0.34.2",
+  "msmodelslim": "8.2.1"
+}

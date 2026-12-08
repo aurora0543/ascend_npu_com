@@ -1,0 +1,5 @@
+[2026-12-08 19:12:48.843851] [441673] [441703] [llm] [ERROR] [executor.cpp:575] Init result error: Required fields missing in response.
+[2026-12-08 19:12:48.843886] [441673] [441703] [llm] [ERROR] [executor.cpp:278] Invalid initialization response format.
+[2026-12-08 19:12:48.843904] [441673] [441703] [llm] [ERROR] [executor.cpp:260] Failed to send initialization request and handle response.
+[2026-12-08 19:12:48.843908] [441673] [441703] [llm] [ERROR] [executor.cpp:208] Failed to initialize Executor with IPC and launch model.
+[2026-12-08 19:12:48.843911] [441673] [441703] [llm] [ERROR] [executor.cpp:118] Failed to initialize Executor model and sync.
