@@ -1,0 +1,26 @@
+matrix_started=2026-12-08T23:15:19+08:00
+start=2026-12-08T23:15:19+08:00 cell=baseline-b8 rep=1 batch=8 prefix=0
+finish=2026-12-08T23:35:36+08:00 cell=baseline-b8 rep=1 exit=0
+start=2026-12-08T23:35:51+08:00 cell=baseline-b8 rep=2 batch=8 prefix=0
+finish=2026-12-08T23:55:57+08:00 cell=baseline-b8 rep=2 exit=0
+start=2026-12-08T23:56:12+08:00 cell=baseline-b8 rep=3 batch=8 prefix=0
+finish=2026-12-09T00:16:29+08:00 cell=baseline-b8 rep=3 exit=0
+start=2026-12-09T00:16:44+08:00 cell=batch-b16 rep=1 batch=16 prefix=0
+finish=2026-12-09T00:30:22+08:00 cell=batch-b16 rep=1 exit=0
+start=2026-12-09T00:30:37+08:00 cell=batch-b16 rep=2 batch=16 prefix=0
+finish=2026-12-09T00:44:14+08:00 cell=batch-b16 rep=2 exit=0
+start=2026-12-09T00:44:29+08:00 cell=batch-b16 rep=3 batch=16 prefix=0
+finish=2026-12-09T00:58:06+08:00 cell=batch-b16 rep=3 exit=0
+start=2026-12-09T00:58:21+08:00 cell=prefix-b8 rep=1 batch=8 prefix=1
+finish=2026-12-09T01:17:38+08:00 cell=prefix-b8 rep=1 exit=0
+start=2026-12-09T01:17:53+08:00 cell=prefix-b8 rep=2 batch=8 prefix=1
+finish=2026-12-09T01:37:09+08:00 cell=prefix-b8 rep=2 exit=0
+start=2026-12-09T01:37:24+08:00 cell=prefix-b8 rep=3 batch=8 prefix=1
+finish=2026-12-09T01:56:40+08:00 cell=prefix-b8 rep=3 exit=0
+start=2026-12-09T01:56:55+08:00 cell=combined-b16-prefix rep=1 batch=16 prefix=1
+finish=2026-12-09T02:09:25+08:00 cell=combined-b16-prefix rep=1 exit=0
+start=2026-12-09T02:09:40+08:00 cell=combined-b16-prefix rep=2 batch=16 prefix=1
+finish=2026-12-09T02:22:16+08:00 cell=combined-b16-prefix rep=2 exit=0
+start=2026-12-09T02:22:31+08:00 cell=combined-b16-prefix rep=3 batch=16 prefix=1
+finish=2026-12-09T02:35:03+08:00 cell=combined-b16-prefix rep=3 exit=0
+matrix_finished=2026-12-09T02:35:18+08:00

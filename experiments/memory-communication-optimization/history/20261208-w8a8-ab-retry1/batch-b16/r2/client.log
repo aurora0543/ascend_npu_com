@@ -1,0 +1,33 @@
+batch-b16 round=1 completed=50 elapsed_s=26.5
+batch-b16 round=1 completed=100 elapsed_s=46.3
+batch-b16 round=1 completed=150 elapsed_s=66.1
+batch-b16 round=1 completed=200 elapsed_s=85.9
+batch-b16 round=1 completed=250 elapsed_s=105.7
+batch-b16 round=1 completed=300 elapsed_s=125.6
+batch-b16 round=1 completed=350 elapsed_s=145.5
+batch-b16 round=1 completed=400 elapsed_s=165.3
+batch-b16 round=1 completed=450 elapsed_s=191.8
+batch-b16 round=1 completed=500 elapsed_s=209.9
+{"requests": 500, "success": 500, "duration_s": 209.88887497968972, "concurrency": 16, "requests_per_s": 2.38221296887881, "successful_output_tokens_per_s": 152.46163000824384, "ttft_ms": {"mean": 964.9410859420896, "p50": 871.4312999509275, "p95": 1712.5131355132908, "p99": 1716.8001842778176}, "tpot_ms": {"mean": 89.35462530885661, "p50": 88.14402626797792, "p95": 101.3897246141578, "p99": 101.571994206262}, "e2e_ms": {"mean": 6594.282480400056, "p50": 6609.8854397423565, "p95": 6627.5301065295935, "p99": 6631.459333701059}, "note": "raw metrics only; no performance thresholds applied during collection"}
+batch-b16 round=2 completed=50 elapsed_s=26.5
+batch-b16 round=2 completed=100 elapsed_s=46.3
+batch-b16 round=2 completed=150 elapsed_s=66.2
+batch-b16 round=2 completed=200 elapsed_s=86.1
+batch-b16 round=2 completed=250 elapsed_s=105.9
+batch-b16 round=2 completed=300 elapsed_s=125.8
+batch-b16 round=2 completed=350 elapsed_s=145.7
+batch-b16 round=2 completed=400 elapsed_s=165.5
+batch-b16 round=2 completed=450 elapsed_s=192.0
+batch-b16 round=2 completed=500 elapsed_s=210.0
+{"requests": 500, "success": 500, "duration_s": 210.04421072918922, "concurrency": 16, "requests_per_s": 2.3804512310251287, "successful_output_tokens_per_s": 152.34887878560824, "ttft_ms": {"mean": 965.2763006538153, "p50": 867.9593298584223, "p95": 1713.1831065751612, "p99": 1717.1307498402894}, "tpot_ms": {"mean": 89.44357663242235, "p50": 88.06888302344652, "p95": 101.45931512279998, "p99": 101.56139095801683}, "e2e_ms": {"mean": 6600.221628496423, "p50": 6615.096714813262, "p95": 6626.027652900666, "p99": 6630.3396027721465}, "note": "raw metrics only; no performance thresholds applied during collection"}
+batch-b16 round=3 completed=50 elapsed_s=26.5
+batch-b16 round=3 completed=100 elapsed_s=46.3
+batch-b16 round=3 completed=150 elapsed_s=66.2
+batch-b16 round=3 completed=200 elapsed_s=86.0
+batch-b16 round=3 completed=250 elapsed_s=105.9
+batch-b16 round=3 completed=300 elapsed_s=125.8
+batch-b16 round=3 completed=350 elapsed_s=145.6
+batch-b16 round=3 completed=400 elapsed_s=165.5
+batch-b16 round=3 completed=450 elapsed_s=192.0
+batch-b16 round=3 completed=500 elapsed_s=210.1
+{"requests": 500, "success": 500, "duration_s": 210.0547015098855, "concurrency": 16, "requests_per_s": 2.38033234393694, "successful_output_tokens_per_s": 152.34127001196416, "ttft_ms": {"mean": 965.929332613945, "p50": 869.9093647301197, "p95": 1714.7515460383147, "p99": 1717.2033263463527}, "tpot_ms": {"mean": 89.43319347231753, "p50": 88.05068277768672, "p95": 101.46644446289255, "p99": 101.57419941580248}, "e2e_ms": {"mean": 6600.220521369949, "p50": 6615.72769517079, "p95": 6626.933585805818, "p99": 6630.4931287281215}, "note": "raw metrics only; no performance thresholds applied during collection"}

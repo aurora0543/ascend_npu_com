@@ -1,0 +1,1 @@
+[2026-12-09 01:56:09,188] [803462] [281464138166688] [llm] [ERROR] [status.py-34] : Core thread encountered an exception: tid=281464138166688, tname=recover_command, exception_type=ValueError, exception_message=Invalid message length: 0
