@@ -1,0 +1,30 @@
+--- common/src/hccl_test_common.cc
++++ common/src/hccl_test_common.cc
+@@ -874,7 +874,12 @@
+         }
+         HCCLCHECK(HcclCommInitRootInfoConfig(rank_size, &comm_id, rank_id, &config, &hccl_comm));
+     } else {
+-        HCCLCHECK(HcclCommInitRootInfo(rank_size, &comm_id, rank_id, &hccl_comm));
++        HcclCommConfig config = {0};
++        HcclCommConfigInit(&config);
++        const char *qos = getenv("TEST_COMM_QOS");
++        if (qos != nullptr) config.hcclQos = static_cast<uint32_t>(strtoul(qos, nullptr, 10));
++        printf("rank=%u test_comm_qos=%u\n", rank_id, config.hcclQos);
++        HCCLCHECK(HcclCommInitRootInfoConfig(rank_size, &comm_id, rank_id, &config, &hccl_comm));
+     }
+     return 0;
+ }
+@@ -920,7 +925,12 @@
+         // HCCL_COMM_CONFIG_RESERVED 字段小于7，代表当前版本未适配DP场景
+         if (HcclGetCommConfigCapability() < NSLBDP_SUPPORT_VERSION) {
+             printf("The current version of hccl_test does not support the nslb-dp capability.\n");
+-            HCCLCHECK(HcclCommInitRootInfo(rank_size, &comm_id, rank_id, &hccl_comm));
++            HcclCommConfig config = {0};
++        HcclCommConfigInit(&config);
++        const char *qos = getenv("TEST_COMM_QOS");
++        if (qos != nullptr) config.hcclQos = static_cast<uint32_t>(strtoul(qos, nullptr, 10));
++        printf("rank=%u test_comm_qos=%u\n", rank_id, config.hcclQos);
++        HCCLCHECK(HcclCommInitRootInfoConfig(rank_size, &comm_id, rank_id, &config, &hccl_comm));
+             return 0;
+         }
+         // 配置nslb使能的场景 == 1 才生效

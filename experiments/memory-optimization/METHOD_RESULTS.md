@@ -1,6 +1,8 @@
-# 固定多卡权重容量优化：结果索引
+# 模型部署容量优化：结果索引
 
-当前范围仅含权重量化、CPU/NPU权重卸载、稀疏权重压缩、显存感知切分。取消单卡扩展、容量扫描、长稳态复测、KV/Prefix方向。所有旧数据保留，不当作新范围的有效结论。
+运行时缓存实验单独汇总于 [RUNTIME_RESULTS.md](RUNTIME_RESULTS.md)，包括Paged KV Cache的实现边界和14B Prefix Cache A/B；两部分的指标不混为权重容量收益。
+
+部署容量部分包含权重量化、CPU/NPU权重卸载和显存感知切分；稀疏权重压缩仅保留兼容性核查。运行时缓存部分单独按 [RUNTIME_RESULTS.md](RUNTIME_RESULTS.md) 记录。没有扩展7B或进行显存边界扫描。
 
 ## 权重量化
 
@@ -31,6 +33,19 @@ MindIE/ATB标准Qwen2未发现可直接配置的通用权重CPU offload。独立
 ### 完整卸载配对结果
 
 同一Transformers后端、同两卡约13GiB可用、同FP16模型、同prompt和解码：不卸载等层数基线加载OOM；两卡9GiB常驻预算加CPU按需权重成功返回完整答案“The numeric answer to 2 + 3 is 5.”，EOS结束14token。TTFT2.65秒，TPOT5.29秒，E2E71.42秒，单请求输出0.196token/s。NPU0/1峰值allocated约8.58/8.77GiB。该独立推理后端没有HTTP服务初始化验证，不能称MindIE服务部署成功；已经验证模型加载和实际任务完成。异步预取/双缓冲尚未实现，现成同步卸载的代价很大。见`offload_paired_comparison.json`。
+
+## 容量和逐卡显存指标核对
+
+下表来自已归档的原始容量试验；“可用”指启动预留建立后、服务启动前每卡实际free bytes，“峰值”指`npu-smi`整卡采样峰值。数值属于各自试验条件，不能将不同容量点拼成同条件对照。
+
+| 方法/试验 | 优化前后部署与推理 | 权重容量 | 启动前每卡可用HBM | 逐卡加载/运行峰值 | 推理性能与精度 |
+|---|---|---|---|---|---|
+| W8A8 TP2，约14 GiB/卡可用 | FP16在权重加载阶段OOM；该点没有W8A8成功推理的配对记录 | FP16 27.5113 GiB；混合W8A8 18.3993 GiB，减少33.12% | FP16 NPU0/1约13.90/13.89 GiB | FP16失败采样峰值NPU0/1 44,278/30,097 MB；同点W8A8峰值缺失 | FP16无推理指标（不可执行）；不计算该点性能代价 |
+| W8A8 TP2，约16 GiB/卡可用 | FP16服务初始化失败；W8A8完成8/8请求 | 同上 | FP16约15.897/15.893 GiB；W8A8约15.899/15.893 GiB | W8A8 `npu-smi`加载至ready峰值NPU0/1 40,355/39,728 MB；ready后推理窗口采样峰值相同。FP16失败峰值不代表可部署占用 | W8A8 TTFT p95 484.0 ms、TPOT p95 72.6 ms、53.1 output token/s；FP16不可执行。独立质量参考为GSM8K 15/16 vs 15/16，样本仅16题 |
+| CPU/NPU卸载（Transformers/Accelerate） | 等层基线加载OOM；卸载后完成短任务 | FP16数值不变；权重分置NPU和CPU | 两组NPU0/1均约12.88/12.88 GiB | 卸载组PyTorch inference peak allocated NPU0/1约8,791/8,981 MiB；整卡分阶段加载峰值未采集 | TTFT 2.65 s、TPOT 5.29 s；完整答案EOS结束。非MindIE服务 |
+| 显存感知切分（Transformers顺序层执行） | 等层24/24加载布局在NPU0 OOM；8/40层布局加载并完成短任务 | FP16数值不变；全部权重仍在两卡 | 两组约9.87/26.94 GiB | 感知布局PyTorch inference peak allocated NPU0/1约5,716/22,618 MiB；整卡分阶段加载峰值未采集 | TTFT 1.21 s、TPOT 7.66 s；单请求冷态结果，不作为吞吐收益 |
+
+整卡采样包含驱动、服务和其他HBM分配；PyTorch `max_memory_allocated`只表示本试验进程的分配峰值，两者口径不同。当前量化的关键缺项是同一可用显存点上“FP16权重加载OOM、W8A8完成推理”的严格配对，以及量化运行按load/inference拆分的逐卡峰值。16 GiB点FP16属于初始化失败，不能改写为权重加载OOM。无法部署的配置没有TTFT/TPOT，统一标记为不可执行。
 
 ## 未完成/不应夸大的部分
 

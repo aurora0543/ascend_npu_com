@@ -1,12 +1,12 @@
 # MindIE 显存优化实验
 
 
-> 当前范围与结果优先阅读 [METHOD_RESULTS.md](METHOD_RESULTS.md)：不再扫描容量边界，不扩展单卡，不研究KV/Prefix方向。
+> 部署容量结论见 [METHOD_RESULTS.md](METHOD_RESULTS.md)；运行时Paged KV Cache及Prefix Cache结果见 [RUNTIME_RESULTS.md](RUNTIME_RESULTS.md)。本轮不扫描容量边界或扩展7B实验。
 
-> 研究范围更新：后续只验证固定双卡资源下的权重加载OOM与优化后实际推理。单卡前三轮为前期证据，不再扩展；KV Swap/C8修复已取消。最新方案见 [MULTICARD_PLAN.md](MULTICARD_PLAN.md)。
-最新的资料核查、证据问题修订、CPU权重offload候选及性能目标见 [RESEARCH.md](RESEARCH.md)。后续方案采用问答助手目标TTFT p95≤5秒、TPOT p95≤250ms；当前旧测试中的2秒/100ms仅为历史口径。本轮研究未启动新实验。
+> 早期方案页 [MULTICARD_PLAN.md](MULTICARD_PLAN.md) 与最终结果范围略有不同；新结论以两份结果页为准。
+MindIE/ATB配置及历史研究笔记见 [RESEARCH.md](RESEARCH.md)。最终报告采用问答助手TTFT p95≤5秒、TPOT p95≤250ms；旧测试中的2秒/100ms仅是历史口径。
 
-本实验单独评估 14B FP16 在单张 310P3 上的可部署性，以及两卡 TP=2 下的服务性能/显存变化。现有基线是 14B FP16、双卡 TP=2、50 个相同前缀请求；本目录沿用同一 AIS-Bench 请求生成与 TTFT/TPOT/SLO 指标。
+本目录保留14B固定双卡的权重部署容量和运行时缓存实验；结果页分别整理部署容量收益、运行时显存证据和TTFT/TPOT。历史单卡及50并发数据作为背景记录，不替代本轮同配置对照。
 
 ## 能力核对（MindIE 3.1.0 / ATB-Models）
 

@@ -1,0 +1,6 @@
+device=0 query=hccs_lane rc=65534 size=132 bitmap=0
+device=0 query=qos_global rc=65534 size=48 enable=0
+device=0 query=capability_group0 rc=0 state=0 sdma=0 aicore=0 aicpu=0
+device=1 query=hccs_lane rc=65534 size=132 bitmap=0
+device=1 query=qos_global rc=65534 size=48 enable=0
+device=1 query=capability_group0 rc=0 state=0 sdma=0 aicore=0 aicpu=0

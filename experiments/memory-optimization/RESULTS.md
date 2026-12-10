@@ -1,7 +1,7 @@
 # 首轮实测结果（2026-12-08）
 
 
-> 当前范围与结果优先阅读 [METHOD_RESULTS.md](METHOD_RESULTS.md)：不再扫描容量边界，不扩展单卡，不研究KV/Prefix方向。
+> 本页为首轮历史记录。权重部署容量结果见 [METHOD_RESULTS.md](METHOD_RESULTS.md)，Paged KV Cache和Prefix Cache运行时结果见 [RUNTIME_RESULTS.md](RUNTIME_RESULTS.md)。
 > 研究复核修订：本页保留原始试验数值，但“FP16在24 GB/卡物理上装不下，W8A8才装得下”的推断尚未成立。自动KV预算默认按整卡总显存的0.8计算，外部显存预留后可能造成预算性warmup失败；需要公平调优FP16基线后复核。单卡24 GiB的量化部署也尚未成功。C8错误还发现先删除attention模块再注册KV参数的Python调用顺序问题，不能仅凭该错误断言算子不支持。最新能力边界、服务目标与补测方案以 [RESEARCH.md](RESEARCH.md) 为准；旧2秒/100ms结果仅为历史统计口径，不作后续验收标准。
 
 ## 24 GB/卡容量受限测试：主要结论

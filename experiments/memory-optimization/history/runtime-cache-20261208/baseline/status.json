@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "started_unix": 1796736223.6291645,
+  "updated_unix": 1796736356.1195047,
+  "stage": "inference_completed",
+  "ready_unix": 1796736328.6473513,
+  "client_exit_code": 0,
+  "finished_unix": 1796736356.119503
+}

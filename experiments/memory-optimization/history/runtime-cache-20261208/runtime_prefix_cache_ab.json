@@ -1,0 +1,111 @@
+{
+  "experiment": "MindIE 3.1.0 / ATB 14B FP16 runtime prefix-cache A/B",
+  "scope": "one short paired A/B run; not a steady-state statistical conclusion",
+  "fixed": {
+    "model": "DeepSeek-R1-Distill-Qwen-14B-FP16",
+    "devices": [
+      0,
+      1
+    ],
+    "world_size": 2,
+    "concurrency": 8,
+    "requests": 16,
+    "input_tokens": 256,
+    "output_tokens": 32,
+    "cacheBlockSize": 128,
+    "kv_pool_budget_gib": 4,
+    "maxBatchSize": 8,
+    "maxPrefillTokens": 1024,
+    "maxSeqLen": 512,
+    "tokenizer": "model local tokenizer",
+    "same_workload": "baseline_workload.json and prefix-cache_workload.json; same generator and token lengths"
+  },
+  "results": {
+    "baseline": {
+      "status": "complete",
+      "requests": 16,
+      "success": 16,
+      "duration_s": 8.372204979881644,
+      "requests_per_s": 1.9110855549342018,
+      "successful_output_tokens_per_s": 61.15473775789446,
+      "ttft_ms": {
+        "mean": 677.0535749383271,
+        "p50": 677.705995272845,
+        "p95": 1078.7171625997871,
+        "p99": 1078.9569045882672
+      },
+      "tpot_ms": {
+        "mean": 113.06902909681442,
+        "p50": 113.02224500104785,
+        "p95": 126.08724854315722,
+        "p99": 126.09420117862041
+      },
+      "per_card_npu_smi_peak_used_mb": {
+        "0": 21257,
+        "1": 21051
+      },
+      "npu_smi_sample_count": {
+        "0": 45,
+        "1": 45
+      },
+      "initial_per_card_npu_smi_used_mb": {
+        "0": 1568,
+        "1": 1410
+      },
+      "request_file": "baseline_r01_requests.jsonl",
+      "config_file": "mindie.json",
+      "vendor_log_observability": "No KV block occupancy or prefix hit-rate lines were captured in retained run logs."
+    },
+    "prefix-cache": {
+      "status": "complete",
+      "requests": 16,
+      "success": 16,
+      "duration_s": 7.643200789578259,
+      "requests_per_s": 2.0933638197516014,
+      "successful_output_tokens_per_s": 66.98764223205124,
+      "ttft_ms": {
+        "mean": 436.4840155467391,
+        "p50": 437.24752496927977,
+        "p95": 691.2630354054272,
+        "p99": 694.8445432819426
+      },
+      "tpot_ms": {
+        "mean": 109.0480087291179,
+        "p50": 109.02966033186644,
+        "p95": 118.52439144446004,
+        "p99": 118.53859518324175
+      },
+      "per_card_npu_smi_peak_used_mb": {
+        "0": 21523,
+        "1": 21317
+      },
+      "npu_smi_sample_count": {
+        "0": 40,
+        "1": 40
+      },
+      "initial_per_card_npu_smi_used_mb": {
+        "0": 1569,
+        "1": 1410
+      },
+      "request_file": "prefix-cache_r01_requests.jsonl",
+      "config_file": "mindie.json",
+      "vendor_log_observability": "No KV block occupancy or prefix hit-rate lines were captured in retained run logs."
+    }
+  },
+  "derived": {
+    "ttft_p95_change_percent": -35.9,
+    "tpot_p95_change_percent": -6.0,
+    "throughput_change_percent": 9.5,
+    "per_card_peak_npu_smi_delta_mb": {
+      "0": 266,
+      "1": 266
+    }
+  },
+  "limitations": [
+    "Single run per condition; performance changes are directional.",
+    "npu-smi reports whole-device allocation, not live KV tensor bytes; the 4 GiB setting is a KV budget/pool configuration and not measured live cache occupancy.",
+    "Fixed KV block count/cache hit rate counters were not present in retained MindIE/ATB logs; therefore cache utilization improvement cannot be quantified from this run.",
+    "PagedAttention is active via MindIE/ATB paged KV path; no supported off switch was found, and cacheBlockSize=128 is not an enable/disable control. No paged-on/off claim is made.",
+    "Prefix cache may retain shared prefix KV longer; this one run showed unchanged pool-scale footprint and slightly higher whole-card peak, alongside lower TTFT."
+  ]
+}

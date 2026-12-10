@@ -1,0 +1,42 @@
+$ npu-smi info -m
+	NPU ID                         Chip ID                        Chip Logic ID                  Chip Name                     
+	32                             0                              0                              Ascend 310P3
+	32                             1                              1                              Ascend 310P3
+	32                             2                              -                              Mcu                           
+exit_code=0
+
+$ npu-smi info -t board -i 32
+	NPU ID                         : 32
+	Product Name                   : IT21PD2G10
+	Model                          : NA
+	Manufacturer                   : Huawei
+	Serial Number                  : 2106030737ZER1003215
+	Software Version               : 25.5.0
+	Firmware Version               : 7.7.0.6.236
+	Compatibility                  : OK
+	Board ID                       : 0xb1
+	PCB ID                         : E
+	BOM ID                         : 3
+	PCIe Bus Info                  : 0000:02:00.0
+	Slot ID                        : NA
+	Class ID                       : NA
+	PCI Vendor ID                  : 0x19E5
+	PCI Device ID                  : 0xD500
+	Subsystem Vendor ID            : 0x0200
+	Subsystem Device ID            : 0x0110
+	Chip Count                     : 2
+	Chip Fault                     : 0
+exit_code=0
+
+$ npu-smi set -h
+This command cannot be executed on a container.
+exit_code=214
+
+$ npu-smi info -t hccs-bw -i 32
+This device does not support querying hccs-bw.
+exit_code=0
+
+$ npu-smi info -t hccs-credit -i 32
+This device does not support querying hccs-credit.
+exit_code=0
+
